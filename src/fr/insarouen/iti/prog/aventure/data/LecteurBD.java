@@ -1,4 +1,4 @@
-package fr.insarouen.prog.aventure.data;
+package fr.insarouen.iti.prog.aventure.data;
 
 import fr.insarouen.iti.prog.aventure.Monde;
 
@@ -47,7 +47,7 @@ import java.sql.SQLException;
     public Monde getMonde(String nomMonde) throws SQLException {
         this.getSQL("Monde", nomMonde);
         Monde m = new Monde("unMonde");
-        
+
         this.getSQL("Piece", nomMonde);
         ResultSet laTable = this.pst.executeQuery();
         while (laTable.next()){
@@ -73,7 +73,7 @@ import java.sql.SQLException;
         // laTable = this.pst.executeQuery();
         // while (laTable.next()){
         //     Piece p = new JoueurHumain(laTable.getString("nom"),
-        //                                 nomMonde, 
+        //                                 nomMonde,
         //                                 laTable.getString("nom"));
         // }
     }

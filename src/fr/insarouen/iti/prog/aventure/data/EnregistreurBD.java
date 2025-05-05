@@ -2,17 +2,10 @@ package fr.insarouen.iti.prog.aventure.data;
 
 import fr.insarouen.iti.prog.aventure.Monde;
 
-import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
-import fr.insarouen.iti.prog.aventure.ITIAventureException;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 
 import java.util.Collection;
 
-import java.util.Scanner;
-import java.io.Reader;
-import java.io.Serializable;
-import java.io.ObjectOutputStream;
-import java.io.IOException;
 import java.sql.*;
 
 /**
@@ -28,21 +21,23 @@ public class EnregistreurBD implements Enregistreur {
     private PreparedStatement pst;
 
     /**
-     * Constructeur de l'enregistreur 
+     * Constructeur de l'enregistreur
      * @param oos ObjectOutputStream flux de sortie des objets.
      */
-    public EnregistreurBD() throws SQLException{
-        this.connection = DriverManager.getConnection("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5","grtt5","grtt5");
-        this.pst = connection.prepareStatement("SELECT * FROM Monde");
-        ResultSet laTable = this.pst.executeQuery();
-        while ( laTable.next()){
-            
-            String monde = laTable.getString( "nom" );
-            System.out.println( String.format( ("%s" ) , monde));
-        }
+    public EnregistreurBD() throws SQLException {
+        this.connection = DriverManager.getConnection("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5", "grtt5");
+
+        String nomMonde = "TestMonde";
+        this.pst = connection.prepareStatement("INSERT INTO Monde(nom) VALUES (?)");
+        this.pst.setString(1, nomMonde);
+
+        int lignesAffectees = this.pst.executeUpdate();
+        System.out.println("Lignes insérées : " + lignesAffectees);
+
         this.pst.close();
         connection.close();
     }
+
 
     /**
      * Methode d'enregistrement
@@ -51,6 +46,6 @@ public class EnregistreurBD implements Enregistreur {
      */
     @Override
     public void enregistrer(Monde m, Collection<ConditionDeFin> conditions){
-       
+
     }
 }
