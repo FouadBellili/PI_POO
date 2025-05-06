@@ -1,16 +1,20 @@
 package fr.insarouen.iti.prog.aventure.data;
 
 import fr.insarouen.iti.prog.aventure.Monde;
+import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
+import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
+import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
+import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
 
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.ITIAventureException;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 
 import java.util.Collection;
-import java.util.Scanner;
 
 import java.sql.PreparedStatement;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
@@ -18,63 +22,77 @@ import java.sql.SQLException;
 
 /**
  * Classe du Lecteur depuis la base de donnée
- * @see Lecteur
  */
- public class LecteurBD implements Lecteur{
+ public class LecteurBD {
 
     /**
-     * Connection à la base
+     * Connection à la base de données
      */
     Connection connection;
 
     /**
-     * Statement
+     * Constructeur de la classe LecteurBD.
+     * @param url lien permettant d'établir la connection avec la base.
+     * @exception SQLException exceptions liées à SQL.
      */
-    PreparedStatement pst;
-
-    public LecteurBD(String url){
+    public LecteurBD(String url) throws SQLException {
         this.connection = DriverManager.getConnection(url);
     }
 
-    private getSQL(String nomClass, String nom){
-        this.pst = this.connection.preparedStatement(String.format("SELECT *
-                                                                    FROM %s
-                                                                    WHERE nomMonde = %s",
-                                                                    nomClass, nom));
+    /**
+     * Fais la requête sql depuis la base de donnée renseignée par la classe.
+     * @param nomClasse nom de la Table que l'ont veut récupérer.
+     * @param nom nom du Monde renseignée par l'attribut nomMonde du tuple de la base.
+     * @return Un set avec l'ensemble des tuples de la BD correspondant à la requête.
+     * @see ResultSet
+     * @see Connection#prepareStatement
+     */
+    private ResultSet getSQL(String nomClasse, String nom) throws SQLException{
+        PreparedStatement pst = this.connection.prepareStatement(String.format("SELECT * FROM %s WHERE nomMonde = %s",
+                                                                    nomClasse, nom));
+        return pst.executeQuery();
     }
 
-    @Override
-    public Monde getMonde(String nomMonde) throws SQLException {
+    /**
+     * Reconstruction d'un monde à partir d'une base de donnée
+     * @param nomMonde le nom du monde à reconstituer.
+     * @return un Monde avec toutes les Entités présentes dans la base de données.
+     * @exception SQLException Exceptions liées à SQL.
+     * @exception ITIAventureException Exceptions liées à la création des Entités.
+     * @see Monde
+     */
+    public Monde getMonde(String nomMonde) throws SQLException, ITIAventureException {
         this.getSQL("Monde", nomMonde);
         Monde m = new Monde("unMonde");
 
-        this.getSQL("Piece", nomMonde);
-        ResultSet laTable = this.pst.executeQuery();
+        ResultSet laTable = this.getSQL("Piece", nomMonde);
         while (laTable.next()){
-            Piece p = new Piece(laTable.getString("nom"), nomMonde);
+            Piece p = new Piece(laTable.getString("nom"), m);
         }
 
-        this.getSQL("Porte", nomMonde);
-        laTable = this.pst.executeQuery();
+        
+        laTable = this.getSQL("Porte", nomMonde);
         while (laTable.next()){
-            Piece p = new Porte(laTable.getString("nom"),
-                                nomMonde,
-                                laTable.getString("nomPiece1"),
-                                laTable.getString("nomPiece1"));
+            Porte p = new Porte(laTable.getString("nom"), m,
+                                (Piece)m.getEntite(laTable.getString("nomPiece1")),
+                                (Piece)m.getEntite(laTable.getString("nomPiece1")));
         }
 
-        this.getSQL("PiedDeBiche", nomMonde);
-        laTable = this.pst.executeQuery();
+        
+        laTable = this.getSQL("PiedDeBiche", nomMonde);
         while (laTable.next()){
-            Piece p = new PiedDeBiche(laTable.getString("nom"), nomMonde);
+            PiedDeBiche pdb = new PiedDeBiche(laTable.getString("nom"), m);
         }
 
-        // this.getSQL("JoueurHumain", nomMonde);
-        // laTable = this.pst.executeQuery();
-        // while (laTable.next()){
-        //     Piece p = new JoueurHumain(laTable.getString("nom"),
-        //                                 nomMonde,
-        //                                 laTable.getString("nom"));
-        // }
+        laTable = this.getSQL("JoueurHumain", nomMonde);
+        while (laTable.next()){
+            JoueurHumain joueur = new JoueurHumain(laTable.getString("nom"), m,
+                                                    laTable.getInt("pointsDeVie"),
+                                                    laTable.getInt("pointsDeForce"),
+                                                    (Piece)m.getEntite(laTable.getString("nomPiece")));
+        }
+
+        return m;
     }
+
 }
