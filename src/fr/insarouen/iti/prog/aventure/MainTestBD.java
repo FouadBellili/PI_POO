@@ -8,7 +8,7 @@ public class MainTestBD{
 
     public static void main(String[] args) throws SQLException{
         EnregistreurBD enr = new EnregistreurBD();
-        Monde monde = new Monde("Test")
+        Monde monde = new Monde("Test");
         enr.enregistrer(monde, null);
         
     }

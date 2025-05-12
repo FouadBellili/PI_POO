@@ -61,7 +61,9 @@ public class EnregistreurBD implements Enregistreur {
     @Override
     public void enregistrer(Monde m, Collection<ConditionDeFin> conditions) throws SQLException{
         this.enregistrerMonde(m);
-
+        for(Piece p : m.getPieces()){
+            this.enregistrerPiece(p);
+        }
     }
 
     private void enregistrerMonde(Monde monde) throws SQLException{
