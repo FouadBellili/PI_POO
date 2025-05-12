@@ -1,0 +1,159 @@
+options {
+  LOOKAHEAD = 1;
+  CHOICE_AMBIGUITY_CHECK = 2;
+  OTHER_AMBIGUITY_CHECK = 1;
+  STATIC = false;
+  DEBUG_PARSER = false;
+  DEBUG_LOOKAHEAD = false;
+  DEBUG_TOKEN_MANAGER = false;
+  ERROR_REPORTING = true;
+  JAVA_UNICODE_ESCAPE = false;
+  UNICODE_INPUT = false;
+  IGNORE_CASE = true;
+  USER_TOKEN_MANAGER = false;
+  USER_CHAR_STREAM = false;
+  BUILD_PARSER = true;
+  BUILD_TOKEN_MANAGER = true;
+  SANITY_CHECK = true;
+  FORCE_LA_CHECK = false;
+}
+
+PARSER_BEGIN(FichierStructure)
+package fr.insarouen.iti.prog.aventure.data.compil.analyseurs;
+
+import java.util.Collection;
+import java.util.HashSet;
+
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Affectation;
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.AppelFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Argument;
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Config;
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Entier;
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.ID;
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.NomFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Texte;
+
+public class FichierStructure{
+}
+
+PARSER_END(FichierStructure)
+package fr.insarouen.iti.prog.aventure.data.compil;
+
+TOKEN : {
+    <IDF : "monde" | "piedDeBiche" | "piece" | "humain" | "porte">
+    |   < VIRGULE : ",">
+    |   < SUCCES : "SUCCES" >
+    |   < ECHEC : "ECHEC" >
+    |   < ENCOURS : "ENCOURS" >
+    |   < PARAG : "(" >
+    |   < PARAD : ")" >
+    |   < AFF : "=">
+    |   <ID : "[a-z,A-Z,0-9]+">
+    |   <INT : ["[1-9][0-9]+",0] >
+    |   <TEXTE : "\"[a-z,A-Z,0-9]*\"">
+}
+
+Config config():
+{
+    HashSet<Affectation> listeAffectations = new HashSet<Affectation>();
+    Affectation affectation;
+}
+{
+    (
+        affectation = Affectation() { listeAffectations.add(affectation); }
+    )*
+     <EOF>
+     { return new Config(listeAffectations);}
+}
+
+Affectation affectation():
+{
+    ID id;
+    AppelFonction appelFonction;
+}
+{
+    id = Identifiant();
+    appelFonction = AppelFonction();
+
+    { return new Affectation(id, appelFonction); }
+}
+
+ID identifiant():
+{
+    String texte
+}
+{
+    texte = <ID>;
+    { return new ID(texte); }
+}
+
+AppelFonction appelFonction():
+{
+    NomFonction nomFonction;
+    Collection<Argument> arguments;
+}
+{
+    nomFonction = NomFonction();
+    arguments = arguments();
+    { return new AppelFonction(nomFonction, arguments); }
+}
+
+NomFonction nomFonction():
+{
+    String nom;
+}
+{
+    nom = <IDF>;
+    { return NomFonction.valueOf(nom.toUpperCase()); }
+}
+
+Collection<Argument> arguments():
+{
+    Collection<Argument> arguments = new HashSet<Argument>();
+    Argument arg
+}
+{
+    (arg = argument() {
+        arguments.add(arg);
+    })*
+    {
+        return arguments;
+    }
+}
+
+Argument argument():
+{}
+{
+      Entier()
+   | Texte()
+   | Identifiant()
+   | AppelFonction()
+   | Etat()
+} 
+
+Entier entier():
+{
+    int valeur;
+}
+{
+    valeur = <INT>;
+    {return new Entier(valeur);}
+}
+
+Texte texte():
+{
+    String texte;
+}
+{
+    texte = <TEXTE>
+    {return new Texte(texte);}
+}
+
+Etat etat():
+{
+    String etat;
+}
+{
+    etat = <SUCCES> | <ECHEC> | <ENCOURS>;
+    { return new Etat(etat); }
+}

@@ -1,28 +1,68 @@
-//à utiliser avec plantUML
-
 @startuml
 
-class           Affectation 
-class           ID
-class           AppelFonction
-class           Entier
+class Affectation {
+    - id : ID
+    - appelFonction : AppelFonction
 
-interface       Argument
+    + Affectation(id : ID, appelFonction : AppelFonction)
+    + getId() : ID
+    + getAppelFonction() : AppelFonction
+}
 
-Affectation *-- ID
-AppelFonction -- Affectation
-Entier .. Argument
-AppelFonction .. Argument
-Affectation .. Argument
-AppelFonction *-- Argument
+class ID {
+    - texte : String
 
-Affectation : id ID
-Affectation : appelFonction AppelFonction
+    + ID(texte : String)
+    + getTexte() : String
+}
 
-AppelFonction : arguments Argument[]
+class AppelFonction {
+    - arguments : Collection<Argument>
 
-ID : texte String
+    + AppelFonction(arguments : Collection<Argument>)
+    + getArguments() : Collection<Argument>
+}
 
-Entier : valeur int
+class Entier {
+    - valeur : int
+
+    + Entier(valeur : int)
+    + getValeur() : int
+}
+
+class Texte {
+    - texte : String
+    + Texte(texte : String)
+    + getTexte() : String
+}
+
+class Etat {
+    - valeur : String
+    + Etat(valeur : String)
+    + getValeur() : String
+}
+
+class Config {
+    - affectations : Collection<Affectation>
+
+    + Config(affectations : Collection<Affectation>)
+    + getAffectations() : Collection<Affectation>
+}
+
+interface Argument
+
+Entier ..|> Argument
+AppelFonction ..|> Argument
+Affectation ..|> Argument
+Texte ..|> Argument
+Etat ..|> Argument
+
+
+
+Affectation --> ID : 1
+Affectation --> AppelFonction : 1
+AppelFonction *-- "0..*" Argument : arguments
+Config *-- "0..*" Affectation : affectations
+
 
 @enduml
