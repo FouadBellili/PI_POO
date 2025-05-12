@@ -1,0 +1,28 @@
+//à utiliser avec plantUML
+
+@startuml
+
+class           Affectation 
+class           ID
+class           AppelFonction
+class           Entier
+
+interface       Argument
+
+Affectation *-- ID
+AppelFonction -- Affectation
+Entier .. Argument
+AppelFonction .. Argument
+Affectation .. Argument
+AppelFonction *-- Argument
+
+Affectation : id ID
+Affectation : appelFonction AppelFonction
+
+AppelFonction : arguments Argument[]
+
+ID : texte String
+
+Entier : valeur int
+
+@enduml
