@@ -41,8 +41,8 @@ public class EnregistreurBD implements Enregistreur {
      * Constructeur de l'enregistreur
      * @param oos ObjectOutputStream flux de sortie des objets.
      */
-    public EnregistreurBD(String url,String usr) throws SQLException {
-        this.connection = DriverManager.getConnection(url,usr,usr);
+    public EnregistreurBD(Connection c) throws SQLException {
+        this.connection = c;
 
         this.insertMonde = connection.prepareStatement("INSERT INTO Monde(nom) VALUES (?)");
         this.insertPiece = connection.prepareStatement("INSERT INTO Piece(nom,nomMonde) VALUES (?,?)");
