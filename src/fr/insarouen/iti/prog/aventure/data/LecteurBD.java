@@ -65,9 +65,15 @@ import java.sql.SQLException;
         this.connection.prepareStatement(String.format("SELECT * FROM Monde"));
         Monde m = new Monde("Monde");
 
+        ResultSet tableObjets; 
         ResultSet laTable = this.getSQL("Piece", m.getNom());
         while (laTable.next()){
             Piece p = new Piece(laTable.getString("nom"), m);
+            tableObjets = this.connection.prepareStatement(String.format("SELECT * FROM PieceContient WHERE nomPiece = %s",
+                                                            p.getNom())).executeQuery();
+            while (tableObjets.next()){
+                p.deposer((PiedDeBiche)m.getEntite(tableObjets.getString("nomPdb")));
+            }
         }
 
         
@@ -90,6 +96,11 @@ import java.sql.SQLException;
                                                     laTable.getInt("pointsDeVie"),
                                                     laTable.getInt("pointsDeForce"),
                                                     (Piece)m.getEntite(laTable.getString("nomPiece")));
+            tableObjets = this.connection.prepareStatement(String.format("SELECT * FROM JoueurPossede WHERE nomJoueur = %s",
+                                                            joueur.getNom())).executeQuery();
+            while (tableObjets.next()){
+                joueur.prendre((PiedDeBiche)m.getEntite(tableObjets.getString("nomPdb")));
+            }
         }
 
         return m;
