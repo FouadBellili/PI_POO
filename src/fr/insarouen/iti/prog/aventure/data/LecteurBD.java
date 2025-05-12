@@ -61,17 +61,17 @@ import java.sql.SQLException;
      * @exception ITIAventureException Exceptions liées à la création des Entités.
      * @see Monde
      */
-    public Monde getMonde(String nomMonde) throws SQLException, ITIAventureException {
-        this.getSQL("Monde", nomMonde);
-        Monde m = new Monde("unMonde");
+    public Monde getMonde() throws SQLException, ITIAventureException {
+        this.connection.prepareStatement(String.format("SELECT * FROM Monde"));
+        Monde m = new Monde("Monde");
 
-        ResultSet laTable = this.getSQL("Piece", nomMonde);
+        ResultSet laTable = this.getSQL("Piece", m.getNom());
         while (laTable.next()){
             Piece p = new Piece(laTable.getString("nom"), m);
         }
 
         
-        laTable = this.getSQL("Porte", nomMonde);
+        laTable = this.getSQL("Porte", m.getNom());
         while (laTable.next()){
             Porte p = new Porte(laTable.getString("nom"), m,
                                 (Piece)m.getEntite(laTable.getString("nomPiece1")),
@@ -79,12 +79,12 @@ import java.sql.SQLException;
         }
 
         
-        laTable = this.getSQL("PiedDeBiche", nomMonde);
+        laTable = this.getSQL("PiedDeBiche", m.getNom());
         while (laTable.next()){
             PiedDeBiche pdb = new PiedDeBiche(laTable.getString("nom"), m);
         }
 
-        laTable = this.getSQL("JoueurHumain", nomMonde);
+        laTable = this.getSQL("JoueurHumain", m.getNom());
         while (laTable.next()){
             JoueurHumain joueur = new JoueurHumain(laTable.getString("nom"), m,
                                                     laTable.getInt("pointsDeVie"),
