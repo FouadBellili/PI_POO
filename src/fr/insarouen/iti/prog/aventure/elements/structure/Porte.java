@@ -65,7 +65,7 @@ public class Porte extends ElementStructurel implements Activable{
      * @param pieceS Une des deux pieces accessibles
      * @param serrure Serrure de la Porte
      * @exception NomDEntiteDejaUtiliseDansLeMondeException si le nom est deja dans le Monde
-     * 
+     *
      */
     public Porte(String nom, Monde m, Serrure serrure, Piece pieceP, Piece pieceS) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom, m);
@@ -180,5 +180,13 @@ public class Porte extends ElementStructurel implements Activable{
      */
     public boolean activableAvec(Objet o) {
         return o.getClass() == PiedDeBiche.class || o.getClass() == Cle.class;
+    }
+
+    public Piece getPieceA() {
+        return this.pieceCoteA;
+    }
+
+    public Piece getPieceB() {
+        return this.pieceCoteB;
     }
 }
