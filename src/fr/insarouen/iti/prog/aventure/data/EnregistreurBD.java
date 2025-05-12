@@ -36,6 +36,7 @@ public class EnregistreurBD implements Enregistreur {
     private PreparedStatement insertJoueurHumain;
     private PreparedStatement insertJoueurPossede;
     private PreparedStatement insertPieceContient;
+    private String[] tables = {"JoueurPossede", "PieceContient", "JoueurHumain", "PiedDeBiche", "Porte", "Piece", "Monde"};
 
     /**
      * Constructeur de l'enregistreur
@@ -48,10 +49,14 @@ public class EnregistreurBD implements Enregistreur {
         this.insertPiece = connection.prepareStatement("INSERT INTO Piece(nom,nomMonde) VALUES (?,?)");
         this.insertPorte = connection.prepareStatement("INSERT INTO Porte(nom,nomMonde,nomPiece1,nomPiece2,etat) VALUES (?,?,?,?,?)");
         this.insertPdb = connection.prepareStatement("INSERT INTO PiedDeBiche(nom,estDeplacable,nomMonde) VALUES (?,?,?)");
-        this.insertJoueurHumain = connection.prepareStatement("INSERT INTO JoueurHumain(nom,ptVie,ptForce,nomMonde,nomPiece) VALUES (?,?,?,?,?)") ;   
+        this.insertJoueurHumain = connection.prepareStatement("INSERT INTO JoueurHumain(nom,ptVie,ptForce,nomMonde,nomPiece) VALUES (?,?,?,?,?)") ;
         this.insertJoueurPossede = connection.prepareStatement("INSERT INTO JoueurPossede(nomJoueur,nomPdb) VALUES (?,?)");
         this.insertPieceContient = connection.prepareStatement("INSERT INTO PieceContient(nomPiece,nomPdb) VALUES (?,?)");
 
+    }
+
+    private void dropTable(Connection connection, String table) throws SQLException {
+        connection.prepareStatement(String.format("DROP FROM %s", table));
     }
 
 
@@ -62,6 +67,9 @@ public class EnregistreurBD implements Enregistreur {
      */
     @Override
     public void enregistrer(Monde m, Collection<ConditionDeFin> conditions) throws SQLException{
+        for (String nom : tables){
+            this.dropTable(this.connection, nom);
+        }
 
         this.enregistrerMonde(m);
         for(Piece piece : m.getPieces()){
