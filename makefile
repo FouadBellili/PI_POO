@@ -35,7 +35,7 @@ runtestprof:
 	java -classpath $(CLASSTESTPROFPATH) org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.AllTests
 
 runtestSQL:
-	java -classpath classestest:/usr/share/java/hamcrest-all.jar:/usr/share/java/junit4.jar org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.data.TestSQL.java
+	java -classpath classestest:/usr/share/java/hamcrest-all.jar:/usr/share/java/junit4.jar org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.data.TestSQL
 
 clean:
 	rm -rf $(CLASSDIR) $(CLASSTESTDIR)
