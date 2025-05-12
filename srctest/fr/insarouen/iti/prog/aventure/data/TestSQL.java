@@ -1,7 +1,7 @@
-package fr.insarouen.iti.prog.aventure;
+package fr.insarouen.iti.prog.aventure.data;
 
 import fr.insarouen.iti.prog.aventure.Monde; 
-import fr.insarouen.iti.prog.aventure.elements.Entites; 
+import fr.insarouen.iti.prog.aventure.elements.Entite; 
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece; 
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte; 
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain; 
@@ -11,7 +11,7 @@ import fr.insarouen.iti.prog.aventure.data.EnregistreurBD;
 import fr.insarouen.iti.prog.aventure.data.LecteurBD;
 import fr.insarouen.iti.prog.aventure.ITIAventureException;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.ArrayList;
 
 import org.junit.BeforeClass;
@@ -55,7 +55,7 @@ public class TestSQL{
         joueur = new JoueurHumain("j1", monde, 10, 20, piece2, pdb1);
 
         record = new EnregistreurBD();
-        reader = new LecteurBD();
+        reader = new LecteurBD("");
 
         record.enregistrer(monde);
         monde2 = reader.getMonde();
@@ -63,9 +63,9 @@ public class TestSQL{
 
     @Test
     public void testLecture(){
-        List<Entites> entites = new ArrayList<Entites>();
-        entites = monde2.getEntites();
-        for (e : entites){
+        Collection<Entite> listeEntites = new ArrayList<Entite>();
+        listeEntites = monde2.getEntites();
+        for (Entite e : listeEntites){
             assertThat(e, equalTo(monde.getEntite(e.getNom())));
         }
     }
