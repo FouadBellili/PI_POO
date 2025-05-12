@@ -2,6 +2,15 @@ package fr.insarouen.iti.prog.aventure.data;
 
 import fr.insarouen.iti.prog.aventure.Monde;
 
+import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
+
+import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
+
+import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
+
+import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
+
+
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 
 import java.util.Collection;
@@ -18,7 +27,13 @@ public class EnregistreurBD implements Enregistreur {
      * Flux de sortie d'Objets
      */
     private Connection connection;
-    private PreparedStatement pst;
+    private PreparedStatement insertMonde;
+    private PreparedStatement insertPiece;
+    private PreparedStatement insertPorte;
+    private PreparedStatement insertPdb;
+    private PreparedStatement insertJoueurHumain;
+    private PreparedStatement insertJoueurPossede;
+    private PreparedStatement insertPieceContient;
 
     /**
      * Constructeur de l'enregistreur
@@ -27,15 +42,14 @@ public class EnregistreurBD implements Enregistreur {
     public EnregistreurBD() throws SQLException {
         this.connection = DriverManager.getConnection("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5", "grtt5");
 
-        String nomMonde = "TestMonde";
-        this.pst = connection.prepareStatement("INSERT INTO Monde(nom) VALUES (?)");
-        this.pst.setString(1, nomMonde);
+        this.insertMonde = connection.prepareStatement("INSERT INTO Monde(nom) VALUES (?)");
+        this.insertPiece = connection.prepareStatement("INSERT INTO Piece(nom,nomMonde) VALUES (?,?)");
+        this.insertPorte = connection.prepareStatement("INSERT INTO Porte(nom,nomMonde,nomPiece1,nomPiece2,etat) VALUES (?,?,?,?,?)");
+        this.insertPdb = connection.prepareStatement("INSERT INTO PiedDeBiche(nom,estDeplacable,nomMonde) VALUES (?,?,?)");
+        this.insertJoueurHumain = connection.prepareStatement("INSERT INTO JoueurHumain(nom,ptVie,ptForce,nomMonde,nomPiece) VALUES (?,?,?,?,?)") ;   
+        this.insertJoueurPossede = connection.prepareStatement("INSERT INTO JoueurPossede(nomJoueur,nomPdb) VALUES (?,?)");
+        this.insertPieceContient = connection.prepareStatement("INSERT INTO PieceContient(nomPiece,nomPdb) VALUES (?,?)");
 
-        int lignesAffectees = this.pst.executeUpdate();
-        System.out.println("Lignes insérées : " + lignesAffectees);
-
-        this.pst.close();
-        connection.close();
     }
 
 
@@ -45,7 +59,74 @@ public class EnregistreurBD implements Enregistreur {
      * @see Enregistreur
      */
     @Override
-    public void enregistrer(Monde m, Collection<ConditionDeFin> conditions){
+    public void enregistrer(Monde m, Collection<ConditionDeFin> conditions) throws SQLException{
+        this.enregistrerMonde(m);
 
+    }
+
+    private void enregistrerMonde(Monde monde) throws SQLException{
+        this.insertMonde.setString(1, monde.getNom());
+        this.insertMonde.executeUpdate();
+    }
+
+    private void enregistrerPiece(Piece piece)throws SQLException{
+
+        this.insertPiece.setString(1, piece.getNom( ));
+        this.insertPiece.setString(2, piece.getMonde().getNom());
+        this.insertPiece.executeUpdate();
+
+    }
+
+    private void enregistrerPorte(Porte porte)throws SQLException{
+
+        this.insertPorte.setString(1, porte.getNom());
+        this.insertPorte.setString(2, porte.getMonde().getNom());
+        this.insertPorte.setString(3, porte.getPieceA().getNom());
+        this.insertPorte.setString(4, porte.getPieceB().getNom());
+        this.insertPorte.setString(5, porte.getEtat().toString());
+        this.insertPorte.executeUpdate();
+
+    }
+
+    private void enregistrerPdb(PiedDeBiche pdb)throws SQLException{
+        this.insertPdb.setString(1, pdb.getNom());
+        this.insertPdb.setBoolean(2, pdb.estDeplacable());
+        this.insertPdb.setString(3, pdb.getMonde().getNom());
+        this.insertPdb.executeUpdate();
+
+    }
+
+    private void enregistrerJoueurHumain(JoueurHumain jh) throws SQLException{
+
+        this.insertJoueurHumain.setString(1, jh.getNom());
+        this.insertJoueurHumain.setInt(2, jh.getPointVie());
+        this.insertJoueurHumain.setInt(3, jh.getPointForce());
+        this.insertJoueurHumain.setString(4, jh.getMonde().getNom());
+        this.insertJoueurHumain.setString(5, jh.getPiece().getNom());
+        this.insertJoueurHumain.executeUpdate();
+
+    }
+
+    private void enregistrerJoueurPossede(JoueurHumain jh, PiedDeBiche pdb) throws SQLException{
+
+        this.insertJoueurPossede.setString(1, jh.getNom());
+        this.insertJoueurPossede.setString(2, pdb.getNom());
+        this.insertJoueurPossede.executeUpdate();
+
+    }
+
+    private void enregistrerPiecePossede(Piece piece, PiedDeBiche pdb) throws SQLException{
+
+        this.insertPieceContient.setString(1, piece.getNom());
+        this.insertPieceContient.setString(2, pdb.getNom());
+        this.insertPieceContient.executeUpdate();
+
+    }
+
+    private void close()throws SQLException{
+        this.insertMonde.close();
+        this.insertPiece.close();
+        this.insertPorte.close();
+        connection.close();
     }
 }
