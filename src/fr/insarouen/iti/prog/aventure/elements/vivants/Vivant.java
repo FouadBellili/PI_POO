@@ -8,11 +8,9 @@ import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 
-import fr.insarouen.iti.prog.aventure.ITIAventureException;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
-import fr.insarouen.iti.prog.aventure.elements.vivants.ObjetNonPossedeParLeVivantException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteFermeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
@@ -45,7 +43,7 @@ public abstract class Vivant extends Entite implements Executable{
     /**
      * Tableau contenant l'ensemble des Objet possédés par le Vivant
      */
-    private Map<String, Objet> inventaire; 
+    private Map<String, Objet> inventaire;
 
     /**
      * Constructeur de la classe Vivant
@@ -54,7 +52,7 @@ public abstract class Vivant extends Entite implements Executable{
      * @param pForce les points de Force un entier positif
      * @param pVie les points de Vie un entier positif
      * @param p la Piece où se situe le Vivant
-     * @param objets l'inventaire du Vivant un tableau d'Objet ou une suite d'Objet 
+     * @param objets l'inventaire du Vivant un tableau d'Objet ou une suite d'Objet
      * @exception NomDEntiteDejaUtiliseDansLeMondeException le nom de l'Entite Vivant existe déjà
      * @exception VivantAbsentDeLaPieceException Levée par la méthode Piece.entrer()
      */
@@ -64,7 +62,7 @@ public abstract class Vivant extends Entite implements Executable{
         if (p != null){
             p.entrer(this);
         }
-        this.pointVie = pVie; 
+        this.pointVie = pVie;
         this.pointForce = pForce;
         this.inventaire = new HashMap<String, Objet>();
 
@@ -85,7 +83,7 @@ public abstract class Vivant extends Entite implements Executable{
      */
     public Vivant(String nom, Monde m, int pVie, int pForce, Piece p) throws NomDEntiteDejaUtiliseDansLeMondeException,
                                                                              VivantAbsentDeLaPieceException{
-        this(nom, m, pForce, pVie, p, new Objet[0]); 
+        this(nom, m, pForce, pVie, p, new Objet[0]);
     }
 
     /**
@@ -106,7 +104,7 @@ public abstract class Vivant extends Entite implements Executable{
 
     /**
      * Accesseur de la Piece du Vivant
-     * @return la Piece dans laquelle se trouve le Vivant 
+     * @return la Piece dans laquelle se trouve le Vivant
      */
     public Piece getPiece(){
         return this.piece;
@@ -159,7 +157,7 @@ public abstract class Vivant extends Entite implements Executable{
      * @param pdv les nouveaux Points de Vie
      */
     public void setPointVie(int pdv){
-        this.pointVie = pdv; 
+        this.pointVie = pdv;
     }
 
     /**
@@ -167,7 +165,7 @@ public abstract class Vivant extends Entite implements Executable{
      * @param pdf les nouveaux Points de Force
      */
     public void setPointForce(int pdf){
-        this.pointVie = pdf; 
+        this.pointVie = pdf;
     }
 
     /**
@@ -175,7 +173,7 @@ public abstract class Vivant extends Entite implements Executable{
      * @return un booléen
      */
     public boolean estMort(){
-        return this.getPointVie() == 0; 
+        return this.getPointVie() == 0;
     }
 
     /**
@@ -234,7 +232,7 @@ public abstract class Vivant extends Entite implements Executable{
      * @return true si un Objet se trouve dans une Piece
      */
     public boolean possede(Objet o){
-        return this.possede(o.getNom()); 
+        return this.possede(o.getNom());
     }
 
     /**
@@ -242,8 +240,8 @@ public abstract class Vivant extends Entite implements Executable{
      * @param nomObjet Le nom de l'Objet à rechercher
      * @return true si un Objet se trouve dans une Piece
      */
-    public boolean possede(String nomObjet){ 
-        return this.inventaire.containsKey(nomObjet); 
+    public boolean possede(String nomObjet){
+        return this.inventaire.containsKey(nomObjet);
     }
 
     /**
@@ -262,7 +260,7 @@ public abstract class Vivant extends Entite implements Executable{
         }
 
         Porte porte = this.getPiece().getPorte(nomPorte);
-        
+
         if (porte.getEtat().equals(Etat.FERME)) {
             throw new PorteFermeException(String.format("---> %s est fermée", nomPorte));
         }
