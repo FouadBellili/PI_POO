@@ -45,6 +45,10 @@ public class EnregistreurBD implements Enregistreur {
     public EnregistreurBD(Connection c) throws SQLException {
         this.connection = c;
 
+        for (String nom : tables){
+            this.dropTable(this.connection, nom);
+        }
+
         this.insertMonde = connection.prepareStatement("INSERT INTO Monde(nom) VALUES (?)");
         this.insertPiece = connection.prepareStatement("INSERT INTO Piece(nom,nomMonde) VALUES (?,?)");
         this.insertPorte = connection.prepareStatement("INSERT INTO Porte(nom,nomMonde,nomPiece1,nomPiece2,etat) VALUES (?,?,?,?,?)");
@@ -56,7 +60,7 @@ public class EnregistreurBD implements Enregistreur {
     }
 
     private void dropTable(Connection connection, String table) throws SQLException {
-        connection.prepareStatement(String.format("DROP FROM %s", table));
+        connection.prepareStatement(String.format("DELETE FROM %s;", table)).executeUpdate();
     }
 
 
@@ -67,9 +71,6 @@ public class EnregistreurBD implements Enregistreur {
      */
     @Override
     public void enregistrer(Monde m, Collection<ConditionDeFin> conditions) throws SQLException{
-        for (String nom : tables){
-            this.dropTable(this.connection, nom);
-        }
 
         this.enregistrerMonde(m);
         for(Piece piece : m.getPieces()){
