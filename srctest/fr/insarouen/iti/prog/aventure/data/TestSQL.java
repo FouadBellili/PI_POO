@@ -28,7 +28,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class TestSQL{
+public class TestSQL { 
 
     private static Monde monde;
     private static Monde monde2;
@@ -43,7 +43,7 @@ public class TestSQL{
     private static LecteurBD reader; 
 
     @BeforeClass
-    public static void  init(){
+    public static void  init() throws ITIAventureException, SQLException{
         monde = new Monde("TestMonde");
         piece1 = new Piece("piece", monde);
         piece2 = new Piece("piece2", monde);
@@ -57,7 +57,7 @@ public class TestSQL{
         record = new EnregistreurBD();
         reader = new LecteurBD("");
 
-        record.enregistrer(monde);
+        record.enregistrer(monde, null);
         monde2 = reader.getMonde();
     }
 
