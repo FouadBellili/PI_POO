@@ -3,6 +3,7 @@ package fr.insarouen.iti.prog.aventure;
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.elements.Executable;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
+import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 
 import java.util.HashMap;
 import java.util.Collection;
@@ -61,7 +62,7 @@ public class Monde implements Serializable{
     * @see Collection
     */
     public Collection<Entite> getEntites(){
-        return this.entites.values();        
+        return this.entites.values();
     }
 
     /**
@@ -89,6 +90,10 @@ public class Monde implements Serializable{
         return this.getEntites(JoueurHumain.class);
     }
 
+    public Collection<Piece> getPieces(){
+        return this.getEntites(Piece.class);
+    }
+
     /**
      * Methode pour ajouter une Entité dans le Monde
      * @param entite l'entité à rajouter
@@ -104,7 +109,7 @@ public class Monde implements Serializable{
         }
         this.entites.put(entite.getNom(), entite);
     }
-    
+
     /**
      * Générateur de noms prefixés n'existant pas déjà dans le Monde.
      * @param prefixe Le préfixe du nom à générer
