@@ -62,8 +62,8 @@ import java.sql.SQLException;
      * @see Monde
      */
     public Monde getMonde(String nomMonde) throws SQLException, ITIAventureException {
-        this.getSQL("Monde", nomMonde);
-        Monde m = new Monde("unMonde");
+        this.connection.prepareStatement(String.format("SELECT * FROM Monde WHERE nom = %s", nomMonde));
+        Monde m = new Monde(laTable.getString("Monde"));
 
         ResultSet laTable = this.getSQL("Piece", nomMonde);
         while (laTable.next()){
