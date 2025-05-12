@@ -10,6 +10,8 @@ import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
 
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
 
+import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
+
 
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 
@@ -60,10 +62,17 @@ public class EnregistreurBD implements Enregistreur {
      */
     @Override
     public void enregistrer(Monde m, Collection<ConditionDeFin> conditions) throws SQLException{
+
         this.enregistrerMonde(m);
-        for(Piece p : m.getPieces()){
-            this.enregistrerPiece(p);
-        }
+        for(Piece piece : m.getPieces()){
+            this.enregistrerPiece(piece);
+            }
+        for(Porte p : m.getPortes()){
+            this.enregistrerPorte(p);
+            }
+        for(JoueurHumain jh : m.getJoueurHumains()){
+            this.enregistrerJoueurHumain(jh);
+            }
     }
 
     private void enregistrerMonde(Monde monde) throws SQLException{
@@ -73,9 +82,15 @@ public class EnregistreurBD implements Enregistreur {
 
     private void enregistrerPiece(Piece piece)throws SQLException{
 
-        this.insertPiece.setString(1, piece.getNom( ));
+        this.insertPiece.setString(1, piece.getNom());
         this.insertPiece.setString(2, piece.getMonde().getNom());
         this.insertPiece.executeUpdate();
+        for(Objet o : piece.getObjets()){
+            if(o.getClass().equals(PiedDeBiche.class)){
+                this.enregistrerPdb(((PiedDeBiche)o));
+                this.enregistrerPiecePossede(piece,((PiedDeBiche)o));
+            }
+        }
 
     }
 
@@ -106,6 +121,12 @@ public class EnregistreurBD implements Enregistreur {
         this.insertJoueurHumain.setString(4, jh.getMonde().getNom());
         this.insertJoueurHumain.setString(5, jh.getPiece().getNom());
         this.insertJoueurHumain.executeUpdate();
+        for(Objet o : jh.getObjets()){
+            if(o.getClass().equals(PiedDeBiche.class)){
+                this.enregistrerPdb(((PiedDeBiche)o));
+                this.enregistrerJoueurPossede(jh,((PiedDeBiche)o));
+            }
+        }
 
     }
 
