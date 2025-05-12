@@ -61,8 +61,8 @@ import java.sql.SQLException;
      * @exception ITIAventureException Exceptions liées à la création des Entités.
      * @see Monde
      */
-    public Monde getMonde(String nomMonde) throws SQLException, ITIAventureException {
-        this.connection.prepareStatement(String.format("SELECT * FROM Monde WHERE nom = %s", nomMonde));
+    public Monde getMonde() throws SQLException, ITIAventureException {
+        this.connection.prepareStatement(String.format("SELECT * FROM Monde"));
         Monde m = new Monde(laTable.getString("Monde"));
 
         ResultSet laTable = this.getSQL("Piece", nomMonde);
