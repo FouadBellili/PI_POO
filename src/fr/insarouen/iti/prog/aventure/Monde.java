@@ -2,8 +2,10 @@ package fr.insarouen.iti.prog.aventure;
 
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.elements.Executable;
+import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
+import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 
 import java.util.HashMap;
 import java.util.Collection;
@@ -92,6 +94,14 @@ public class Monde implements Serializable{
 
     public Collection<Piece> getPieces(){
         return this.getEntites(Piece.class);
+    }
+
+    public Collection<PiedDeBiche> getPiedDeBiches(){
+        return this.getEntites(PiedDeBiche.class);
+    }
+
+    public Collection<Porte> getPortes(){
+        return this.getEntites(Porte.class);
     }
 
     /**
