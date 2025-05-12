@@ -35,8 +35,8 @@ import java.sql.SQLException;
      * @param url lien permettant d'établir la connection avec la base.
      * @exception SQLException exceptions liées à SQL.
      */
-    public LecteurBD(String url) throws SQLException {
-        this.connection = DriverManager.getConnection(url);
+    public LecteurBD(String url,String usr) throws SQLException {
+        this.connection = DriverManager.getConnection(url,usr,usr);
     }
 
     /**

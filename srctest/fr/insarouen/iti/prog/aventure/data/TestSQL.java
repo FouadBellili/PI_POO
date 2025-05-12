@@ -54,8 +54,8 @@ public class TestSQL {
         piece1.deposer(pdb1);
         joueur = new JoueurHumain("j1", monde, 10, 20, piece2, pdb1);
 
-        record = new EnregistreurBD();
-        reader = new LecteurBD("");
+        record = new EnregistreurBD("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5");
+        reader = new LecteurBD("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5");
 
         record.enregistrer(monde, null);
         monde2 = reader.getMonde();
