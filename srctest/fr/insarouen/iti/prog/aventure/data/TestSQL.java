@@ -3,7 +3,8 @@ package fr.insarouen.iti.prog.aventure.data;
 import fr.insarouen.iti.prog.aventure.Monde; 
 import fr.insarouen.iti.prog.aventure.elements.Entite; 
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece; 
-import fr.insarouen.iti.prog.aventure.elements.structure.Porte; 
+import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
+import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain; 
 import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
 
@@ -44,18 +45,24 @@ public class TestSQL {
 
     @BeforeClass
     public static void  init() throws ITIAventureException, SQLException{
-        monde = new Monde("TestMonde");
+        monde = new Monde("TestMonde_2");
         piece1 = new Piece("piece", monde);
         piece2 = new Piece("piece2", monde);
 
         porte = new Porte(monde.genererNom("Porte"), monde, piece1, piece2);
-        pdb1 = new PiedDeBiche(monde.genererNom("PDB"), monde);
-        pdb2 = new PiedDeBiche(monde.genererNom("PDB"), monde);
-        piece1.deposer(pdb1);
-        joueur = new JoueurHumain("j1", monde, 10, 20, piece2, pdb1);
+        System.out.println("Sheee");
 
-        record = new EnregistreurBD("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5");
-        reader = new LecteurBD("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5");
+        pdb1 = new PiedDeBiche(monde.genererNom("PDB"), monde);
+        System.out.println(pdb1.getNom());
+        pdb2 = new PiedDeBiche(monde.genererNom("PDB"), monde);
+        System.out.println(pdb2.getNom());
+        piece1.deposer(pdb1);
+        joueur = new JoueurHumain("j1", monde, 10, 20, piece2, pdb2);
+
+        Connection conn = DriverManager.getConnection("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5", "grtt5");
+
+        record = new EnregistreurBD(conn);
+        reader = new LecteurBD(conn);
 
         record.enregistrer(monde, null);
         monde2 = reader.getMonde();

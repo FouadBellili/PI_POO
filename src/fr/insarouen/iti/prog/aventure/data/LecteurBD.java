@@ -32,11 +32,11 @@ import java.sql.SQLException;
 
     /**
      * Constructeur de la classe LecteurBD.
-     * @param url lien permettant d'établir la connection avec la base.
+     * @param c Connection avec la base.
      * @exception SQLException exceptions liées à SQL.
      */
-    public LecteurBD(String url,String usr) throws SQLException {
-        this.connection = DriverManager.getConnection(url,usr,usr);
+    public LecteurBD(Connection c) throws SQLException {
+        this.connection = c;
     }
 
     /**
@@ -62,11 +62,12 @@ import java.sql.SQLException;
      * @see Monde
      */
     public Monde getMonde() throws SQLException, ITIAventureException {
-        this.connection.prepareStatement(String.format("SELECT * FROM Monde"));
-        Monde m = new Monde("Monde");
+        ResultSet laTable = this.connection.prepareStatement(String.format("SELECT * FROM Monde")).executeQuery();
+        Monde m = new Monde(laTable.getString("nom"));
+        System.out.println(m.getNom());
 
         ResultSet tableObjets; 
-        ResultSet laTable = this.getSQL("Piece", m.getNom());
+        laTable = this.getSQL("Piece", m.getNom());
         while (laTable.next()){
             Piece p = new Piece(laTable.getString("nom"), m);
             tableObjets = this.connection.prepareStatement(String.format("SELECT * FROM PieceContient WHERE nomPiece = %s",
