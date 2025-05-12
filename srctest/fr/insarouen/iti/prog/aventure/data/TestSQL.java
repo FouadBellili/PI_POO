@@ -45,17 +45,14 @@ public class TestSQL {
 
     @BeforeClass
     public static void  init() throws ITIAventureException, SQLException{
-        monde = new Monde("TestMonde_2");
+        monde = new Monde("testmonde_2");
         piece1 = new Piece("piece", monde);
         piece2 = new Piece("piece2", monde);
 
         porte = new Porte(monde.genererNom("Porte"), monde, piece1, piece2);
-        System.out.println("Sheee");
 
         pdb1 = new PiedDeBiche(monde.genererNom("PDB"), monde);
-        System.out.println(pdb1.getNom());
         pdb2 = new PiedDeBiche(monde.genererNom("PDB"), monde);
-        System.out.println(pdb2.getNom());
         piece1.deposer(pdb1);
         joueur = new JoueurHumain("j1", monde, 10, 20, piece2, pdb2);
 
@@ -72,8 +69,12 @@ public class TestSQL {
     public void testLecture(){
         Collection<Entite> listeEntites = new ArrayList<Entite>();
         listeEntites = monde2.getEntites();
+        // System.out.println("");
+        // System.out.println(monde);
+        // System.out.println(monde2);
         for (Entite e : listeEntites){
-            assertThat(e, equalTo(monde.getEntite(e.getNom())));
+            // System.out.println(e);
+            assertThat(e.toString(), equalTo(monde.getEntite(e.getNom()).toString()));
         }
     }
 }

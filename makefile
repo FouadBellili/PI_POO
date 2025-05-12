@@ -29,7 +29,7 @@ run:
 	java -classpath $(CLASSTESTPATH) fr.insarouen.iti.prog.aventure.Main
 
 runtest:
-	java -classpath $(CLASSTESTPATH) org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.AllTests
+	java -classpath $(CLASSTESTPATH):/usr/share/java/postgresql-jdbc4.jar org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.AllTests
 
 runtestprof:
 	java -classpath $(CLASSTESTPROFPATH) org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.AllTests

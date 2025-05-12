@@ -48,7 +48,7 @@ import java.sql.SQLException;
      * @see Connection#prepareStatement
      */
     private ResultSet getSQL(String nomClasse, String nom) throws SQLException{
-        PreparedStatement pst = this.connection.prepareStatement(String.format("SELECT * FROM %s WHERE nomMonde = %s",
+        PreparedStatement pst = this.connection.prepareStatement(String.format("SELECT * FROM %s WHERE nomMonde = '%s'",
                                                                     nomClasse, nom));
         return pst.executeQuery();
     }
@@ -62,44 +62,48 @@ import java.sql.SQLException;
      * @see Monde
      */
     public Monde getMonde() throws SQLException, ITIAventureException {
-        ResultSet laTable = this.connection.prepareStatement(String.format("SELECT * FROM Monde")).executeQuery();
-        Monde m = new Monde(laTable.getString("nom"));
-        System.out.println(m.getNom());
-
-        ResultSet tableObjets; 
-        laTable = this.getSQL("Piece", m.getNom());
-        while (laTable.next()){
-            Piece p = new Piece(laTable.getString("nom"), m);
-            tableObjets = this.connection.prepareStatement(String.format("SELECT * FROM PieceContient WHERE nomPiece = %s",
-                                                            p.getNom())).executeQuery();
-            while (tableObjets.next()){
-                p.deposer((PiedDeBiche)m.getEntite(tableObjets.getString("nomPdb")));
-            }
+        ResultSet tableObjets;
+        ResultSet laTable = this.connection.prepareStatement(String.format("SELECT * FROM monde")).executeQuery();
+        Monde m;
+        if (laTable.next()){
+            m = new Monde(laTable.getString("nom"));
+        }
+        else {
+            m = new Monde("NouveauMonde");
         }
 
-        
-        laTable = this.getSQL("Porte", m.getNom());
-        while (laTable.next()){
-            Porte p = new Porte(laTable.getString("nom"), m,
-                                (Piece)m.getEntite(laTable.getString("nomPiece1")),
-                                (Piece)m.getEntite(laTable.getString("nomPiece1")));
-        }
-
-        
         laTable = this.getSQL("PiedDeBiche", m.getNom());
         while (laTable.next()){
             PiedDeBiche pdb = new PiedDeBiche(laTable.getString("nom"), m);
         }
 
+        laTable = this.getSQL("Piece", m.getNom());
+        while (laTable.next()){
+            Piece p = new Piece(laTable.getString("nom"), m);
+            tableObjets = this.connection.prepareStatement(String.format("SELECT * FROM PieceContient WHERE nomPiece = '%s'",
+                                                            p.getNom())).executeQuery();
+            while (tableObjets.next()){
+                p.deposer((PiedDeBiche)m.getEntite(tableObjets.getString("nomPdb")));
+            }
+        }
+        
+        laTable = this.getSQL("Porte", m.getNom());
+        while (laTable.next()){
+            Porte p = new Porte(laTable.getString("nom"), m,
+                                (Piece)m.getEntite(laTable.getString("nomPiece1")),
+                                (Piece)m.getEntite(laTable.getString("nomPiece2")));
+        }
+
         laTable = this.getSQL("JoueurHumain", m.getNom());
         while (laTable.next()){
             JoueurHumain joueur = new JoueurHumain(laTable.getString("nom"), m,
-                                                    laTable.getInt("pointsDeVie"),
-                                                    laTable.getInt("pointsDeForce"),
+                                                    laTable.getInt("ptVie"),
+                                                    laTable.getInt("ptForce"),
                                                     (Piece)m.getEntite(laTable.getString("nomPiece")));
-            tableObjets = this.connection.prepareStatement(String.format("SELECT * FROM JoueurPossede WHERE nomJoueur = %s",
+            tableObjets = this.connection.prepareStatement(String.format("SELECT * FROM JoueurPossede WHERE nomJoueur = '%s'",
                                                             joueur.getNom())).executeQuery();
             while (tableObjets.next()){
+                joueur.getPiece().deposer((PiedDeBiche)m.getEntite(tableObjets.getString("nomPdb")));
                 joueur.prendre((PiedDeBiche)m.getEntite(tableObjets.getString("nomPdb")));
             }
         }
