@@ -1,0 +1,7 @@
+DELETE FROM PieceContient;
+DELETE FROM JoueurPossede;
+DELETE FROM JoueurHumain;
+DELETE FROM PiedDeBiche;
+DELETE FROM Porte;
+DELETE FROM Piece;
+DELETE FROM Monde;
