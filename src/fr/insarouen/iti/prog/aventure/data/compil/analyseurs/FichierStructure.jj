@@ -24,15 +24,15 @@ package fr.insarouen.iti.prog.aventure.data.compil.analyseurs;
 import java.util.Collection;
 import java.util.HashSet;
 
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Affectation;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.AppelFonction;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Argument;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Config;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Entier;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.ID;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.NomFonction;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Texte;
-
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Affectation;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.AppelFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Argument;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Config;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Entier;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.ID;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.NomFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Texte;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat;
 public class FichierStructure{
 }
 
@@ -82,7 +82,7 @@ ID identifiant():
     String texte;
 }
 {
-    texte = <ID>
+    texte = <ID>.image
     { return new ID(texte); }
 }
 
@@ -102,9 +102,9 @@ AppelFonction appelFonction():
 NomFonction nomFonction():
 {
     String nom;
-}
+} 
 {
-    nom = <IDF>
+    nom = <IDF>.image
     { return NomFonction.valueOf(nom.toUpperCase()); }
 }
 
@@ -139,9 +139,10 @@ Argument argument():
 Entier entier():
 {
     int valeur;
+    Token token;
 }
 {
-    valeur = <INT>
+    valeur = <INT>.image
     {return new Entier(valeur);}
 }
 
@@ -150,15 +151,17 @@ Texte texte():
     String texte;
 }
 {
-    texte = <TEXTE>
+    texte = <TEXTE>.image
     {return new Texte(texte);}
 }
 
 Etat etat():
 {
     String etat;
+    Token token;
 }
 {
-    etat = <SUCCES> | <ECHEC> | <ENCOURS>
+    token = <SUCCES> | <ECHEC> | <ENCOURS>
+    etat = token.image
     { return new Etat(etat); }
 }

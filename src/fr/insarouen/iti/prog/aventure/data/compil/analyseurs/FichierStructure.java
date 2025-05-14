@@ -4,15 +4,15 @@ package fr.insarouen.iti.prog.aventure.data.compil.analyseurs;
 import java.util.Collection;
 import java.util.HashSet;
 
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Affectation;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.AppelFonction;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Argument;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Config;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Entier;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.ID;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.NomFonction;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Texte;
-
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Affectation;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.AppelFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Argument;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Config;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Entier;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.ID;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.NomFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Texte;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat;
 public class FichierStructure implements FichierStructureConstants {
 
   final public Config config() throws ParseException {
@@ -47,7 +47,7 @@ public class FichierStructure implements FichierStructureConstants {
 
   final public ID identifiant() throws ParseException {
     String texte;
-    texte = jj_consume_token(ID);
+    texte = jj_consume_token(ID).image;
       {if (true) return new ID(texte);}
     throw new Error("Missing return statement in function");
   }
@@ -65,7 +65,7 @@ public class FichierStructure implements FichierStructureConstants {
 
   final public NomFonction nomFonction() throws ParseException {
     String nom;
-    nom = jj_consume_token(IDF);
+    nom = jj_consume_token(IDF).image;
       {if (true) return NomFonction.valueOf(nom.toUpperCase());}
     throw new Error("Missing return statement in function");
   }
@@ -141,7 +141,7 @@ public class FichierStructure implements FichierStructureConstants {
 
   final public Texte texte() throws ParseException {
     String texte;
-    texte = jj_consume_token(TEXTE);
+    texte = jj_consume_token(TEXTE).image;
      {if (true) return new Texte(texte);}
     throw new Error("Missing return statement in function");
   }
@@ -150,7 +150,7 @@ public class FichierStructure implements FichierStructureConstants {
     String etat;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case SUCCES:
-      etat = jj_consume_token(SUCCES);
+      etat = jj_consume_token(SUCCES).image;
       break;
     case ECHEC:
       jj_consume_token(ECHEC);

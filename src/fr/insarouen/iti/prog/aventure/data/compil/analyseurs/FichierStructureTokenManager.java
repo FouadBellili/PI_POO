@@ -2,14 +2,15 @@
 package fr.insarouen.iti.prog.aventure.data.compil.analyseurs;
 import java.util.Collection;
 import java.util.HashSet;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Affectation;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.AppelFonction;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Argument;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Config;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Entier;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.ID;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.NomFonction;
-import fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait.Texte;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Affectation;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.AppelFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Argument;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Config;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Entier;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.ID;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.NomFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Texte;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat;
 
 /** Token Manager. */
 public class FichierStructureTokenManager implements FichierStructureConstants

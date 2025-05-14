@@ -1,4 +1,4 @@
-package fr.insarouen.iti.prog.aventure.data.compil.arbreSyntaxiqueAbstrait;
+package fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait;
 
 public enum NomFonction {
     MONDE,
