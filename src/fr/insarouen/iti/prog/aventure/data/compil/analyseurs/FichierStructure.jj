@@ -94,7 +94,9 @@ AppelFonction appelFonction():
 }
 {
     nomFonction = NomFonction();
+    <PARAG>
     arguments = arguments();
+    <PARAD>
     { return new AppelFonction(nomFonction, arguments); }
 }
 
@@ -110,16 +112,20 @@ NomFonction nomFonction():
 Collection<Argument> arguments():
 {
     Collection<Argument> arguments = new HashSet<Argument>();
-    Argument arg
+    Argument arg;
 }
 {
     (arg = argument() {
         arguments.add(arg);
-    })*
+    }
+    ( <VIRGULE> arg = argument() {
+        arguments.add(arg);
+    })* )?
     {
         return arguments;
     }
 }
+
 
 Argument argument():
 {}

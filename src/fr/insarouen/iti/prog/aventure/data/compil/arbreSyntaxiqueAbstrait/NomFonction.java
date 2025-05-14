@@ -6,7 +6,5 @@ public enum NomFonction {
     PORTE,
     HUMAIN,
     CDF_VIVANT_DANS_PIECE,
-    SERRURE,
-    PASSAGE_SECRET,
-    TRAPE;
+    SERRURE;
 }

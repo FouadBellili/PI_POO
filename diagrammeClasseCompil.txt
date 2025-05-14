@@ -17,9 +17,11 @@ class ID {
 }
 
 class AppelFonction {
+    - nomFonction : NomFonction
     - arguments : Collection<Argument>
 
     + AppelFonction(arguments : Collection<Argument>)
+    + getNomFonction() : NomFonction
     + getArguments() : Collection<Argument>
 }
 
@@ -49,6 +51,23 @@ class Config {
     + getAffectations() : Collection<Affectation>
 }
 
+enum NomFonction {
+    MONDE
+    PIECE
+    PORTE
+    HUMAIN
+    MONSTRE
+    CLE
+    SERRURE
+    PIEDDEPICHE
+    CDF_VIVANT_DANS_PIECE
+    CDF_VIVANT_DANS_PIECE_ET_POSSEDE_OBJETS
+    CDF_VIVANT_MORT
+    CDF_VIVANT_POSSEDE_OBJETS
+    CONJONCTION_CDF
+    SERRURE
+}
+
 interface Argument
 
 Entier ..|> Argument
@@ -58,7 +77,7 @@ Texte ..|> Argument
 Etat ..|> Argument
 
 
-
+AppelFonction --> NomFonction : 1
 Affectation --> ID : 1
 Affectation --> AppelFonction : 1
 AppelFonction *-- "0..*" Argument : arguments
