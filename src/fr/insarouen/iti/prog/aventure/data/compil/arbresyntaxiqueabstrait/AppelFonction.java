@@ -1,5 +1,6 @@
 package fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.ArrayList;
 
