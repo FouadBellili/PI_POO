@@ -21,7 +21,8 @@ options {
 PARSER_BEGIN(FichierStructure)
 package fr.insarouen.iti.prog.aventure.data.compil.analyseurs;
 
-import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.HashSet;
 
 import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Affectation;
@@ -33,6 +34,7 @@ import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.ID;
 import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.NomFonction;
 import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Texte;
 import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat;
+
 public class FichierStructure{
 }
 
@@ -54,7 +56,7 @@ TOKEN : {
 
 Config config():
 {
-    HashSet<Affectation> listeAffectations = new HashSet<Affectation>();
+    List<Affectation> listeAffectations = new ArrayList<Affectation>();
     Affectation affectation;
 }
 {
@@ -72,6 +74,7 @@ Affectation affectation():
 }
 {
     id = identifiant()
+    <AFF>
     appelFonction = appelFonction()
 
     { return new Affectation(id, appelFonction); }
@@ -89,7 +92,7 @@ ID identifiant():
 AppelFonction appelFonction():
 {
     NomFonction nomFonction;
-    Collection<Argument> arguments;
+    List<Argument> arguments;
 }
 {
     nomFonction = nomFonction()
@@ -110,7 +113,7 @@ NomFonction nomFonction():
 
 Collection<Argument> arguments():
 {
-    Collection<Argument> arguments = new HashSet<Argument>();
+    List<Argument> arguments = new ArrayList<Argument>();
     Argument arg;
 }
 {

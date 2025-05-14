@@ -18,11 +18,11 @@ class ID {
 
 class AppelFonction {
     - nomFonction : NomFonction
-    - arguments : Collection<Argument>
+    - arguments : List<Argument>
 
-    + AppelFonction(arguments : Collection<Argument>)
+    + AppelFonction(arguments : List<Argument>)
     + getNomFonction() : NomFonction
-    + getArguments() : Collection<Argument>
+    + getArguments() : List<Argument>
 }
 
 class Entier {
@@ -45,10 +45,10 @@ class Etat {
 }
 
 class Config {
-    - affectations : Collection<Affectation>
+    - affectations : List<Affectation>
 
-    + Config(affectations : Collection<Affectation>)
-    + getAffectations() : Collection<Affectation>
+    + Config(affectations : List<Affectation>)
+    + getAffectations() : List<Affectation>
 }
 
 enum NomFonction {
@@ -59,13 +59,12 @@ enum NomFonction {
     MONSTRE
     CLE
     SERRURE
-    PIEDDEPICHE
+    PIEDDEBICHE
     CDF_VIVANT_DANS_PIECE
     CDF_VIVANT_DANS_PIECE_ET_POSSEDE_OBJETS
     CDF_VIVANT_MORT
     CDF_VIVANT_POSSEDE_OBJETS
     CONJONCTION_CDF
-    SERRURE
 }
 
 interface Argument

@@ -1,15 +1,17 @@
 package fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait;
 
-import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
+
 
 public class Config {
-    private Collection<Affectation> affectations;
+    private List<Affectation> affectations;
 
-    public Config(Collection<Affectation> affectations){
-        this.affectations = affectations;
+    public Config(List<Affectation> affectations){
+        this.affectations = new ArrayList<Affectation>(affectations);
     }
 
-    public Collection<Affectation> getAffectations(){
-        return this.affectations;
+    public List<Affectation> getAffectations(){
+        return List.copyOf(this.affectations);
     }
 }

@@ -1,18 +1,20 @@
 package fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait;
 
-import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
+
 
 public class AppelFonction {
-     private Collection<Argument> arguments;
+     private List<Argument> arguments;
      private NomFonction nomFonction;
 
      public AppelFonction(NomFonction nomFonction, Collection<Argument> arguments) {
           this.nomFonction = nomFonction;
-          this.arguments = arguments;
+          this.arguments = new ArrayList<Argument>(arguments);
      }
 
-     public Collection<Argument> getArguments(){
-          return this.arguments;
+     public List<Argument> getArguments(){
+          return List.copyOf(this.arguments);
      }
 
      public NomFonction getNomFonction(){
