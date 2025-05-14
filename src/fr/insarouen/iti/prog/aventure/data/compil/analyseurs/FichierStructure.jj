@@ -138,12 +138,12 @@ Argument argument():
 
 Entier entier():
 {
-    int valeur;
+    String valeur;
     Token token;
 }
 {
     valeur = <INT>.image
-    {return new Entier(valeur);}
+    {return new Entier(Integer.parseInt(valeur));}
 }
 
 Texte texte():
@@ -157,11 +157,9 @@ Texte texte():
 
 Etat etat():
 {
-    String etat;
-    Token token;
+    Token etat;
 }
 {
-    token = <SUCCES> | <ECHEC> | <ENCOURS>
-    etat = token.image
-    { return new Etat(etat); }
+    etat = <SUCCES> | <ECHEC> | <ENCOURS>
+    { return new Etat(etat.image); }
 }

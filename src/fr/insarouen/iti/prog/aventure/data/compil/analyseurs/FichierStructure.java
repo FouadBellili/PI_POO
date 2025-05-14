@@ -133,9 +133,10 @@ public class FichierStructure implements FichierStructureConstants {
   }
 
   final public Entier entier() throws ParseException {
-    int valeur;
-    valeur = jj_consume_token(INT);
-     {if (true) return new Entier(valeur);}
+    String valeur;
+    Token token;
+    valeur = jj_consume_token(INT).image;
+     {if (true) return new Entier(Integer.parseInt(valeur));}
     throw new Error("Missing return statement in function");
   }
 
@@ -147,17 +148,17 @@ public class FichierStructure implements FichierStructureConstants {
   }
 
   final public Etat etat() throws ParseException {
-    String etat;
+    Token etat;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case SUCCES:
-      etat = jj_consume_token(SUCCES).image;
+      etat = jj_consume_token(SUCCES);
       break;
     case ECHEC:
       jj_consume_token(ECHEC);
       break;
     case ENCOURS:
       jj_consume_token(ENCOURS);
-      {if (true) return new Etat(etat);}
+      {if (true) return new Etat(etat.image);}
       break;
     default:
       jj_la1[4] = jj_gen;
