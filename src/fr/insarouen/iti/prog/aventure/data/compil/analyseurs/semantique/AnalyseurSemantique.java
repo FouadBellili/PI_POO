@@ -1,0 +1,74 @@
+package fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique;
+
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Affectation;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.AppelFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Argument;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Config;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Entier;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.ID;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.NomFonction;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Texte;
+
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.TypeArgumentIncorrectException;
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.AnalyseurSemantiqueException;
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.NombreArgumentIncorrectException;
+
+import java.util.Collection;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AnalyseurSemantique {
+
+    public AnalyseurSemantique(Config ast) throws AnalyseurSemantiqueException{
+        Collection<Affectation> affectations = ast.getAffectations();
+        
+        for (Affectation aff : affectations){
+            this.analyseAffectation(aff.getAppel());
+        }
+    }
+
+    public void analyseAffectation(AppelFonction appel) throws AnalyseurSemantiqueException {
+        switch(appel.getNomFonction()){
+            case NomFonction.MONDE:
+                checkParametres(appel.getArguments(), 1, ID.class);
+                break;
+            case NomFonction.PIECE:
+                checkParametres(appel.getArguments(), 2, ID.class, Texte.class);
+                break;
+            case NomFonction.PORTE:
+                checkParametres(appel.getArguments(), 5, ID.class, Texte.class, ID.class, ID.class, AppelFonction.class);
+                break;
+            case NomFonction.HUMAIN:
+                checkParametres(appel.getArguments(), 5, ID.class, Texte.class, Entier.class, Entier.class, ID.class);
+                break;
+            case NomFonction.SERRURE:
+                checkParametres(appel.getArguments(), 1, ID.class);
+                break;
+            case NomFonction.CLE:
+                checkParametres(appel.getArguments(), 1, ID.class, ID.class);
+                break;
+            case NomFonction.CDF_VIVANT_DANS_PIECE:
+                checkParametres(appel.getArguments(), 3, Etat.class, ID.class, ID.class);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void checkParametres(Collection<Argument> args, int nbParam, Class<?>... typesAttendus) throws AnalyseurSemantiqueException {
+        List<Argument> listArgs = new ArrayList<Argument>(args);
+        
+        if (listArgs.size() == nbParam){
+            throw new NombreArgumentIncorrectException(String.format("%d arguments au lieu de 1", listArgs.size()));
+        }
+
+        for (int i = 0; i<listArgs.size(); i++){
+            if (typesAttendus[i].isInstance(listArgs.get(i))){
+            throw new TypeArgumentIncorrectException(String.format("Type incorrect \n attendu : %s\n donné : %s",
+                                                    typesAttendus[i].toString(),
+                                                    listArgs.get(i).getClass().toString()));
+        }
+        }
+    }
+}
