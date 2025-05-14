@@ -37,7 +37,6 @@ public class FichierStructure{
 }
 
 PARSER_END(FichierStructure)
-package fr.insarouen.iti.prog.aventure.data.compil;
 
 TOKEN : {
     <IDF : "monde" | "piedDeBiche" | "piece" | "humain" | "porte">
@@ -49,7 +48,7 @@ TOKEN : {
     |   < PARAD : ")" >
     |   < AFF : "=">
     |   <ID : "[a-z,A-Z,0-9]+">
-    |   <INT : ["[1-9][0-9]+",0] >
+    |   <INT : "0|[1-9][0-9]*" >
     |   <TEXTE : "\"[a-z,A-Z,0-9]*\"">
 }
 
@@ -60,7 +59,7 @@ Config config():
 }
 {
     (
-        affectation = Affectation() { listeAffectations.add(affectation); }
+        affectation = affectation() { listeAffectations.add(affectation); }
     )*
      <EOF>
      { return new Config(listeAffectations);}
@@ -72,18 +71,18 @@ Affectation affectation():
     AppelFonction appelFonction;
 }
 {
-    id = Identifiant();
-    appelFonction = AppelFonction();
+    id = identifiant()
+    appelFonction = appelFonction()
 
     { return new Affectation(id, appelFonction); }
 }
 
 ID identifiant():
 {
-    String texte
+    String texte;
 }
 {
-    texte = <ID>;
+    texte = <ID>
     { return new ID(texte); }
 }
 
@@ -93,9 +92,9 @@ AppelFonction appelFonction():
     Collection<Argument> arguments;
 }
 {
-    nomFonction = NomFonction();
+    nomFonction = nomFonction()
     <PARAG>
-    arguments = arguments();
+    arguments = arguments()
     <PARAD>
     { return new AppelFonction(nomFonction, arguments); }
 }
@@ -105,7 +104,7 @@ NomFonction nomFonction():
     String nom;
 }
 {
-    nom = <IDF>;
+    nom = <IDF>
     { return NomFonction.valueOf(nom.toUpperCase()); }
 }
 
@@ -130,11 +129,11 @@ Collection<Argument> arguments():
 Argument argument():
 {}
 {
-      Entier()
-   | Texte()
-   | Identifiant()
-   | AppelFonction()
-   | Etat()
+      entier()
+   | texte()
+   | identifiant()
+   | appelFonction()
+   | etat()
 } 
 
 Entier entier():
@@ -142,7 +141,7 @@ Entier entier():
     int valeur;
 }
 {
-    valeur = <INT>;
+    valeur = <INT>
     {return new Entier(valeur);}
 }
 
@@ -160,6 +159,6 @@ Etat etat():
     String etat;
 }
 {
-    etat = <SUCCES> | <ECHEC> | <ENCOURS>;
+    etat = <SUCCES> | <ECHEC> | <ENCOURS>
     { return new Etat(etat); }
 }

@@ -42,5 +42,8 @@ clean:
 
 cleanall: clean
 	rm -rf $(CLASSTESTPROFDIR)
+	
+javacc :
+	javacc -OUTPUT_DIRECTORY=src/fr/insarouen/iti/prog/aventure/data/compil/analyseurs/ src/fr/insarouen/iti/prog/aventure/data/compil/analyseurs/FichierStructure.jj
 
 .PHONY: all compil compiltest run runtest runtestprof clean cleanall doc

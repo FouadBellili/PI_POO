@@ -6,7 +6,7 @@ public class AppelFonction {
      private Collection<Argument> arguments;
      private NomFonction nomFonction;
 
-     public AppelFonction(NomFonction nomFonction, <Argument> arguments) {
+     public AppelFonction(NomFonction nomFonction, Collection<Argument> arguments) {
           this.nomFonction = nomFonction;
           this.arguments = arguments;
      }
