@@ -45,25 +45,23 @@ public class LecteurCompil implements Lecteur {
         FichierStructure parser = new FichierStructure(reader);
         Config config = parser.config();
 
-        visiter(config);
+        config.accepter(this);
     }
 
     private void visiter(Config config) throws Exception {
-        config.accepter(this);
         for (Affectation affectation : config.getAffectations()) {
-            visiter(affectation);
+            affectation.accepter(this);
         }
     }
 
     private void visiter(Affectation affectation) throws Exception {
-        affectation.accepter(this);
         String nomVariable = affectation.getId().getNom();
         Object var = this.variables.get(nomVariable);
         if (!var.equals(null)){
             throw new VariableNonDéfinieException(String.format("La variable %s est déjà utilisée", nomVariable));
         }
         AppelFonction appel = affectation.getAppel();
-        Object resultat = visiter(appel);
+        Object resultat = appel.accepter(this);
         this.variables.put(nomVariable, resultat);
     }
 
@@ -72,7 +70,7 @@ public class LecteurCompil implements Lecteur {
         List<Object> args = new ArrayList<>();
         for (Argument arg : appel.getArguments()) {
             if (arg instanceof AppelFonction) {
-                args.add(visiter((AppelFonction) arg));
+                args.add(((AppelFonction) arg).accepter(this));
             } else if (arg instanceof ID) {
                 Object var = this.variables.get(((ID) arg).getNom());
                 if (var.equals(null)){
