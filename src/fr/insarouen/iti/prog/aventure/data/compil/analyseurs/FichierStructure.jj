@@ -163,6 +163,8 @@ Etat etat():
     Token etat;
 }
 {
-    etat = (<SUCCES> | <ECHEC> | <ENCOURS>)
+    ( etat = <SUCCES> )
+    | ( etat = <ECHEC> )
+    | ( etat= <ENCOURS> )
     { return new Etat(etat.image); }
 }
