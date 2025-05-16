@@ -1,7 +1,8 @@
 package fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique;
 
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.SemantiqueException;
 
-public class VariableNonDéfinieException extends AnalyseurSemantiqueException {
+public class VariableNonDéfinieException extends SemantiqueException {
     /**
      * Constructeur avec message d'erreur et cause
      * @param message Chaine de caractères explicitant l'erreur
