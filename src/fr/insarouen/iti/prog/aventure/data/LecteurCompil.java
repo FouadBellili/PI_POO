@@ -28,12 +28,12 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.HashMap;
 
-public class LecteurCompl implements Lecteur {
+public class LecteurCompil implements Lecteur {
     private Monde monde;
     private List<ConditionDeFin> conditions;
     private Map<String, Object> variables;
 
-    public LecteurCompl(Reader reader) throws Exception {
+    public LecteurCompil(Reader reader) throws Exception {
         this.conditions = new ArrayList<>();
         this.variables = new HashMap<>();
 
@@ -64,7 +64,8 @@ public class LecteurCompl implements Lecteur {
             } else if (arg instanceof Entier) {
                 args.add(((Entier) arg).getValeur());
             } else if (arg instanceof fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) {
-                String etatStr = ((fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) arg).toString();
+                String etatStr = ((fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) arg)
+                        .toString();
                 args.add(EtatDuJeu.valueOf(etatStr));
             }
         }
