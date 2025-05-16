@@ -38,7 +38,7 @@ public class LecteurCompil implements Lecteur {
     private List<ConditionDeFin> conditions;
     private Map<String, Object> variables;
 
-    public LecteurCompil(Reader reader) throws Exception {
+    public LecteurCompil(Reader reader) implements Visiteur throws Exception {
         this.conditions = new ArrayList<>();
         this.variables = new HashMap<>();
 
@@ -49,12 +49,14 @@ public class LecteurCompil implements Lecteur {
     }
 
     private void visiter(Config config) throws Exception {
+        config.accepter(this);
         for (Affectation affectation : config.getAffectations()) {
             visiter(affectation);
         }
     }
 
     private void visiter(Affectation affectation) throws Exception {
+        affectation.accepter(this);
         String nomVariable = affectation.getId().getNom();
         Object var = this.variables.get(nomVariable);
         if (!var.equals(null)){
@@ -66,6 +68,7 @@ public class LecteurCompil implements Lecteur {
     }
 
     private Object visiter(AppelFonction appel) throws Exception {
+        appel.accepter(this);
         List<Object> args = new ArrayList<>();
         for (Argument arg : appel.getArguments()) {
             if (arg instanceof AppelFonction) {
