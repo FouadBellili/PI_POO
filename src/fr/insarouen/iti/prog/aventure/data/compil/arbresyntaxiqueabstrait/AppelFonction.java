@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 
-public class AppelFonction {
+public class AppelFonction implements Argument {
      private List<Argument> arguments;
      private NomFonction nomFonction;
 

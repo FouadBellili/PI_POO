@@ -130,13 +130,16 @@ List<Argument> arguments():
 
 
 Argument argument():
-{}
 {
-      entier()
-   | texte()
-   | identifiant()
-   | appelFonction()
-   | etat()
+    Argument argument;
+}
+{
+    (argument = entier())
+   | (argument = texte())
+   | (argument = identifiant())
+   | (argument = appelFonction())
+   | (argument = etat())
+   {return argument;}
 }
 
 Entier entier():
