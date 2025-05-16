@@ -11,16 +11,25 @@ import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.NomFon
 import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Texte;
 
 import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.TypeArgumentIncorrectException;
-import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.AnalyseurSemantiqueException;
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.SemantiqueException;
 import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.NombreArgumentIncorrectException;
 
 import java.util.Collection;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AnalyseurSemantique {
+/**
+ * Classe représentant l'analyseur Sémantique
+ */
 
-    public AnalyseurSemantique(Config ast) throws AnalyseurSemantiqueException{
+public class Semantique {
+
+    /**
+     * Constructeur à partir d'un AST. Il peut retourner l'erreur SemantiqueException.
+     * @see SemantiqueException.
+     * @param ast un Config représentant l'AST.
+     */
+    public Semantique(Config ast) throws SemantiqueException{
         Collection<Affectation> affectations = ast.getAffectations();
         
         for (Affectation aff : affectations){
@@ -28,71 +37,71 @@ public class AnalyseurSemantique {
         }
     }
 
-    public void analyseAffectation(AppelFonction appel) throws AnalyseurSemantiqueException {
-        switch(appel.getNomFonction()){
+    public void accepter(Visiteur v) throws SemantiqueException {
+        switch(this.getNomFonction()){
             case NomFonction.MONDE:
-                checkParametres(appel.getArguments(), 1, ID.class);
+                this.checkParametres(this.getArguments(), 1, true,  ID.class);
                 break;
             case NomFonction.PIECE:
-                checkParametres(appel.getArguments(), 2, ID.class, Texte.class);
+                this.checkParametres(this.getArguments(), 2, true, ID.class, Texte.class);
                 break;
             case NomFonction.PORTE:
-                checkParametres(appel.getArguments(), 5, ID.class, Texte.class, ID.class, ID.class, AppelFonction.class);
+                this.checkParametres(this.getArguments(), 5, true, ID.class, Texte.class, ID.class, ID.class, AppelFonction.class);
                 break;
             case NomFonction.HUMAIN:
-                checkParametresIndef(appel.getArguments(), 5, ID.class, Texte.class, Entier.class, Entier.class, ID.class, ID.class);
+                this.checkParametres(this.getArguments(), 5, false, ID.class, Texte.class, Entier.class, Entier.class, ID.class, ID.class);
                 break;
             case NomFonction.PIEDDEBICHE:
-                checkParametres(appel.getArguments(), 2, ID.class, Texte.class);
+                this.checkParametres(this.getArguments(), 2, true, ID.class, Texte.class);
                 break;
             case NomFonction.SERRURE:
-                checkParametres(appel.getArguments(), 1, ID.class);
+                this.checkParametres(this.getArguments(), 1, true, ID.class);
                 break;
             case NomFonction.CLE:
-                checkParametres(appel.getArguments(), 1, ID.class, ID.class);
+                this.checkParametres(this.getArguments(), 1, true, ID.class, ID.class);
                 break;
             case NomFonction.CDF_VIVANT_DANS_PIECE:
-                checkParametres(appel.getArguments(), 3, Etat.class, ID.class, ID.class);
+                this.checkParametres(this.getArguments(), 3, true, Etat.class, ID.class, ID.class);
                 break;
             case NomFonction.CDF_VIVANT_DANS_PIECE_ET_POSSEDE_OBJETS:
-                checkParametresIndef(appel.getArguments(), 3, Etat.class, ID.class, ID.class);
+                this.checkParametres(this.getArguments(), 3, false, Etat.class, ID.class, ID.class);
                 break;
             case NomFonction.CDF_VIVANT_MORT:
-                checkParametres(appel.getArguments(), 2, Etat.class, ID.class);
+                this.checkParametres(this.getArguments(), 2, true, Etat.class, ID.class);
                 break;
             case NomFonction.CDF_VIVANT_POSSEDE_OBJETS:
-                checkParametresIndef(appel.getArguments(), 3, Etat.class, ID.class);
+                this.checkParametres(this.getArguments(), 3, true, Etat.class, ID.class);
                 break;
             case NomFonction.CONJONCTION_CDF:
-                checkParametresIndef(appel.getArguments(), 2, Etat.class, ID.class);
+                this.checkParametres(this.getArguments(), 2, false, Etat.class, ID.class);
                 break;
             default:
                 break;
         }
     }
 
-    public void checkParametres(Collection<Argument> args, int nbParam, Class<?>... typesAttendus) throws AnalyseurSemantiqueException {
-        List<Argument> listArgs = new ArrayList<Argument>(args);
+    // public void checkParametres(Collection<Argument> args, int nbParam, Class<?>... typesAttendus) throws SemantiqueException {
+    //     List<Argument> listArgs = new ArrayList<Argument>(args);
         
-        if (listArgs.size() == nbParam){
-            throw new NombreArgumentIncorrectException(String.format("%d arguments au lieu de %d",
-                                                        listArgs.size(), nbParam));
-        }
+    //     if (listArgs.size() == nbParam){
+    //         throw new NombreArgumentIncorrectException(String.format("%d arguments au lieu de %d",
+    //                                                     listArgs.size(), nbParam));
+    //     }
 
-        for (int i = 0; i<listArgs.size(); i++){
-            if (typesAttendus[i].isInstance(listArgs.get(i))){
-            throw new TypeArgumentIncorrectException(String.format("Type incorrect \n attendu : %s\n donné : %s",
-                                                    typesAttendus[i].toString(),
-                                                    listArgs.get(i).getClass().toString()));
-        }
-        }
-    }
+    //     for (int i = 0; i<listArgs.size(); i++){
+    //         if (typesAttendus[i].isInstance(listArgs.get(i))){
+    //         throw new TypeArgumentIncorrectException(String.format("Type incorrect \n attendu : %s\n donné : %s",
+    //                                                 typesAttendus[i].toString(),
+    //                                                 listArgs.get(i).getClass().toString()));
+    //     }
+    //     }
+    // }
 
-    public void checkParametresIndef(Collection<Argument> args, int nbParam, Class<?>... typesAttendus)
-                                    throws AnalyseurSemantiqueException {
+    public void checkParametres(Collection<Argument> args, int nbParam, Boolean nbFixeParam, Class<?>... typesAttendus)
+                                    throws SemantiqueException {
         List<Argument> listArgs = new ArrayList<Argument>(args);
 
-        if (listArgs.size() >= nbParam){
+        if ((nbFixeParam && listArgs.size() != nbParam) || listArgs.size() <= nbParam){
             throw new NombreArgumentIncorrectException(String.format("%d arguments au lieu de ",
                                                         listArgs.size(), nbParam));
         }
@@ -103,11 +112,13 @@ public class AnalyseurSemantique {
                                                     listArgs.get(i).getClass().toString()));
             }
         }
-        for (int i = nbParam; i<listArgs.size(); i++){
-            if (typesAttendus[typesAttendus.length -1].isInstance(listArgs.get(i))){
-            throw new TypeArgumentIncorrectException(String.format("Type incorrect \n attendu : %s\n donné : %s",
-                                                    typesAttendus[typesAttendus.length -1].toString(),
-                                                    listArgs.get(i).getClass().toString()));
+        if (!nbFixeParam){
+            for (int i = nbParam; i<listArgs.size(); i++){
+                if (typesAttendus[typesAttendus.length -1].isInstance(listArgs.get(i))){
+                throw new TypeArgumentIncorrectException(String.format("Type incorrect \n attendu : %s\n donné : %s",
+                                                        typesAttendus[typesAttendus.length -1].toString(),
+                                                        listArgs.get(i).getClass().toString()));
+                }
             }
         }
     }

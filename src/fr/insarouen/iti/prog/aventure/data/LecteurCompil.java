@@ -38,30 +38,39 @@ public class LecteurCompil implements Lecteur {
     private List<ConditionDeFin> conditions;
     private Map<String, Object> variables;
 
-    public LecteurCompil(Reader reader) throws Exception {
+    public LecteurCompil(Reader reader) implements Visiteur throws Exception {
         this.conditions = new ArrayList<>();
         this.variables = new HashMap<>();
 
         FichierStructure parser = new FichierStructure(reader);
         Config config = parser.config();
 
+        config.accepter(this);
+    }
+
+    private void visiter(Config config) throws Exception {
         for (Affectation affectation : config.getAffectations()) {
-            traiterAffectation(affectation);
+            affectation.accepter(this);
         }
     }
 
-    private void traiterAffectation(Affectation affectation) throws Exception {
+    private void visiter(Affectation affectation) throws Exception {
         String nomVariable = affectation.getId().getNom();
+        Object var = this.variables.get(nomVariable);
+        if (!var.equals(null)){
+            throw new VariableNonDéfinieException(String.format("La variable %s est déjà utilisée", nomVariable));
+        }
         AppelFonction appel = affectation.getAppel();
-        Object resultat = traiterAppelFonction(appel);
+        Object resultat = appel.accepter(this);
         this.variables.put(nomVariable, resultat);
     }
 
-    private Object traiterAppelFonction(AppelFonction appel) throws Exception {
+    private Object visiter(AppelFonction appel) throws Exception {
+        appel.accepter(this);
         List<Object> args = new ArrayList<>();
         for (Argument arg : appel.getArguments()) {
             if (arg instanceof AppelFonction) {
-                args.add(traiterAppelFonction((AppelFonction) arg));
+                args.add(((AppelFonction) arg).accepter(this));
             } else if (arg instanceof ID) {
                 Object var = this.variables.get(((ID) arg).getNom());
                 if (var.equals(null)){
