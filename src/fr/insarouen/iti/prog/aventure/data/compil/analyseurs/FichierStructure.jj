@@ -130,9 +130,9 @@ List<Argument> arguments():
 
 
 Argument argument():
-{}
+{ Argument argument}
 {
-      entier()
+   ()   entier()
    | texte()
    | identifiant()
    | appelFonction()
