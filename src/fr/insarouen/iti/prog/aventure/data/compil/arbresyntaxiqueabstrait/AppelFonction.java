@@ -12,23 +12,23 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class AppelFonction implements Argument, Visitable {
-     private List<Argument> arguments;
-     private NomFonction nomFonction;
+    private List<Argument> arguments;
+    private NomFonction nomFonction;
 
-     public AppelFonction(NomFonction nomFonction, Collection<Argument> arguments) {
-          this.nomFonction = nomFonction;
-          this.arguments = new ArrayList<Argument>(arguments);
-     }
+    public AppelFonction(NomFonction nomFonction, Collection<Argument> arguments) {
+        this.nomFonction = nomFonction;
+        this.arguments = new ArrayList<Argument>(arguments);
+    }
 
-     public List<Argument> getArguments(){
-          return List.copyOf(this.arguments);
-     }
+    public List<Argument> getArguments(){
+        return List.copyOf(this.arguments);
+    }
 
-     public NomFonction getNomFonction(){
-          return this.nomFonction;
-     }
+    public NomFonction getNomFonction(){
+        return this.nomFonction;
+    }
 
-     public void accepter(Visiteur v) throws SemantiqueException {
+    public void accepter(Visiteur v) throws SemantiqueException {
         switch(this.getNomFonction()){
             case NomFonction.MONDE:
                 this.checkParametres(this.getArguments(), 1, true,  ID.class);
