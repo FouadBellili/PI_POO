@@ -1,8 +1,8 @@
 package fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique;
 
-import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.AnalyseurSemantiqueException;
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.SemantiqueException;
 
-public class NombreArgumentIncorrectException extends AnalyseurSemantiqueException {
+public class NombreArgumentIncorrectException extends SemantiqueException {
 
     /**
      * Constructeur avec message d'erreur et cause
