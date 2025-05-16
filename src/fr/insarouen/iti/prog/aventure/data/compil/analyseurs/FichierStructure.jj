@@ -105,13 +105,13 @@ AppelFonction appelFonction():
 NomFonction nomFonction():
 {
     String nom;
-} 
+}
 {
     nom = <IDF>.image
     { return NomFonction.valueOf(nom.toUpperCase()); }
 }
 
-Collection<Argument> arguments():
+List<Argument> arguments():
 {
     List<Argument> arguments = new ArrayList<Argument>();
     Argument arg;
@@ -137,7 +137,7 @@ Argument argument():
    | identifiant()
    | appelFonction()
    | etat()
-} 
+}
 
 Entier entier():
 {
