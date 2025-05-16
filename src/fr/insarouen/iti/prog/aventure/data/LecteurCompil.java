@@ -23,6 +23,7 @@ import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantMort;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPieceEtPossedeObjets;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
+import fr.insarouen.iti.prog.aventure.data.compil.Visiteur;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Monstre;
 
 
@@ -38,7 +39,7 @@ public class LecteurCompil implements Lecteur, Visiteur {
     private List<ConditionDeFin> conditions;
     private Map<String, Object> variables;
 
-    public LecteurCompil(Reader reader) throws Exception {
+    public LecteurCompil(Reader reader) throws Throwable {
         this.conditions = new ArrayList<>();
         this.variables = new HashMap<>();
 
@@ -48,7 +49,7 @@ public class LecteurCompil implements Lecteur, Visiteur {
         config.accepter(this);
     }
 
-    private void visiter(Config config) throws Exception {
+    private void visiter(Config config) throws Throwable {
         for (Affectation affectation : config.getAffectations()) {
             affectation.accepter(this);
         }
@@ -61,7 +62,8 @@ public class LecteurCompil implements Lecteur, Visiteur {
             throw new VariableNonDéfinieException(String.format("La variable %s est déjà utilisée", nomVariable));
         }
         AppelFonction appel = affectation.getAppel();
-        Object resultat = appel.accepter(this);
+        appel.accepter(this);
+        Object resultat = appel;
         this.variables.put(nomVariable, resultat);
     }
 
@@ -70,7 +72,8 @@ public class LecteurCompil implements Lecteur, Visiteur {
         List<Object> args = new ArrayList<>();
         for (Argument arg : appel.getArguments()) {
             if (arg instanceof AppelFonction) {
-                args.add(((AppelFonction) arg).accepter(this));
+                ((AppelFonction) arg).accepter(this);
+                args.add(((AppelFonction) arg));
             } else if (arg instanceof ID) {
                 Object var = this.variables.get(((ID) arg).getNom());
                 if (var.equals(null)){
