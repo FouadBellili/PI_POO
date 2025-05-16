@@ -3,6 +3,7 @@ package fr.insarouen.iti.prog.aventure.data;
 import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.data.Lecteur;
 import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.FichierStructure;
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.VariableNonDéfinieException;
 import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.*;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
@@ -62,7 +63,11 @@ public class LecteurCompil implements Lecteur {
             if (arg instanceof AppelFonction) {
                 args.add(traiterAppelFonction((AppelFonction) arg));
             } else if (arg instanceof ID) {
-                args.add(this.variables.get(((ID) arg).getNom()));
+                Object var = this.variables.get(((ID) arg).getNom());
+                if (var.equals(null)){
+                    throw new VariableNonDéfinieException(String.format("La variable %s doit être définit pour pouvoir l'utiliser", ((ID) arg).getNom()));
+                }
+                args.add(var);
             } else if (arg instanceof Texte) {
                 args.add(((Texte) arg).getTexte().replaceAll("\"", ""));
             } else if (arg instanceof Entier) {
