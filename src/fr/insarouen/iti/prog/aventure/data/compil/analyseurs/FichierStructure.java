@@ -128,13 +128,13 @@ public class FichierStructure implements FichierStructureConstants {
     case ECHEC:
     case ENCOURS:
       argument = etat();
-    {if (true) return argument;}
       break;
     default:
       jj_la1[3] = jj_gen;
       jj_consume_token(-1);
       throw new ParseException();
     }
+      {if (true) return argument;}
     throw new Error("Missing return statement in function");
   }
 
@@ -158,13 +158,15 @@ public class FichierStructure implements FichierStructureConstants {
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case SUCCES:
       etat = jj_consume_token(SUCCES);
+                          {if (true) return new Etat(etat.image);}
       break;
     case ECHEC:
       etat = jj_consume_token(ECHEC);
+                          {if (true) return new Etat(etat.image);}
       break;
     case ENCOURS:
       etat = jj_consume_token(ENCOURS);
-      {if (true) return new Etat(etat.image);}
+                          {if (true) return new Etat(etat.image);}
       break;
     default:
       jj_la1[4] = jj_gen;
@@ -299,7 +301,7 @@ public class FichierStructure implements FichierStructureConstants {
       return (jj_ntk = jj_nt.kind);
   }
 
-  private java.util.List<int[]> jj_expentries = new java.util.ArrayList<int[]>();
+  private java.util.List jj_expentries = new java.util.ArrayList();
   private int[] jj_expentry;
   private int jj_kind = -1;
 
@@ -329,7 +331,7 @@ public class FichierStructure implements FichierStructureConstants {
     }
     int[][] exptokseq = new int[jj_expentries.size()][];
     for (int i = 0; i < jj_expentries.size(); i++) {
-      exptokseq[i] = jj_expentries.get(i);
+      exptokseq[i] = (int[])jj_expentries.get(i);
     }
     return new ParseException(token, exptokseq, tokenImage);
   }

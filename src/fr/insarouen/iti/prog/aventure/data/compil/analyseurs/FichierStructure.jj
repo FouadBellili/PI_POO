@@ -41,7 +41,7 @@ public class FichierStructure{
 PARSER_END(FichierStructure)
 
 TOKEN : {
-    <IDF : "monde" | "piedDeBiche" | "piece" | "humain" | "porte">
+    <IDF : "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure" | "cdf_vivant_dans_piece">
     |   < VIRGULE : ",">
     |   < SUCCES : "SUCCES" >
     |   < ECHEC : "ECHEC" >
@@ -49,7 +49,7 @@ TOKEN : {
     |   < PARAG : "(" >
     |   < PARAD : ")" >
     |   < AFF : "=">
-    |   <INT : "0|[1-9][0-9]*" >
+    |   <INT : "0" | (["1"-"9"] (["0"-"9"])* ) >
     |   <ID : (["a"-"z","A"-"Z"])(["a"-"z", "A"-"Z", "0"-"9", "_"])*>
     |   <TEXTE : "\""(~["\""])* "\"">
 }
@@ -138,13 +138,16 @@ Argument argument():
     Argument argument;
 }
 {
-    (argument = entier())
-   | (argument = texte())
-   | (argument = identifiant())
-   | (argument = appelFonction())
-   | (argument = etat())
-   {return argument;}
+    (
+        argument = entier()
+        | argument = texte()
+        | argument = identifiant()
+        | argument = appelFonction()
+        | argument = etat()
+    )
+    { return argument; }
 }
+
 
 Entier entier():
 {
@@ -170,8 +173,8 @@ Etat etat():
     Token etat;
 }
 {
-    ( etat = <SUCCES> )
-    | ( etat = <ECHEC> )
-    | ( etat= <ENCOURS> )
-    { return new Etat(etat.image); }
+      etat = <SUCCES>   { return new Etat(etat.image); }
+    | etat = <ECHEC>    { return new Etat(etat.image); }
+    | etat = <ENCOURS>  { return new Etat(etat.image); }
 }
+
