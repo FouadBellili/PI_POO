@@ -14,12 +14,16 @@ import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
 import fr.insarouen.iti.prog.aventure.EtatDuJeu;
+import fr.insarouen.iti.prog.aventure.conditions.ConjonctionConditionDeFin;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantPossedeObjets;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPiece;
+import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantMort;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPieceEtPossedeObjets;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
+import fr.insarouen.iti.prog.aventure.elements.vivants.Monstre;
+
 
 import java.io.Reader;
 import java.util.Collection;
@@ -70,6 +74,11 @@ public class LecteurCompil implements Lecteur {
             }
         }
 
+        return creerObject(appel, args);
+
+    }
+
+    private Object creerObject(AppelFonction appel, List<Object> args) throws Exception{
         switch (appel.getNomFonction()) {
             case MONDE:
                 return creerMonde((String) args.get(0));
@@ -147,5 +156,39 @@ public class LecteurCompil implements Lecteur {
     @Override
     public Collection<ConditionDeFin> getConditionsDeFin() {
         return this.conditions;
+    }
+
+    private Monstre creerMonstre(Monde monde, String nom, int force, int vie, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException, VivantAbsentDeLaPieceException{
+        return new Monstre(nom, monde, force, vie, piece);
+    }
+
+    private PiedDeBiche creerPiedDeBiche(Monde monde, String nom,Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException{
+        PiedDeBiche pdb = new PiedDeBiche(nom, monde);
+        piece.deposer(pdb);
+        return pdb;
+    }
+
+    private ConditionDeFin creerConditionDeFinVivantDansPieceEtPossedeObjets(EtatDuJeu etat, Vivant vivant, Piece piece,Objet... objets){
+        ConditionDeFin condition = new ConditionDeFinVivantDansPieceEtPossedeObjets(etat, vivant, piece, objets);
+        this.conditions.add(condition);
+        return condition;
+    }
+
+    private ConditionDeFin creerConditionDeFinVivantMort(EtatDuJeu etat, Vivant vivant) {
+        ConditionDeFin condition = new ConditionDeFinVivantMort(etat, vivant);
+        this.conditions.add(condition);
+        return condition;
+    }
+
+    private ConditionDeFin creerConditionDeFinVivantPossedeObjets(EtatDuJeu etat, Vivant vivant,Objet... objets){
+        ConditionDeFin condition = new ConditionDeFinVivantPossedeObjets(etat, vivant, objets);
+        this.conditions.add(condition);
+        return condition;
+    }
+
+    private ConjonctionConditionDeFin creerConjonctionConditionDeFin(EtatDuJeu etat, ConditionDeFin...conditions){
+        ConjonctionConditionDeFin conjonctionConditions = new ConjonctionConditionDeFin(etat, conditions);
+        this.conditions.add(conjonctionConditions);
+        return conjonctionConditions;
     }
 }
