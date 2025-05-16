@@ -97,9 +97,9 @@ public class TestCompil{
         trapeTest = new Porte( "Trape",m1Test, bureau_clementTest, bureau_dirTest);
         passage_secretTest = new Porte( "PassageSecret",m1Test, bureau_nicosTest, bureau_laurentTest);
         cle1Test = s1.creerCle();
+        cle2Test = s2.creerCle();
         bureau_clementTest.deposer(cle1Test);   
         bureau_laurentTest.deposer(cle2Test);
-        cle2Test = s2.creerCle();
         etudiantTest =new JoueurHumain( "Etudiant",m1Test, 10, 12, couloirTest);
         cdf1Test =new ConditionDeFinVivantDansPiece(EtatDuJeu.SUCCES, etudiantTest, bureau_nicosTest);
         cdf2Test =new ConditionDeFinVivantDansPiece(EtatDuJeu.ECHEC, etudiantTest, bureau_dirTest);
