@@ -78,7 +78,7 @@ public class TestCompil{
     private static Serrure s2;
     
     @BeforeClass
-    public static void  init() throws ITIAventureException, SQLException, FileNotFoundException, Exception{
+    public static void  init() throws Throwable{
 
         fileReader = new FileReader("exemple.cfg");
 
