@@ -25,6 +25,61 @@ private final int jjStopStringLiteralDfa_0(int pos, long active0)
 {
    switch (pos)
    {
+      case 0:
+         if ((active0 & 0x38L) != 0L)
+         {
+            jjmatchedKind = 10;
+            return 12;
+         }
+         return -1;
+      case 1:
+         if ((active0 & 0x38L) != 0L)
+         {
+            jjmatchedKind = 10;
+            jjmatchedPos = 1;
+            return 12;
+         }
+         return -1;
+      case 2:
+         if ((active0 & 0x38L) != 0L)
+         {
+            jjmatchedKind = 10;
+            jjmatchedPos = 2;
+            return 12;
+         }
+         return -1;
+      case 3:
+         if ((active0 & 0x38L) != 0L)
+         {
+            jjmatchedKind = 10;
+            jjmatchedPos = 3;
+            return 12;
+         }
+         return -1;
+      case 4:
+         if ((active0 & 0x10L) != 0L)
+            return 12;
+         if ((active0 & 0x28L) != 0L)
+         {
+            jjmatchedKind = 10;
+            jjmatchedPos = 4;
+            return 12;
+         }
+         return -1;
+      case 5:
+         if ((active0 & 0x8L) != 0L)
+            return 12;
+         if ((active0 & 0x20L) != 0L)
+         {
+            jjmatchedKind = 10;
+            jjmatchedPos = 5;
+            return 12;
+         }
+         return -1;
+      case 6:
+         if ((active0 & 0x20L) != 0L)
+            return 12;
+         return -1;
       default :
          return -1;
    }
@@ -43,8 +98,6 @@ private int jjMoveStringLiteralDfa0_0()
 {
    switch(curChar)
    {
-      case 34:
-         return jjMoveStringLiteralDfa1_0(0x800L);
       case 40:
          return jjStopAtPos(0, 6);
       case 41:
@@ -52,11 +105,9 @@ private int jjMoveStringLiteralDfa0_0()
       case 44:
          return jjStopAtPos(0, 2);
       case 48:
-         return jjMoveStringLiteralDfa1_0(0x400L);
+         return jjMoveStringLiteralDfa1_0(0x200L);
       case 61:
          return jjStopAtPos(0, 8);
-      case 91:
-         return jjMoveStringLiteralDfa1_0(0x200L);
       case 69:
       case 101:
          return jjMoveStringLiteralDfa1_0(0x30L);
@@ -76,11 +127,6 @@ private int jjMoveStringLiteralDfa1_0(long active0)
    }
    switch(curChar)
    {
-      case 91:
-         return jjMoveStringLiteralDfa2_0(active0, 0x800L);
-      case 65:
-      case 97:
-         return jjMoveStringLiteralDfa2_0(active0, 0x200L);
       case 67:
       case 99:
          return jjMoveStringLiteralDfa2_0(active0, 0x10L);
@@ -91,7 +137,7 @@ private int jjMoveStringLiteralDfa1_0(long active0)
       case 117:
          return jjMoveStringLiteralDfa2_0(active0, 0x8L);
       case 124:
-         return jjMoveStringLiteralDfa2_0(active0, 0x400L);
+         return jjMoveStringLiteralDfa2_0(active0, 0x200L);
       default :
          break;
    }
@@ -108,13 +154,8 @@ private int jjMoveStringLiteralDfa2_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 45:
-         return jjMoveStringLiteralDfa3_0(active0, 0x200L);
       case 91:
-         return jjMoveStringLiteralDfa3_0(active0, 0x400L);
-      case 65:
-      case 97:
-         return jjMoveStringLiteralDfa3_0(active0, 0x800L);
+         return jjMoveStringLiteralDfa3_0(active0, 0x200L);
       case 67:
       case 99:
          return jjMoveStringLiteralDfa3_0(active0, 0x28L);
@@ -137,10 +178,8 @@ private int jjMoveStringLiteralDfa3_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 45:
-         return jjMoveStringLiteralDfa4_0(active0, 0x800L);
       case 49:
-         return jjMoveStringLiteralDfa4_0(active0, 0x400L);
+         return jjMoveStringLiteralDfa4_0(active0, 0x200L);
       case 67:
       case 99:
          return jjMoveStringLiteralDfa4_0(active0, 0x8L);
@@ -150,9 +189,6 @@ private int jjMoveStringLiteralDfa3_0(long old0, long active0)
       case 79:
       case 111:
          return jjMoveStringLiteralDfa4_0(active0, 0x20L);
-      case 90:
-      case 122:
-         return jjMoveStringLiteralDfa4_0(active0, 0x200L);
       default :
          break;
    }
@@ -169,14 +205,12 @@ private int jjMoveStringLiteralDfa4_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 44:
-         return jjMoveStringLiteralDfa5_0(active0, 0x200L);
       case 45:
-         return jjMoveStringLiteralDfa5_0(active0, 0x400L);
+         return jjMoveStringLiteralDfa5_0(active0, 0x200L);
       case 67:
       case 99:
          if ((active0 & 0x10L) != 0L)
-            return jjStopAtPos(4, 4);
+            return jjStartNfaWithStates_0(4, 4, 12);
          break;
       case 69:
       case 101:
@@ -184,9 +218,6 @@ private int jjMoveStringLiteralDfa4_0(long old0, long active0)
       case 85:
       case 117:
          return jjMoveStringLiteralDfa5_0(active0, 0x20L);
-      case 90:
-      case 122:
-         return jjMoveStringLiteralDfa5_0(active0, 0x800L);
       default :
          break;
    }
@@ -203,12 +234,7 @@ private int jjMoveStringLiteralDfa5_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 44:
-         return jjMoveStringLiteralDfa6_0(active0, 0x800L);
       case 57:
-         return jjMoveStringLiteralDfa6_0(active0, 0x400L);
-      case 65:
-      case 97:
          return jjMoveStringLiteralDfa6_0(active0, 0x200L);
       case 82:
       case 114:
@@ -216,7 +242,7 @@ private int jjMoveStringLiteralDfa5_0(long old0, long active0)
       case 83:
       case 115:
          if ((active0 & 0x8L) != 0L)
-            return jjStopAtPos(5, 3);
+            return jjStartNfaWithStates_0(5, 3, 12);
          break;
       default :
          break;
@@ -234,17 +260,12 @@ private int jjMoveStringLiteralDfa6_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 45:
-         return jjMoveStringLiteralDfa7_0(active0, 0x200L);
       case 93:
-         return jjMoveStringLiteralDfa7_0(active0, 0x400L);
-      case 65:
-      case 97:
-         return jjMoveStringLiteralDfa7_0(active0, 0x800L);
+         return jjMoveStringLiteralDfa7_0(active0, 0x200L);
       case 83:
       case 115:
          if ((active0 & 0x20L) != 0L)
-            return jjStopAtPos(6, 5);
+            return jjStartNfaWithStates_0(6, 5, 12);
          break;
       default :
          break;
@@ -262,12 +283,7 @@ private int jjMoveStringLiteralDfa7_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 45:
-         return jjMoveStringLiteralDfa8_0(active0, 0x800L);
       case 91:
-         return jjMoveStringLiteralDfa8_0(active0, 0x400L);
-      case 90:
-      case 122:
          return jjMoveStringLiteralDfa8_0(active0, 0x200L);
       default :
          break;
@@ -285,13 +301,8 @@ private int jjMoveStringLiteralDfa8_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 44:
-         return jjMoveStringLiteralDfa9_0(active0, 0x200L);
       case 48:
-         return jjMoveStringLiteralDfa9_0(active0, 0x400L);
-      case 90:
-      case 122:
-         return jjMoveStringLiteralDfa9_0(active0, 0x800L);
+         return jjMoveStringLiteralDfa9_0(active0, 0x200L);
       default :
          break;
    }
@@ -308,11 +319,7 @@ private int jjMoveStringLiteralDfa9_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 44:
-         return jjMoveStringLiteralDfa10_0(active0, 0x800L);
       case 45:
-         return jjMoveStringLiteralDfa10_0(active0, 0x400L);
-      case 48:
          return jjMoveStringLiteralDfa10_0(active0, 0x200L);
       default :
          break;
@@ -330,12 +337,8 @@ private int jjMoveStringLiteralDfa10_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 45:
-         return jjMoveStringLiteralDfa11_0(active0, 0x200L);
-      case 48:
-         return jjMoveStringLiteralDfa11_0(active0, 0x800L);
       case 57:
-         return jjMoveStringLiteralDfa11_0(active0, 0x400L);
+         return jjMoveStringLiteralDfa11_0(active0, 0x200L);
       default :
          break;
    }
@@ -352,12 +355,8 @@ private int jjMoveStringLiteralDfa11_0(long old0, long active0)
    }
    switch(curChar)
    {
-      case 45:
-         return jjMoveStringLiteralDfa12_0(active0, 0x800L);
-      case 57:
-         return jjMoveStringLiteralDfa12_0(active0, 0x200L);
       case 93:
-         return jjMoveStringLiteralDfa12_0(active0, 0x400L);
+         return jjMoveStringLiteralDfa12_0(active0, 0x200L);
       default :
          break;
    }
@@ -375,82 +374,29 @@ private int jjMoveStringLiteralDfa12_0(long old0, long active0)
    switch(curChar)
    {
       case 42:
-         if ((active0 & 0x400L) != 0L)
-            return jjStopAtPos(12, 10);
+         if ((active0 & 0x200L) != 0L)
+            return jjStopAtPos(12, 9);
          break;
-      case 57:
-         return jjMoveStringLiteralDfa13_0(active0, 0x800L);
-      case 93:
-         return jjMoveStringLiteralDfa13_0(active0, 0x200L);
       default :
          break;
    }
    return jjStartNfa_0(11, active0);
 }
-private int jjMoveStringLiteralDfa13_0(long old0, long active0)
+private int jjStartNfaWithStates_0(int pos, int kind, int state)
 {
-   if (((active0 &= old0)) == 0L)
-      return jjStartNfa_0(11, old0);
+   jjmatchedKind = kind;
+   jjmatchedPos = pos;
    try { curChar = input_stream.readChar(); }
-   catch(java.io.IOException e) {
-      jjStopStringLiteralDfa_0(12, active0);
-      return 13;
-   }
-   switch(curChar)
-   {
-      case 43:
-         if ((active0 & 0x200L) != 0L)
-            return jjStopAtPos(13, 9);
-         break;
-      case 93:
-         return jjMoveStringLiteralDfa14_0(active0, 0x800L);
-      default :
-         break;
-   }
-   return jjStartNfa_0(12, active0);
+   catch(java.io.IOException e) { return pos + 1; }
+   return jjMoveNfa_0(state, pos + 1);
 }
-private int jjMoveStringLiteralDfa14_0(long old0, long active0)
-{
-   if (((active0 &= old0)) == 0L)
-      return jjStartNfa_0(12, old0);
-   try { curChar = input_stream.readChar(); }
-   catch(java.io.IOException e) {
-      jjStopStringLiteralDfa_0(13, active0);
-      return 14;
-   }
-   switch(curChar)
-   {
-      case 42:
-         return jjMoveStringLiteralDfa15_0(active0, 0x800L);
-      default :
-         break;
-   }
-   return jjStartNfa_0(13, active0);
-}
-private int jjMoveStringLiteralDfa15_0(long old0, long active0)
-{
-   if (((active0 &= old0)) == 0L)
-      return jjStartNfa_0(13, old0);
-   try { curChar = input_stream.readChar(); }
-   catch(java.io.IOException e) {
-      jjStopStringLiteralDfa_0(14, active0);
-      return 15;
-   }
-   switch(curChar)
-   {
-      case 34:
-         if ((active0 & 0x800L) != 0L)
-            return jjStopAtPos(15, 11);
-         break;
-      default :
-         break;
-   }
-   return jjStartNfa_0(14, active0);
-}
+static final long[] jjbitVec0 = {
+   0x0L, 0x0L, 0xffffffffffffffffL, 0xffffffffffffffffL
+};
 private int jjMoveNfa_0(int startState, int curPos)
 {
    int startsAt = 0;
-   jjnewStateCnt = 27;
+   jjnewStateCnt = 32;
    int i = 1;
    jjstateSet[0] = startState;
    int kind = 0x7fffffff;
@@ -465,6 +411,25 @@ private int jjMoveNfa_0(int startState, int curPos)
          {
             switch(jjstateSet[--i])
             {
+               case 4:
+                  if (curChar == 34)
+                     jjCheckNAddTwoStates(14, 15);
+                  break;
+               case 12:
+                  if ((0x3ff000000000000L & l) == 0L)
+                     break;
+                  if (kind > 10)
+                     kind = 10;
+                  jjstateSet[jjnewStateCnt++] = 12;
+                  break;
+               case 14:
+                  if ((0xfffffffbffffffffL & l) != 0L)
+                     jjCheckNAddTwoStates(14, 15);
+                  break;
+               case 15:
+                  if (curChar == 34 && kind > 11)
+                     kind = 11;
+                  break;
                default : break;
             }
          } while(i != startsAt);
@@ -477,6 +442,12 @@ private int jjMoveNfa_0(int startState, int curPos)
             switch(jjstateSet[--i])
             {
                case 4:
+                  if ((0x7fffffe07fffffeL & l) != 0L)
+                  {
+                     if (kind > 10)
+                        kind = 10;
+                     jjCheckNAdd(12);
+                  }
                   if ((0x1000000010000L & l) != 0L)
                      jjAddStates(0, 2);
                   else if ((0x10000000100L & l) != 0L)
@@ -525,68 +496,85 @@ private int jjMoveNfa_0(int startState, int curPos)
                      jjstateSet[jjnewStateCnt++] = 9;
                   break;
                case 11:
+                  if ((0x7fffffe07fffffeL & l) == 0L)
+                     break;
+                  if (kind > 10)
+                     kind = 10;
+                  jjCheckNAdd(12);
+                  break;
+               case 12:
+                  if ((0x7fffffe87fffffeL & l) == 0L)
+                     break;
+                  if (kind > 10)
+                     kind = 10;
+                  jjCheckNAdd(12);
+                  break;
+               case 14:
+                  jjAddStates(3, 4);
+                  break;
+               case 16:
                   if ((0x1000000010000L & l) != 0L)
                      jjAddStates(0, 2);
                   break;
-               case 12:
+               case 17:
                   if ((0x10000000100L & l) != 0L)
                      jjCheckNAdd(0);
                   break;
-               case 13:
-                  if ((0x800000008L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 12;
-                  break;
-               case 14:
-                  if ((0x20000000200L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 13;
-                  break;
-               case 15:
-                  if ((0x400000004L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 14;
-                  break;
-               case 16:
-                  if ((0x2000000020L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 15;
-                  break;
-               case 17:
-                  if ((0x1000000010L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 16;
-                  break;
                case 18:
-                  if ((0x1000000010L & l) != 0L)
+                  if ((0x800000008L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 17;
                   break;
                case 19:
-                  if ((0x2000000020L & l) != 0L)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 18;
                   break;
                case 20:
-                  if ((0x20000000200L & l) != 0L)
+                  if ((0x400000004L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 19;
                   break;
                case 21:
-                  if ((0x800000008L & l) != 0L)
-                     jjCheckNAdd(0);
+                  if ((0x2000000020L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 20;
                   break;
                case 22:
-                  if ((0x2000000020L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 21;
                   break;
                case 23:
-                  if ((0x20000000200L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 22;
                   break;
                case 24:
-                  if ((0x10000000100000L & l) != 0L)
-                     jjCheckNAdd(0);
+                  if ((0x2000000020L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 23;
                   break;
                case 25:
-                  if ((0x4000000040000L & l) != 0L)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 24;
                   break;
                case 26:
+                  if ((0x800000008L & l) != 0L)
+                     jjCheckNAdd(0);
+                  break;
+               case 27:
+                  if ((0x2000000020L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 26;
+                  break;
+               case 28:
+                  if ((0x20000000200L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 27;
+                  break;
+               case 29:
+                  if ((0x10000000100000L & l) != 0L)
+                     jjCheckNAdd(0);
+                  break;
+               case 30:
+                  if ((0x4000000040000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 29;
+                  break;
+               case 31:
                   if ((0x800000008000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 25;
+                     jjstateSet[jjnewStateCnt++] = 30;
                   break;
                default : break;
             }
@@ -600,6 +588,10 @@ private int jjMoveNfa_0(int startState, int curPos)
          {
             switch(jjstateSet[--i])
             {
+               case 14:
+                  if ((jjbitVec0[i2] & l2) != 0L)
+                     jjAddStates(3, 4);
+                  break;
                default : break;
             }
          } while(i != startsAt);
@@ -611,28 +603,34 @@ private int jjMoveNfa_0(int startState, int curPos)
          kind = 0x7fffffff;
       }
       ++curPos;
-      if ((i = jjnewStateCnt) == (startsAt = 27 - (jjnewStateCnt = startsAt)))
+      if ((i = jjnewStateCnt) == (startsAt = 32 - (jjnewStateCnt = startsAt)))
          return curPos;
       try { curChar = input_stream.readChar(); }
       catch(java.io.IOException e) { return curPos; }
    }
 }
 static final int[] jjnextStates = {
-   20, 23, 26, 
+   25, 28, 31, 14, 15, 
 };
 
 /** Token literal values. */
 public static final String[] jjstrLiteralImages = {
-"", null, "\54", null, null, null, "\50", "\51", "\75", null, 
-"\60\174\133\61\55\71\135\133\60\55\71\135\52", null, };
+"", null, "\54", null, null, null, "\50", "\51", "\75", 
+"\60\174\133\61\55\71\135\133\60\55\71\135\52", null, null, null, null, null, };
 
 /** Lexer state names. */
 public static final String[] lexStateNames = {
    "DEFAULT",
 };
+static final long[] jjtoToken = {
+   0xfffL, 
+};
+static final long[] jjtoSkip = {
+   0x7000L, 
+};
 protected SimpleCharStream input_stream;
-private final int[] jjrounds = new int[27];
-private final int[] jjstateSet = new int[54];
+private final int[] jjrounds = new int[32];
+private final int[] jjstateSet = new int[64];
 protected char curChar;
 /** Constructor. */
 public FichierStructureTokenManager(SimpleCharStream stream){
@@ -659,7 +657,7 @@ private void ReInitRounds()
 {
    int i;
    jjround = 0x80000001;
-   for (i = 27; i-- > 0;)
+   for (i = 32; i-- > 0;)
       jjrounds[i] = 0x80000000;
 }
 
@@ -730,6 +728,11 @@ public Token getNextToken()
       return matchedToken;
    }
 
+   try { input_stream.backup(0);
+      while (curChar <= 32 && (0x100000600L & (1L << curChar)) != 0L)
+         curChar = input_stream.BeginToken();
+   }
+   catch (java.io.IOException e1) { continue EOFLoop; }
    jjmatchedKind = 0x7fffffff;
    jjmatchedPos = 0;
    curPos = jjMoveStringLiteralDfa0_0();
@@ -737,8 +740,15 @@ public Token getNextToken()
    {
       if (jjmatchedPos + 1 < curPos)
          input_stream.backup(curPos - jjmatchedPos - 1);
+      if ((jjtoToken[jjmatchedKind >> 6] & (1L << (jjmatchedKind & 077))) != 0L)
+      {
          matchedToken = jjFillToken();
          return matchedToken;
+      }
+      else
+      {
+         continue EOFLoop;
+      }
    }
    int error_line = input_stream.getEndLine();
    int error_column = input_stream.getEndColumn();

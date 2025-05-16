@@ -81,8 +81,8 @@ public class FichierStructure implements FichierStructureConstants {
     case SUCCES:
     case ECHEC:
     case ENCOURS:
-    case ID:
     case INT:
+    case ID:
     case TEXTE:
       arg = argument();
         arguments.add(arg);
@@ -189,7 +189,7 @@ public class FichierStructure implements FichierStructureConstants {
       jj_la1_init_0();
    }
    private static void jj_la1_init_0() {
-      jj_la1_0 = new int[] {0x200,0x4,0xe3a,0xe3a,0x38,};
+      jj_la1_0 = new int[] {0x400,0x4,0xe3a,0xe3a,0x38,};
    }
 
   /** Constructor with InputStream. */
@@ -306,7 +306,7 @@ public class FichierStructure implements FichierStructureConstants {
   /** Generate ParseException. */
   public ParseException generateParseException() {
     jj_expentries.clear();
-    boolean[] la1tokens = new boolean[12];
+    boolean[] la1tokens = new boolean[15];
     if (jj_kind >= 0) {
       la1tokens[jj_kind] = true;
       jj_kind = -1;
@@ -320,7 +320,7 @@ public class FichierStructure implements FichierStructureConstants {
         }
       }
     }
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < 15; i++) {
       if (la1tokens[i]) {
         jj_expentry = new int[1];
         jj_expentry[0] = i;

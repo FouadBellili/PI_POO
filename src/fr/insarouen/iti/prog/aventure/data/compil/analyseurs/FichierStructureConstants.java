@@ -27,9 +27,9 @@ public interface FichierStructureConstants {
   /** RegularExpression Id. */
   int AFF = 8;
   /** RegularExpression Id. */
-  int ID = 9;
+  int INT = 9;
   /** RegularExpression Id. */
-  int INT = 10;
+  int ID = 10;
   /** RegularExpression Id. */
   int TEXTE = 11;
 
@@ -47,9 +47,12 @@ public interface FichierStructureConstants {
     "\"(\"",
     "\")\"",
     "\"=\"",
-    "\"[a-z,A-Z,0-9]+\"",
     "\"0|[1-9][0-9]*\"",
-    "\"\\\"[a-z,A-Z,0-9]*\\\"\"",
+    "<ID>",
+    "<TEXTE>",
+    "\" \"",
+    "\"\\n\"",
+    "\"\\t\"",
   };
 
 }
