@@ -104,10 +104,13 @@ public class LecteurCompil implements Lecteur {
             case HUMAIN:
                 return creerHumain((Monde) args.get(0), (String) args.get(1),
                         ((Number) args.get(2)).intValue(), ((Number) args.get(3)).intValue(),
-                        (Piece) args.get(4));
+                        (Piece) args.get(4), (Objet[]) args.subList(5,args.size()).toArray());
             case CDF_VIVANT_DANS_PIECE:
                 return creerConditionDeFinVivantDansPiece((EtatDuJeu) args.get(0),
                         (Vivant) args.get(1), (Piece) args.get(2));
+            case CDF_VIVANT_DANS_PIECE_ET_POSSEDE_OBJETS:
+                return creerConditionDeFinVivantDansPieceEtPossedeObjets((EtatDuJeu) args.get(0),
+                        (Vivant) args.get(1), (Piece) args.get(2),(Objet[]) args.subList(3,args.size()).toArray());
             default:
                 throw new IllegalArgumentException("Fonction inconnue : " + appel.getNomFonction());
         }
@@ -142,9 +145,9 @@ public class LecteurCompil implements Lecteur {
         return cle;
     }
 
-    private JoueurHumain creerHumain(Monde monde, String nom, int force, int vie, Piece piece)
+    private JoueurHumain creerHumain(Monde monde, String nom, int force, int vie, Piece piece, Objet... objets)
             throws Exception {
-        return new JoueurHumain(nom, monde, force, vie, piece);
+        return new JoueurHumain(nom, monde, force, vie, piece, objets);
     }
 
     private ConditionDeFin creerConditionDeFinVivantDansPiece(EtatDuJeu etat, Vivant vivant, Piece piece) {
