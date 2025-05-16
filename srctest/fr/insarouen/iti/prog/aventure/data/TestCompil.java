@@ -108,7 +108,7 @@ public class TestCompil{
     }
 
     @Test
-    public void testLectureCompil(){
+    public void testLectureCompil() throws Throwable{
         Collection<Entite> listeEntites = new ArrayList<Entite>();
         listeEntites = m1.getEntites();
         for (Entite e : listeEntites){
