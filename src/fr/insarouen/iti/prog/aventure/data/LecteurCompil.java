@@ -8,10 +8,12 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
 import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
+import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.EtatDuJeu;
 import fr.insarouen.iti.prog.aventure.conditions.ConjonctionConditionDeFin;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
@@ -69,7 +71,7 @@ public class LecteurCompil implements Lecteur, Visiteur {
         for (Argument arg : appel.getArguments()) {
             if (arg instanceof AppelFonction) {
                 ((AppelFonction) arg).accepter(this);
-                args.add(((AppelFonction) arg));
+                args.add(visiter((AppelFonction) arg));
             } else if (arg instanceof ID) {
                 Object var = this.variables.get(((ID) arg).getNom());
                 if (var == null) {
@@ -82,7 +84,7 @@ public class LecteurCompil implements Lecteur, Visiteur {
                 args.add(((Entier) arg).getValeur());
             } else if (arg instanceof fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) {
                 String etatStr = ((fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) arg)
-                        .toString();
+                        .getValeur();
                 args.add(EtatDuJeu.valueOf(etatStr));
             }
         }
@@ -109,9 +111,13 @@ public class LecteurCompil implements Lecteur, Visiteur {
             case CLE:
                 return creerCle((Porte) args.get(0), (Piece) args.get(1));
             case HUMAIN:
+                List<Objet> objets = new ArrayList<>();
+                for (int i = 5; i < args.size(); i++) {
+                    objets.add((Objet) args.get(i));
+                }
                 return creerHumain((Monde) args.get(0), (String) args.get(1),
                         ((Number) args.get(2)).intValue(), ((Number) args.get(3)).intValue(),
-                        (Piece) args.get(4), (Objet[]) args.subList(5,args.size()).toArray());
+                        (Piece) args.get(4), objets.toArray(new Objet[0]));
             case MONSTRE:
                 return creerMonstre((Monde) args.get(0), (String) args.get(1),
                         ((Number) args.get(2)).intValue(), ((Number) args.get(3)).intValue(),
@@ -123,17 +129,29 @@ public class LecteurCompil implements Lecteur, Visiteur {
                 return creerConditionDeFinVivantDansPiece((EtatDuJeu) args.get(0),
                         (Vivant) args.get(1), (Piece) args.get(2));
             case CDF_VIVANT_DANS_PIECE_ET_POSSEDE_OBJETS:
+                List<Objet> objetsCondition = new ArrayList<>();
+                for (int i = 3; i < args.size(); i++) {
+                    objetsCondition.add((Objet) args.get(i));
+                }
                 return creerConditionDeFinVivantDansPieceEtPossedeObjets((EtatDuJeu) args.get(0),
                         (Vivant) args.get(1), (Piece) args.get(2),
-                        (Objet[]) args.subList(3,args.size()).toArray());
+                        objetsCondition.toArray(new Objet[0]));
             case CDF_VIVANT_MORT:
                 return creerConditionDeFinVivantMort((EtatDuJeu) args.get(0), (Vivant) args.get(1));
             case CDF_VIVANT_POSSEDE_OBJETS:
+                List<Objet> objetsConditionPossede = new ArrayList<>();
+                for (int i = 2; i < args.size(); i++) {
+                    objetsConditionPossede.add((Objet) args.get(i));
+                }
                 return creerConditionDeFinVivantPossedeObjets((EtatDuJeu) args.get(0), (Vivant) args.get(1),
-                        (Objet[]) args.subList(2,args.size()).toArray());
+                        objetsConditionPossede.toArray(new Objet[0]));
             case CONJONCTION_CDF:
+                List<ConditionDeFin> conditions = new ArrayList<>();
+                for (int i = 1; i < args.size(); i++) {
+                    conditions.add((ConditionDeFin) args.get(i));
+                }
                 return creerConjonctionConditionDeFin((EtatDuJeu) args.get(0),
-                        (ConditionDeFin[]) args.subList(1,args.size()).toArray(new ConditionDeFin[0]));
+                        conditions.toArray(new ConditionDeFin[0]));
             default:
                 throw new IllegalArgumentException("Fonction inconnue : " + appel.getNomFonction());
         }
@@ -159,11 +177,12 @@ public class LecteurCompil implements Lecteur, Visiteur {
         return new Porte(nom, monde, serrure, piece1, piece2);
     }
 
-    private Serrure creerSerrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException {
-        return new Serrure(monde);
+    private Serrure creerSerrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException , EntiteDejaDansUnAutreMondeException{
+        Serrure serrure = new Serrure(monde);
+        return serrure;
     }
 
-    private Cle creerCle(Porte porte, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException {
+    private Cle creerCle(Porte porte, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException {
         Cle cle = porte.getSerrure().creerCle();
         piece.deposer(cle);
         return cle;
