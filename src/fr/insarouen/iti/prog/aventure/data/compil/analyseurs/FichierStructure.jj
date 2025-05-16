@@ -105,13 +105,13 @@ AppelFonction appelFonction():
 NomFonction nomFonction():
 {
     String nom;
-} 
+}
 {
     nom = <IDF>.image
     { return NomFonction.valueOf(nom.toUpperCase()); }
 }
 
-Collection<Argument> arguments():
+List<Argument> arguments():
 {
     List<Argument> arguments = new ArrayList<Argument>();
     Argument arg;
@@ -130,14 +130,17 @@ Collection<Argument> arguments():
 
 
 Argument argument():
-{}
 {
-      entier()
-   | texte()
-   | identifiant()
-   | appelFonction()
-   | etat()
-} 
+    Argument argument;
+}
+{
+    (argument = entier())
+   | (argument = texte())
+   | (argument = identifiant())
+   | (argument = appelFonction())
+   | (argument = etat())
+   {return argument;}
+}
 
 Entier entier():
 {
@@ -163,6 +166,8 @@ Etat etat():
     Token etat;
 }
 {
-    etat = <SUCCES> | <ECHEC> | <ENCOURS>
+    ( etat = <SUCCES> )
+    | ( etat = <ECHEC> )
+    | ( etat= <ENCOURS> )
     { return new Etat(etat.image); }
 }

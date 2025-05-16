@@ -1,15 +1,13 @@
-package fr.iti.insarouen.prog.aventure.data.compil.analyseurs.semantique;
+package fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique;
 
-import java.lang.Exception;
 
-public class AnalyseSemantiqueException extends Exception {
-
+public class VariableNonDéfinieException extends AnalyseurSemantiqueException {
     /**
      * Constructeur avec message d'erreur et cause
      * @param message Chaine de caractères explicitant l'erreur
      * @param cause Throwable de la cause de l'exception
     */
-    public AnalyseSemantiqueException(String message, Throwable cause) {
+    public VariableNonDéfinieException(String message, Throwable cause) {
         super(message, cause);
     }
 
@@ -17,14 +15,14 @@ public class AnalyseSemantiqueException extends Exception {
      * Constructeur avec message d'erreur
      * @param message Chaine de caractères explicitant l'erreur
     */
-    public AnalyseSemantiqueException(String message) {
+    public VariableNonDéfinieException(String message) {
         super(message);
     }
 
     /**
      * Constructeur par défaut
     */
-    public AnalyseSemantiqueException(){
+    public VariableNonDéfinieException(){
         super();
     }
 }

@@ -73,7 +73,7 @@ public class FichierStructure implements FichierStructureConstants {
     throw new Error("Missing return statement in function");
   }
 
-  final public Collection<Argument> arguments() throws ParseException {
+  final public List<Argument> arguments() throws ParseException {
     List<Argument> arguments = new ArrayList<Argument>();
     Argument arg;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
@@ -110,29 +110,32 @@ public class FichierStructure implements FichierStructureConstants {
   }
 
   final public Argument argument() throws ParseException {
+    Argument argument;
     switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
     case INT:
-      entier();
+      argument = entier();
       break;
     case TEXTE:
-      texte();
+      argument = texte();
       break;
     case ID:
-      identifiant();
+      argument = identifiant();
       break;
     case IDF:
-      appelFonction();
+      argument = appelFonction();
       break;
     case SUCCES:
     case ECHEC:
     case ENCOURS:
-      etat();
+      argument = etat();
+    {if (true) return argument;}
       break;
     default:
       jj_la1[3] = jj_gen;
       jj_consume_token(-1);
       throw new ParseException();
     }
+    throw new Error("Missing return statement in function");
   }
 
   final public Entier entier() throws ParseException {
@@ -157,10 +160,10 @@ public class FichierStructure implements FichierStructureConstants {
       etat = jj_consume_token(SUCCES);
       break;
     case ECHEC:
-      jj_consume_token(ECHEC);
+      etat = jj_consume_token(ECHEC);
       break;
     case ENCOURS:
-      jj_consume_token(ENCOURS);
+      etat = jj_consume_token(ENCOURS);
       {if (true) return new Etat(etat.image);}
       break;
     default:

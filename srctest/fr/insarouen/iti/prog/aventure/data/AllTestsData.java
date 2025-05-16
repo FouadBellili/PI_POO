@@ -8,7 +8,8 @@ import org.junit.runners.Suite.SuiteClasses;
 
 @RunWith(Suite.class)
 @SuiteClasses({
-    TestSQL.class
+    TestSQL.class,
+    TestCompil.class
 })
 
 public class AllTestsData {}
