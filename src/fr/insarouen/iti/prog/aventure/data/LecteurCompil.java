@@ -33,12 +33,12 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.HashMap;
 
-public class LecteurCompil implements Lecteur {
+public class LecteurCompil implements Lecteur, Visiteur {
     private Monde monde;
     private List<ConditionDeFin> conditions;
     private Map<String, Object> variables;
 
-    public LecteurCompil(Reader reader) implements Visiteur throws Exception {
+    public LecteurCompil(Reader reader) throws Exception {
         this.conditions = new ArrayList<>();
         this.variables = new HashMap<>();
 
