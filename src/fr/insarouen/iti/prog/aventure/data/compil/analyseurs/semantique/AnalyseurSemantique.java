@@ -18,8 +18,17 @@ import java.util.Collection;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe représentant l'analyseur Sémantique
+ */
+
 public class AnalyseurSemantique {
 
+    /**
+     * Constructeur à partir d'un AST. Il peut retourner l'erreur AnalyseurSemantiqueException.
+     * @see AnalyseurSemantiqueException.
+     * @param ast un Config représentant l'AST.
+     */
     public AnalyseurSemantique(Config ast) throws AnalyseurSemantiqueException{
         Collection<Affectation> affectations = ast.getAffectations();
         
