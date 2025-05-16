@@ -1,0 +1,150 @@
+package fr.insarouen.iti.prog.aventure.data;
+
+import fr.insarouen.iti.prog.aventure.Monde;
+import fr.insarouen.iti.prog.aventure.data.Lecteur;
+import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.FichierStructure;
+import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.*;
+import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
+import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
+import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
+import fr.insarouen.iti.prog.aventure.elements.Etat;
+import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
+import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
+import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
+import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
+import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
+import fr.insarouen.iti.prog.aventure.EtatDuJeu;
+import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
+import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantPossedeObjets;
+import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPiece;
+import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPieceEtPossedeObjets;
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
+
+import java.io.Reader;
+import java.util.Collection;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
+
+public class LecteurCompl implements Lecteur {
+    private Monde monde;
+    private List<ConditionDeFin> conditions;
+    private Map<String, Object> variables;
+
+    public LecteurCompl(Reader reader) throws Exception {
+        this.conditions = new ArrayList<>();
+        this.variables = new HashMap<>();
+
+        FichierStructure parser = new FichierStructure(reader);
+        Config config = parser.config();
+
+        for (Affectation affectation : config.getAffectations()) {
+            traiterAffectation(affectation);
+        }
+    }
+
+    private void traiterAffectation(Affectation affectation) throws Exception {
+        String nomVariable = affectation.getId().getNom();
+        AppelFonction appel = affectation.getAppel();
+        Object resultat = traiterAppelFonction(appel);
+        this.variables.put(nomVariable, resultat);
+    }
+
+    private Object traiterAppelFonction(AppelFonction appel) throws Exception {
+        List<Object> args = new ArrayList<>();
+        for (Argument arg : appel.getArguments()) {
+            if (arg instanceof AppelFonction) {
+                args.add(traiterAppelFonction((AppelFonction) arg));
+            } else if (arg instanceof ID) {
+                args.add(this.variables.get(((ID) arg).getNom()));
+            } else if (arg instanceof Texte) {
+                args.add(((Texte) arg).getTexte().replaceAll("\"", ""));
+            } else if (arg instanceof Entier) {
+                args.add(((Entier) arg).getValeur());
+            } else if (arg instanceof fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) {
+                String etatStr = ((fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) arg).toString();
+                args.add(EtatDuJeu.valueOf(etatStr));
+            }
+        }
+
+        switch (appel.getNomFonction()) {
+            case MONDE:
+                return creerMonde((String) args.get(0));
+            case PIECE:
+                return creerPiece((Monde) args.get(0), (String) args.get(1));
+            case PORTE:
+                if (args.size() > 4) { // Avec serrure
+                    return creerPorteAvecSerrure((Monde) args.get(0), (String) args.get(1),
+                            (Piece) args.get(2), (Piece) args.get(3), (Serrure) args.get(4));
+                } else { // Sans serrure
+                    return creerPorte((Monde) args.get(0), (String) args.get(1),
+                            (Piece) args.get(2), (Piece) args.get(3));
+                }
+            case SERRURE:
+                return creerSerrure((Monde) args.get(0));
+            case CLE:
+                return creerCle((Porte) args.get(0), (Piece) args.get(1));
+            case HUMAIN:
+                return creerHumain((Monde) args.get(0), (String) args.get(1),
+                        ((Number) args.get(2)).intValue(), ((Number) args.get(3)).intValue(),
+                        (Piece) args.get(4));
+            case CDF_VIVANT_DANS_PIECE:
+                return creerConditionDeFinVivantDansPiece((EtatDuJeu) args.get(0),
+                        (Vivant) args.get(1), (Piece) args.get(2));
+            default:
+                throw new IllegalArgumentException("Fonction inconnue : " + appel.getNomFonction());
+        }
+    }
+
+    private Monde creerMonde(String nom) throws NomDEntiteDejaUtiliseDansLeMondeException {
+        this.monde = new Monde(nom);
+        return this.monde;
+    }
+
+    private Piece creerPiece(Monde monde, String nom) throws NomDEntiteDejaUtiliseDansLeMondeException {
+        return new Piece(nom, monde);
+    }
+
+    private Porte creerPorte(Monde monde, String nom, Piece piece1, Piece piece2)
+            throws NomDEntiteDejaUtiliseDansLeMondeException {
+        return new Porte(nom, monde, piece1, piece2);
+    }
+
+    private Porte creerPorteAvecSerrure(Monde monde, String nom, Piece piece1, Piece piece2, Serrure serrure)
+            throws NomDEntiteDejaUtiliseDansLeMondeException {
+        return new Porte(nom, monde, serrure, piece1, piece2);
+    }
+
+    private Serrure creerSerrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException {
+        return new Serrure(monde);
+    }
+
+    private Cle creerCle(Porte porte, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException {
+        Cle cle = porte.getSerrure().creerCle();
+        piece.deposer(cle);
+        return cle;
+    }
+
+    private JoueurHumain creerHumain(Monde monde, String nom, int force, int vie, Piece piece)
+            throws Exception {
+        return new JoueurHumain(nom, monde, force, vie, piece);
+    }
+
+    private ConditionDeFin creerConditionDeFinVivantDansPiece(EtatDuJeu etat, Vivant vivant, Piece piece) {
+        ConditionDeFin condition = new ConditionDeFinVivantDansPiece(etat, vivant, piece);
+        this.conditions.add(condition);
+        return condition;
+    }
+
+    @Override
+    public Monde getMonde() {
+        return this.monde;
+    }
+
+    @Override
+    public Collection<ConditionDeFin> getConditionsDeFin() {
+        return this.conditions;
+    }
+}
