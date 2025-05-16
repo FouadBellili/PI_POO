@@ -1,14 +1,12 @@
 package fr.insarouen.iti.prog.aventure.data;
 
 import fr.insarouen.iti.prog.aventure.Monde;
-import fr.insarouen.iti.prog.aventure.data.Lecteur;
 import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.FichierStructure;
 import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.VariableNonDéfinieException;
 import fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.*;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
-import fr.insarouen.iti.prog.aventure.elements.Etat;
 import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
@@ -25,7 +23,6 @@ import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.data.compil.Visiteur;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Monstre;
-
 
 import java.io.Reader;
 import java.util.Collection;
@@ -49,26 +46,25 @@ public class LecteurCompil implements Lecteur, Visiteur {
         config.accepter(this);
     }
 
-    private void visiter(Config config) throws Throwable {
+    public void visiter(Config config) throws Throwable {
         for (Affectation affectation : config.getAffectations()) {
             affectation.accepter(this);
         }
     }
 
-    private void visiter(Affectation affectation) throws Exception {
+    public void visiter(Affectation affectation) throws Exception {
         String nomVariable = affectation.getId().getNom();
         Object var = this.variables.get(nomVariable);
-        if (!var.equals(null)){
+        if (var != null) {
             throw new VariableNonDéfinieException(String.format("La variable %s est déjà utilisée", nomVariable));
         }
         AppelFonction appel = affectation.getAppel();
         appel.accepter(this);
-        Object resultat = appel;
+        Object resultat = visiter(appel);
         this.variables.put(nomVariable, resultat);
     }
 
-    private Object visiter(AppelFonction appel) throws Exception {
-        appel.accepter(this);
+    public Object visiter(AppelFonction appel) throws Exception {
         List<Object> args = new ArrayList<>();
         for (Argument arg : appel.getArguments()) {
             if (arg instanceof AppelFonction) {
@@ -76,8 +72,8 @@ public class LecteurCompil implements Lecteur, Visiteur {
                 args.add(((AppelFonction) arg));
             } else if (arg instanceof ID) {
                 Object var = this.variables.get(((ID) arg).getNom());
-                if (var.equals(null)){
-                    throw new VariableNonDéfinieException(String.format("La variable %s doit être définit pour pouvoir l'utiliser", ((ID) arg).getNom()));
+                if (var == null) {
+                    throw new VariableNonDéfinieException(String.format("La variable %s doit être définie pour pouvoir l'utiliser", ((ID) arg).getNom()));
                 }
                 args.add(var);
             } else if (arg instanceof Texte) {
@@ -92,10 +88,9 @@ public class LecteurCompil implements Lecteur, Visiteur {
         }
 
         return creerObject(appel, args);
-
     }
 
-    private Object creerObject(AppelFonction appel, List<Object> args) throws Exception{
+    private Object creerObject(AppelFonction appel, List<Object> args) throws Exception {
         switch (appel.getNomFonction()) {
             case MONDE:
                 return creerMonde((String) args.get(0));
@@ -117,16 +112,33 @@ public class LecteurCompil implements Lecteur, Visiteur {
                 return creerHumain((Monde) args.get(0), (String) args.get(1),
                         ((Number) args.get(2)).intValue(), ((Number) args.get(3)).intValue(),
                         (Piece) args.get(4), (Objet[]) args.subList(5,args.size()).toArray());
+            case MONSTRE:
+                return creerMonstre((Monde) args.get(0), (String) args.get(1),
+                        ((Number) args.get(2)).intValue(), ((Number) args.get(3)).intValue(),
+                        (Piece) args.get(4));
+            case PIEDDEBICHE:
+                return creerPiedDeBiche((Monde) args.get(0), (String) args.get(1),
+                        (Piece) args.get(2));
             case CDF_VIVANT_DANS_PIECE:
                 return creerConditionDeFinVivantDansPiece((EtatDuJeu) args.get(0),
                         (Vivant) args.get(1), (Piece) args.get(2));
             case CDF_VIVANT_DANS_PIECE_ET_POSSEDE_OBJETS:
                 return creerConditionDeFinVivantDansPieceEtPossedeObjets((EtatDuJeu) args.get(0),
-                        (Vivant) args.get(1), (Piece) args.get(2),(Objet[]) args.subList(3,args.size()).toArray());
+                        (Vivant) args.get(1), (Piece) args.get(2),
+                        (Objet[]) args.subList(3,args.size()).toArray());
+            case CDF_VIVANT_MORT:
+                return creerConditionDeFinVivantMort((EtatDuJeu) args.get(0), (Vivant) args.get(1));
+            case CDF_VIVANT_POSSEDE_OBJETS:
+                return creerConditionDeFinVivantPossedeObjets((EtatDuJeu) args.get(0), (Vivant) args.get(1),
+                        (Objet[]) args.subList(2,args.size()).toArray());
+            case CONJONCTION_CDF:
+                return creerConjonctionConditionDeFin((EtatDuJeu) args.get(0),
+                        (ConditionDeFin[]) args.subList(1,args.size()).toArray(new ConditionDeFin[0]));
             default:
                 throw new IllegalArgumentException("Fonction inconnue : " + appel.getNomFonction());
         }
     }
+
 
     private Monde creerMonde(String nom) throws NomDEntiteDejaUtiliseDansLeMondeException {
         this.monde = new Monde(nom);
@@ -188,7 +200,7 @@ public class LecteurCompil implements Lecteur, Visiteur {
         return pdb;
     }
 
-    private ConditionDeFin creerConditionDeFinVivantDansPieceEtPossedeObjets(EtatDuJeu etat, Vivant vivant, Piece piece,Objet... objets){
+    private ConditionDeFin creerConditionDeFinVivantDansPieceEtPossedeObjets(EtatDuJeu etat, Vivant vivant, Piece piece, Objet... objets) {
         ConditionDeFin condition = new ConditionDeFinVivantDansPieceEtPossedeObjets(etat, vivant, piece, objets);
         this.conditions.add(condition);
         return condition;
