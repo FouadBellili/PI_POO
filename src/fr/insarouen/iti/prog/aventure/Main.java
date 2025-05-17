@@ -5,13 +5,19 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Scanner;
 
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 import fr.insarouen.iti.prog.aventure.data.Enregistreur;
+import fr.insarouen.iti.prog.aventure.data.EnregistreurBD;
 import fr.insarouen.iti.prog.aventure.data.EnregistreurSerialisation;
 import fr.insarouen.iti.prog.aventure.data.Lecteur;
+import fr.insarouen.iti.prog.aventure.data.LecteurBD;
+import fr.insarouen.iti.prog.aventure.data.LecteurCompil;
 import fr.insarouen.iti.prog.aventure.data.LecteurDescription;
 import fr.insarouen.iti.prog.aventure.data.LecteurSerialisation;
 
@@ -46,7 +52,10 @@ public class Main {
 	    System.out.println("2/ charger fichier de description");
 	    System.out.println("3/ sauvegarder une partie");
 	    System.out.println("4/ charger une sauvegarde");
-	    System.out.println("5/ quitter");
+	    System.out.println("5/ sauvegarde une partie dans la BD");
+        System.out.println("6/ charger une sauvegarde depuis la BD");
+        System.out.println("7/ charger fichier structuré");
+	    System.out.println("8/ quitter");
 	    try {
 		switch (scanner.nextInt()) {
 		case 0:
@@ -72,7 +81,16 @@ public class Main {
 		case 4:
 		    chargerFichierSerialisation();
 		    break;
-		case 5:
+        case 5:
+            sauvegarderBD();
+            break;
+        case 6:
+            chargerBD();
+            break;
+        case 7:
+            chargerFichierStructure();
+            break;
+		case 8:
 		    scanner.close();
 		    System.exit(1);
 		    break;
@@ -145,5 +163,72 @@ public class Main {
 	    System.err.println(e.getMessage());
 	}
     }
-			
+
+    /**
+	 * Chargement d'une partie de la bd.
+	 */
+    public static void chargerBD() {
+        System.out.println("Chargement depuis la BD");
+        Connection conn = null;
+        try {
+            conn = DriverManager.getConnection("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5", "grtt5");
+        } catch (Throwable e) {
+            lecteur = null;
+            System.err.println("Connexion impossible à la base de donnée");
+            System.err.println(e.getMessage());
+            return;
+        }
+
+        try {
+            lecteur = new LecteurBD(conn);
+            monde = lecteur.getMonde();
+            conditionsDeFin = lecteur.getConditionsDeFin();
+            simulateur = new Simulateur(monde, new ArrayList<>());
+        } catch (Throwable e) {
+            lecteur = null;
+            System.err.println("Erreur lors du chargement de la partie");
+            System.err.println(e.getMessage());
+        }
+    }
+
+    /**
+	 * Sauvegarde d'une partie dans la bd.
+	 */
+    public static void sauvegarderBD(){
+        if (monde == null) {
+            System.out.println("Vous n'avez pas de partie en cours");
+        } else {
+            System.out.println("Sauvegarde dans la BD");
+            try {
+                Connection conn = DriverManager.getConnection("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5", "grtt5");
+                enregistreur = new EnregistreurBD(conn);
+                enregistreur.enregistrer(monde, conditionsDeFin);
+
+            } catch (Throwable e) {
+                enregistreur = null;
+                System.err.println("Connexion impossible à la base de donnée");
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+
+    /**
+	 * Chargement d'une partie d'un fichier structuré.
+	 */
+    public static void chargerFichierStructure() {
+        System.out.println("Chargement d'un fichier structuré");
+        System.out.print("Veuillez saisir le nom du fichier : ");
+        nomFichier = scanner.next();
+        try {
+            lecteur = new LecteurCompil(new FileReader(nomFichier));
+            monde = lecteur.getMonde();
+            conditionsDeFin = lecteur.getConditionsDeFin();
+            simulateur = new Simulateur(monde, conditionsDeFin);
+        } catch (Throwable e) {
+            lecteur = null;
+            System.err.println("La lecture de votre fichier a rencontré un problème");
+            System.err.println(String.format("---> %s ",e.getMessage()));
+            e.printStackTrace();
+        }
+        }
 }

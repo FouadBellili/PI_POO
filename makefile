@@ -26,7 +26,7 @@ doc:
 	javadoc -sourcepath $(SRC) -d $(DOCDIR) -subpackages fr.insarouen.iti.prog.aventure
 
 run:
-	java -classpath $(CLASSTESTPATH) fr.insarouen.iti.prog.aventure.Main
+	java -classpath $(CLASSTESTPATH):/usr/share/java/postgresql-jdbc4.jar fr.insarouen.iti.prog.aventure.Main
 
 runtest:
 	java -classpath $(CLASSTESTPATH):/usr/share/java/postgresql-jdbc4.jar org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.AllTests
@@ -42,7 +42,7 @@ clean:
 
 cleanall: clean
 	rm -rf $(CLASSTESTPROFDIR)
-	
+
 javacc :
 	javacc -OUTPUT_DIRECTORY=src/fr/insarouen/iti/prog/aventure/data/compil/analyseurs/ src/fr/insarouen/iti/prog/aventure/data/compil/analyseurs/FichierStructure.jj
 

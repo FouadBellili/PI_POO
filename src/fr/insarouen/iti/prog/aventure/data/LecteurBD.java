@@ -6,7 +6,6 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
 
-import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.ITIAventureException;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 
@@ -14,7 +13,6 @@ import java.util.Collection;
 
 import java.sql.PreparedStatement;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
@@ -23,7 +21,7 @@ import java.sql.SQLException;
 /**
  * Classe du Lecteur depuis la base de donnée
  */
- public class LecteurBD {
+ public class LecteurBD implements Lecteur {
 
     /**
      * Connection à la base de données
@@ -86,7 +84,7 @@ import java.sql.SQLException;
                 p.deposer((PiedDeBiche)m.getEntite(tableObjets.getString("nomPdb")));
             }
         }
-        
+
         laTable = this.getSQL("Porte", m.getNom());
         while (laTable.next()){
             Porte p = new Porte(laTable.getString("nom"), m,
@@ -109,6 +107,11 @@ import java.sql.SQLException;
         }
 
         return m;
+    }
+
+    @Override
+    public Collection<ConditionDeFin> getConditionsDeFin() throws Throwable{
+        return null;
     }
 
 }

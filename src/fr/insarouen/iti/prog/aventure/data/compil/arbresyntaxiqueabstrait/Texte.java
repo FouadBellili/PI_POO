@@ -1,13 +1,25 @@
 package fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait;
 
-public class Texte implements Argument{
+/**
+ * Classe représentant un argument de type texte
+ * utilisé dans l'arbre syntaxique abstrait.
+ */
+public class Texte implements Argument {
     private String texte;
 
-    public Texte(String texte){
+    /**
+     * Constructeur avec le texte associé.
+     * @param texte Le contenu textuel de cet argument.
+     */
+    public Texte(String texte) {
         this.texte = texte;
     }
 
-    public String getTexte(){
+    /**
+     * Accesseur du texte.
+     * @return Le contenu textuel.
+     */
+    public String getTexte() {
         return this.texte;
     }
 }

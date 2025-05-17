@@ -8,7 +8,6 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
 import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
-import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
@@ -33,32 +32,63 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.HashMap;
 
+/**
+ * La classe {@code LecteurCompil} permet de construire un monde de jeu à partir d'une configuration
+ * textuelle en analysant un arbre syntaxique abstrait généré par un parseur.
+ *
+ * <p>Cette classe implémente l'interface {@link Lecteur} et le patron Visiteur pour parcourir les nœuds
+ * de l’arbre syntaxique.
+ *
+ * <p>Elle gère également la création et l’enregistrement des {@link ConditionDeFin} rencontrées dans
+ * la configuration.
+ */
 public class LecteurCompil implements Lecteur, Visiteur {
+
+    /** Le monde en cours de construction. */
     private Monde monde;
+
+    /** Liste des conditions de fin extraites du fichier de configuration. */
     private List<ConditionDeFin> conditions;
+
+    /** Table des variables définies dans le script de configuration. */
     private Map<String, Object> variables;
 
+    /**
+     * Construit un {@code LecteurCompil} à partir d’un flux d'entrée.
+     *
+     * @param reader Le flux d'entrée contenant le fichier de configuration.
+     * @throws Throwable Si une erreur survient lors de l'analyse ou de la construction.
+     */
     public LecteurCompil(Reader reader) throws Throwable {
         this.conditions = new ArrayList<>();
         this.variables = new HashMap<>();
-
         FichierStructure parser = new FichierStructure(reader);
         Config config = parser.config();
-
         config.accepter(this);
     }
 
+    /**
+     * Traite une configuration complète.
+     *
+     * @param config L'objet représentant la configuration.
+     * @throws Throwable En cas d’erreur de traitement.
+     */
     public void visiter(Config config) throws Throwable {
         for (Affectation affectation : config.getAffectations()) {
             affectation.accepter(this);
         }
     }
 
+    /**
+     * Traite une affectation de variable.
+     *
+     * @param affectation L’affectation à analyser.
+     * @throws Exception Si la variable est redéfinie ou une erreur s'est produite.
+     */
     public void visiter(Affectation affectation) throws Exception {
         String nomVariable = affectation.getId().getNom();
-        Object var = this.variables.get(nomVariable);
-        if (var != null) {
-            throw new VariableNonDéfinieException(String.format("La variable %s est déjà utilisée", nomVariable));
+        if (this.variables.containsKey(nomVariable)) {
+            throw new VariableNonDéfinieException("La variable " + nomVariable + " est déjà utilisée");
         }
         AppelFonction appel = affectation.getAppel();
         appel.accepter(this);
@@ -66,6 +96,13 @@ public class LecteurCompil implements Lecteur, Visiteur {
         this.variables.put(nomVariable, resultat);
     }
 
+    /**
+     * Évalue un appel de fonction et retourne l’objet résultant.
+     *
+     * @param appel L’appel de fonction.
+     * @return L’objet créé par la fonction.
+     * @throws Exception Si une erreur survient lors de la construction.
+     */
     public Object visiter(AppelFonction appel) throws Exception {
         List<Object> args = new ArrayList<>();
         for (Argument arg : appel.getArguments()) {
@@ -75,7 +112,7 @@ public class LecteurCompil implements Lecteur, Visiteur {
             } else if (arg instanceof ID) {
                 Object var = this.variables.get(((ID) arg).getNom());
                 if (var == null) {
-                    throw new VariableNonDéfinieException(String.format("La variable %s doit être définie pour pouvoir l'utiliser", ((ID) arg).getNom()));
+                    throw new VariableNonDéfinieException("La variable " + ((ID) arg).getNom() + " doit être définie.");
                 }
                 args.add(var);
             } else if (arg instanceof Texte) {
@@ -83,15 +120,21 @@ public class LecteurCompil implements Lecteur, Visiteur {
             } else if (arg instanceof Entier) {
                 args.add(((Entier) arg).getValeur());
             } else if (arg instanceof fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) {
-                String etatStr = ((fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) arg)
-                        .getValeur();
+                String etatStr = ((fr.insarouen.iti.prog.aventure.data.compil.arbresyntaxiqueabstrait.Etat) arg).getValeur();
                 args.add(EtatDuJeu.valueOf(etatStr));
             }
         }
-
         return creerObject(appel, args);
     }
 
+    /**
+     * Crée un objet à partir d’un nom de fonction et de ses arguments.
+     *
+     * @param appel L’appel de fonction.
+     * @param args Les arguments passés à la fonction.
+     * @return L’objet construit.
+     * @throws Exception Si une erreur survient pendant la création.
+     */
     private Object creerObject(AppelFonction appel, List<Object> args) throws Exception {
         switch (appel.getNomFonction()) {
             case MONDE:
@@ -157,89 +200,145 @@ public class LecteurCompil implements Lecteur, Visiteur {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Monde getMonde() {
+        return this.monde;
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Collection<ConditionDeFin> getConditionsDeFin() {
+        return this.conditions;
+    }
+
+    // Méthodes privées de création d'objets du monde, chacune avec une javadoc sommaire :
+
+    /**
+     * Crée un monde avec un nom donné.
+     */
     private Monde creerMonde(String nom) throws NomDEntiteDejaUtiliseDansLeMondeException {
         this.monde = new Monde(nom);
         return this.monde;
     }
 
+    /**
+     * Crée une pièce dans un monde donné.
+     */
     private Piece creerPiece(Monde monde, String nom) throws NomDEntiteDejaUtiliseDansLeMondeException {
         return new Piece(nom, monde);
     }
 
+    /**
+     * Crée une porte entre deux pièces.
+     */
     private Porte creerPorte(Monde monde, String nom, Piece piece1, Piece piece2)
             throws NomDEntiteDejaUtiliseDansLeMondeException {
         return new Porte(nom, monde, piece1, piece2);
     }
 
+    /**
+     * Crée une porte avec serrure.
+     */
     private Porte creerPorteAvecSerrure(Monde monde, String nom, Piece piece1, Piece piece2, Serrure serrure)
             throws NomDEntiteDejaUtiliseDansLeMondeException {
         return new Porte(nom, monde, serrure, piece1, piece2);
     }
 
-    private Serrure creerSerrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException , EntiteDejaDansUnAutreMondeException{
-        Serrure serrure = new Serrure(monde);
-        return serrure;
+    /**
+     * Crée une serrure dans un monde.
+     */
+    private Serrure creerSerrure(Monde monde)
+            throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException {
+        return new Serrure(monde);
     }
 
-    private Cle creerCle(Porte porte, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException {
+    /**
+     * Crée une clé associée à une porte et la dépose dans une pièce.
+     */
+    private Cle creerCle(Porte porte, Piece piece)
+            throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException {
         Cle cle = porte.getSerrure().creerCle();
         piece.deposer(cle);
         return cle;
     }
 
+    /**
+     * Crée un joueur humain dans une pièce avec des objets.
+     */
     private JoueurHumain creerHumain(Monde monde, String nom, int force, int vie, Piece piece, Objet... objets)
             throws Exception {
         return new JoueurHumain(nom, monde, force, vie, piece, objets);
     }
 
+    /**
+     * Crée un monstre.
+     */
+    private Monstre creerMonstre(Monde monde, String nom, int force, int vie, Piece piece)
+            throws NomDEntiteDejaUtiliseDansLeMondeException, VivantAbsentDeLaPieceException {
+        return new Monstre(nom, monde, force, vie, piece);
+    }
+
+    /**
+     * Crée un pied-de-biche et le dépose dans une pièce.
+     */
+    private PiedDeBiche creerPiedDeBiche(Monde monde, String nom, Piece piece)
+            throws NomDEntiteDejaUtiliseDansLeMondeException {
+        PiedDeBiche pdb = new PiedDeBiche(nom, monde);
+        piece.deposer(pdb);
+        return pdb;
+    }
+
+    // Conditions de fin :
+
+    /**
+     * Crée une condition de fin : un vivant doit être dans une pièce.
+     */
     private ConditionDeFin creerConditionDeFinVivantDansPiece(EtatDuJeu etat, Vivant vivant, Piece piece) {
         ConditionDeFin condition = new ConditionDeFinVivantDansPiece(etat, vivant, piece);
         this.conditions.add(condition);
         return condition;
     }
 
-    @Override
-    public Monde getMonde() {
-        return this.monde;
-    }
-
-    @Override
-    public Collection<ConditionDeFin> getConditionsDeFin() {
-        return this.conditions;
-    }
-
-    private Monstre creerMonstre(Monde monde, String nom, int force, int vie, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException, VivantAbsentDeLaPieceException{
-        return new Monstre(nom, monde, force, vie, piece);
-    }
-
-    private PiedDeBiche creerPiedDeBiche(Monde monde, String nom,Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException{
-        PiedDeBiche pdb = new PiedDeBiche(nom, monde);
-        piece.deposer(pdb);
-        return pdb;
-    }
-
-    private ConditionDeFin creerConditionDeFinVivantDansPieceEtPossedeObjets(EtatDuJeu etat, Vivant vivant, Piece piece, Objet... objets) {
+    /**
+     * Crée une condition de fin : un vivant est dans une pièce et possède des objets.
+     */
+    private ConditionDeFin creerConditionDeFinVivantDansPieceEtPossedeObjets(
+            EtatDuJeu etat, Vivant vivant, Piece piece, Objet... objets) {
         ConditionDeFin condition = new ConditionDeFinVivantDansPieceEtPossedeObjets(etat, vivant, piece, objets);
         this.conditions.add(condition);
         return condition;
     }
 
+    /**
+     * Crée une condition de fin : un vivant doit être mort.
+     */
     private ConditionDeFin creerConditionDeFinVivantMort(EtatDuJeu etat, Vivant vivant) {
         ConditionDeFin condition = new ConditionDeFinVivantMort(etat, vivant);
         this.conditions.add(condition);
         return condition;
     }
 
-    private ConditionDeFin creerConditionDeFinVivantPossedeObjets(EtatDuJeu etat, Vivant vivant,Objet... objets){
+    /**
+     * Crée une condition de fin : un vivant doit posséder certains objets.
+     */
+    private ConditionDeFin creerConditionDeFinVivantPossedeObjets(EtatDuJeu etat, Vivant vivant, Objet... objets) {
         ConditionDeFin condition = new ConditionDeFinVivantPossedeObjets(etat, vivant, objets);
         this.conditions.add(condition);
         return condition;
     }
 
-    private ConjonctionConditionDeFin creerConjonctionConditionDeFin(EtatDuJeu etat, ConditionDeFin...conditions){
-        ConjonctionConditionDeFin conjonctionConditions = new ConjonctionConditionDeFin(etat, conditions);
-        this.conditions.add(conjonctionConditions);
-        return conjonctionConditions;
+    /**
+     * Crée une conjonction de conditions de fin.
+     */
+    private ConjonctionConditionDeFin creerConjonctionConditionDeFin(
+            EtatDuJeu etat, ConditionDeFin... conditions) {
+        ConjonctionConditionDeFin conjonction = new ConjonctionConditionDeFin(etat, conditions);
+        this.conditions.add(conjonction);
+        return conjonction;
     }
 }
