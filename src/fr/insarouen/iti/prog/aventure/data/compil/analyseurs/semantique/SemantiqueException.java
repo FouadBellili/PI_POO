@@ -2,6 +2,7 @@ package fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique;
 
 import java.lang.Exception;
 
+/**Exception liées à l'analyse sémantique */
 public class SemantiqueException extends Exception {
 
     /**

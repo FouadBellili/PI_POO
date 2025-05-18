@@ -53,7 +53,6 @@ import java.sql.SQLException;
 
     /**
      * Reconstruction d'un monde à partir d'une base de donnée
-     * @param nomMonde le nom du monde à reconstituer.
      * @return un Monde avec toutes les Entités présentes dans la base de données.
      * @exception SQLException Exceptions liées à SQL.
      * @exception ITIAventureException Exceptions liées à la création des Entités.

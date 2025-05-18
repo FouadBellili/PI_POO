@@ -8,7 +8,7 @@ public interface Visitable {
     /**
      * Permet d'acceper un visiteur.
      * @param v le visiteur
-     * @throws Throwable
+     * @throws Throwable exceptions
      */
     public void accepter(Visiteur v) throws Throwable;
 }

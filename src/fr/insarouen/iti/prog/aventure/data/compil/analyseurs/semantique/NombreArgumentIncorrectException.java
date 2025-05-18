@@ -2,6 +2,9 @@ package fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique;
 
 import fr.insarouen.iti.prog.aventure.data.compil.analyseurs.semantique.SemantiqueException;
 
+/**
+ * Exception pour erreur de nombre d'Arguments dans un appel de fonction
+ */
 public class NombreArgumentIncorrectException extends SemantiqueException {
 
     /**

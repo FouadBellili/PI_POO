@@ -89,6 +89,10 @@ public class Porte extends ElementStructurel implements Activable{
         // }
     }
 
+    /**
+     * Etablit l'état de la porte.
+     * @param e le nouvel état
+     */
     public void setEtat(Etat e){
         this.etat = e;
     }
@@ -182,10 +186,18 @@ public class Porte extends ElementStructurel implements Activable{
         return o.getClass() == PiedDeBiche.class || o.getClass() == Cle.class;
     }
 
+    /**
+     * Accesseur de la première Piece référencée lors de l'instanciation.
+     * @return la piece A
+     */
     public Piece getPieceA() {
         return this.pieceCoteA;
     }
 
+    /**
+     * Accesseur de la deuxième Piece référencée lors de l'instanciation.
+     * @return la piece B
+     */
     public Piece getPieceB() {
         return this.pieceCoteB;
     }

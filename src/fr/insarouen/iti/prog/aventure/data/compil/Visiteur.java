@@ -9,6 +9,12 @@ import java.lang.reflect.Method;
  */
 public interface Visiteur {
 
+    /**
+     * Methode par défaut de l'interface Visiteur.
+     * Cherche si la méthode viositer est implémenter pour l'objet visitable.
+     * @param leVisitable l'objet à visiter.
+     * @exception Throwable toute exception susceptioble d'être levée pendant la visite. 
+     */
     default public void visiter(Object leVisitable) throws Throwable{
         Class typeDuVisitable = leVisitable.getClass();
         boolean methodeInvoquee = false;

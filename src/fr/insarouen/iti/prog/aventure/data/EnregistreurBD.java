@@ -40,7 +40,8 @@ public class EnregistreurBD implements Enregistreur {
 
     /**
      * Constructeur de l'enregistreur
-     * @param oos ObjectOutputStream flux de sortie des objets.
+     * @param c la connection à la base de données
+     * @exception SQLException erreurs liées à la connection SQL.
      */
     public EnregistreurBD(Connection c) throws SQLException {
         this.connection = c;
@@ -67,7 +68,9 @@ public class EnregistreurBD implements Enregistreur {
     /**
      * Methode d'enregistrement
      * @param m le Monde à enregistrer
+     * @param conditions conditions de fin de jeu
      * @see Enregistreur
+     * @exception SQLException erreurs liées à la connection SQL.
      */
     @Override
     public void enregistrer(Monde m, Collection<ConditionDeFin> conditions) throws SQLException{

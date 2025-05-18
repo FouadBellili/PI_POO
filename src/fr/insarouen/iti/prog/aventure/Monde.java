@@ -92,14 +92,26 @@ public class Monde implements Serializable{
         return this.getEntites(JoueurHumain.class);
     }
 
+    /**
+     * Renvoie toutes les Pieces.
+     * @return L'ensemble des Piece du monde.
+     */
     public Collection<Piece> getPieces(){
         return this.getEntites(Piece.class);
     }
 
+    /**
+     * Renvoie toutes les PiedDeBiche.
+     * @return L'ensemble des PiedDeBiche du monde.
+     */
     public Collection<PiedDeBiche> getPiedDeBiches(){
         return this.getEntites(PiedDeBiche.class);
     }
 
+    /**
+     * Renvoie toutes les Porte.
+     * @return L'ensemble des Porte du monde.
+     */
     public Collection<Porte> getPortes(){
         return this.getEntites(Porte.class);
     }
