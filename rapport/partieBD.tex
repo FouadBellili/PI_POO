@@ -16,7 +16,7 @@
     \hline
 \end{tabular}
 
-\subsection{Conception et développement de la base de données}
+\section{Conception et développement de la base de données}
 
 Pour ce qui est de la partie persistence BD nous avons commencé par décrire la base de données à l'ecrit a l'aide du modèle de données fourni.
 On a décidé de se mettre d'accord sur la base de données décrite dans le diagramme ci-dessous.
@@ -25,5 +25,12 @@ On a décidé de se mettre d'accord sur la base de données décrite dans le dia
 
 \subsection{Développement des classes concernées}
 
-Après avoir implémenté la base de données nous avons réalisé le LecteurBD et l'EnregistreurBD
+Après avoir implémenté la base de données nous avons réalisé le \textbf{LecteurBD} et l'\textbf{EnregistreurBD}
 
+\subsubsection{EnregistreurBD}
+
+On a décidé de préparer un statement pour chaque table que l'on souhaitait insérer afin de faciliter l'insersion car le nombre d'attributs est différent dans chaque table.
+Cela nous a permit de créer une methode enrregister pour chaque table différente qui executera le preparedStatement associé. Cette technique comporte un désaventage principal car la déclaration de chaque prepared statement est une étape assez lourde dans le processus de développement.
+
+
+\subsubsection{LecteurBD}
