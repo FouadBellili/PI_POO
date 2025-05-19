@@ -7,56 +7,62 @@ import fr.insarouen.iti.prog.aventure.elements.vivants.Monstre;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
 
+import fr.insarouen.iti.prog.aventure.ITIAventureException;
+
 /**
  * Factory permettant la creation d'entites
  */
-public class ITIAventureFactory {
+public class ITIAventureFactory implements ITIFactory{
 
     /**
      * Factory de Monde
      * @return Monde instance d'un Monde
      */
-    public Monde creerMonde(){
-        return null;
+    @Override
+    public Monde creerMonde(String nom) throws ITIAventureException{
+        return new Monde(nom);
+    }
+
+    /**
+     * Factory de Porte avec Serrure
+     */
+    @Override
+    public void creerPorteSerrure(String nom, String nomPieceA, String nomPieceB, Monde m)
+                                  throws ITIAventureException{
+        new Porte(nom, m, new Serrure(m), (Piece)m.getEntite(nomPieceA), (Piece)m.getEntite(nomPieceB));
     }
 
     /**
      * Factory de Porte
-     * @return Porte instance d'une Porte
      */
-    public Porte creerPorte(){
-        return null;
-    }
-
-    /**
-     * Factory de Serrure
-     * @return Serrure instance d'une Serrure
-     */
-    public Serrure creerSerrure(){
-        return null;
+    @Override
+    public void creerPorte(String nom, String nomPieceA, String nomPieceB, Monde m)
+                          throws ITIAventureException{
+        new Porte(nom, m, (Piece)m.getEntite(nomPieceA), (Piece)m.getEntite(nomPieceB));
     }
 
     /**
      * Factory de Cle
-     * @return Cle instance d'une Cle
      */
-    public Cle creerCle(){
-        return null;
+    @Override
+    public void creerCle(String nomPorte, Monde m) throws ITIAventureException{
+        ((Porte)m.getEntite(nomPorte)).getSerrure().creerCle();
     }
 
     /**
      * Factory de Piece
-     * @return Piece instance d'une Piece
      */
-    public Piece creerPiece(){
-        return null;
+    @Override
+    public void creerPiece(String nom, Monde m) throws ITIAventureException{
+        new Piece(nom, m);
     }
 
     /**
      * Factory de Monstre
-     * @return Monstre instance d'un Monstre
      */
-    public Monstre creerMonstre(){
-        return null;
+    @Override
+    public void creerMonstre(String nom, int pointVie, int pointForce, String nomPiece, Monde m)
+                            throws ITIAventureException{
+        new Monstre(nom, m, pointVie, pointForce, (Piece)m.getEntite(nomPiece));
     }
 }
