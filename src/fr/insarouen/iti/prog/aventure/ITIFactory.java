@@ -2,6 +2,8 @@ package fr.insarouen.iti.prog.aventure;
 
 import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.ITIAventureException;
+import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
+
 
 public interface ITIFactory {
 

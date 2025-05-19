@@ -4,7 +4,7 @@ import fr.insarouen.iti.prog.aventure.Monde;
 
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
-import fr.insarouen.iti.prog.aventure.elements.structure.Teleporteur;
+import fr.insarouen.iti.prog.aventure.spaceopera.elements.structure.Teleporteur;
 
 import fr.insarouen.iti.prog.aventure.spaceopera.elements.objets.Badge;
 import fr.insarouen.iti.prog.aventure.spaceopera.Galaxie;

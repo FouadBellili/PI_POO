@@ -29,7 +29,7 @@ public class ITIAventureFactory implements ITIFactory{
     @Override
     public void creerPorteSerrure(String nom, String nomPieceA, String nomPieceB, Monde m)
                                   throws ITIAventureException{
-        new Porte(nom, m, new Serrure(m), (Piece)m.getEntite(nomPieceA), (Piece)m.getEntite(nomPieceB));
+        new Porte(nom, m,new Serrure(m), (Piece)m.getEntite(nomPieceA), (Piece)m.getEntite(nomPieceB));
     }
 
     /**
