@@ -1,35 +1,92 @@
-\chapter{Partie compilation}
+\chapter{Partie Compilation}
 
-\section*{Contributions à la partie compilation}
+\section\*{Contributions à la partie compilation}
 
 \begin{tabular}{|p{3cm}|p{10cm}|}
-    \hline
-    \textbf{Nom} & \textbf{Contribution} \\
-    \hline
-    Tom GUENOT & définition de la grammaire implémentation de l'analyseur sémantique\\
-    \hline
-    DUFRÊNE Moehau & Implémentation de l'analyseur sémantique\\
-    \hline
-    Fouad BELLILI & dévelloppement des Tests et implémentation du LecteurCompil\\
-    \hline
-    Paul FOUGERAY & implémentation du LecteurCompil et du FichierStructure, de l'arbre syntaxique abstrait\\
-    \hline
+\hline
+\textbf{Nom} & \textbf{Contribution} \\
+\hline
+Tom GUENOT & Définition de la grammaire, implémentation de l'analyseur sémantique \\
+\hline
+DUFRÊNE Moehau & Implémentation de l'analyseur sémantique \\
+\hline
+Fouad BELLILI & Développement des tests et implémentation de la classe \texttt{LecteurCompil} \\
+\hline
+Paul FOUGERAY & Implémentation de \texttt{LecteurCompil}, \texttt{FichierStructure} et de l'arbre syntaxique abstrait \\
+\hline
 \end{tabular}
 
 \section*{Grammaire}
-% \input{../grammaire.txt}
+
+Dans cette partie, nous avons dû faire de nombreux choix techniques afin d'implémenter efficacement un parseur pour notre langage de description structuré. Notre objectif principal était de pouvoir transformer un fichier de configuration structuré en objets exploitables dans notre application, tout en s'assurant que les règles de syntaxe et de sémantique soient respectées.
+
+\subsection{Choix technologique}
+
+Nous avons choisi d'utiliser \textbf{JavaCC}, un générateur d'analyseurs syntaxiques en Java. Ce choix a été motivé par plusieurs raisons:
+
+\begin{itemize}
+ \item JavaCC permet de définir la grammaire sous forme déclarative, facilitant ainsi sa modification et son évolution.
+ \item L'outil génère automatiquement le code de l'analyseur syntaxique à partir de la grammaire définie.
+ \item Il propose une intégration naturelle avec Java, ce qui s'adapte parfaitement à notre projet.
+\end{itemize}
+
+Cela nous a évité d'avoir à développer manuellement un parseur, ce qui aurait été plus complexe, long et source d'erreurs.
+
+\subsection{Définition de la grammaire}
+
+Afin de correspondre à la structure attendue des fichiers de configuration, nous avons défini la grammaire suivante :
+
 \begin{grammar}[Grammaire des fichiers structurés][t][gr:grammaire des fichiers structurés]
-    <Config> ::= <Affectation>* \\
+    <Config> ::= <Affectation>\* \\
     <Affectation> ::= <ID> <AFF> <AppelFonction> \\
     <AppelFonction> ::= <IDF> <PARAG> <Arguments> <PARAD> \\
-    <Arguments> ::= <Argument> (<VIRGULE> <Argument>)* \\
+    <Arguments> ::= <Argument> (<VIRGULE> <Argument>)\* \\
     <Argument> ::= <ID> | <TEXTE> | <INT> | <Etat> | <AppelFonction> \\
     <Etat> ::= <SUCCES> | <ECHEC> | <ENCOURS> \\
-    <IDF> ::= "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure"\\| "cdf\_vivant\_dans\_piece" | "cdf\_vivant\_dans\_piece\_et\_possede\_objets" \\| "cdf\_vivant\_mort" | "cdf\_vivant\_possede\_objets" | "conjonction\_cdf" \\
-    <INT> ::= "0" | (["1"-"9"] (["0"-"9"])* ) \\
-    <TEXTE> ::= "\""(~["\""])* "\"" \\
-    <ID> ::= (["a"-"z","A"-"Z"])(["a"-"z", "A"-"Z", "0"-"9", "_"])*\\
+    <IDF> ::= "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure"\\
+    | "cdf\_vivant\_dans\_piece" | "cdf\_vivant\_dans\_piece\_et\_possede\_objets" \\
+    | "cdf\_vivant\_mort" | "cdf\_vivant\_possede\_objets" | "conjonction\_cdf" \\
+    <INT> ::= "0" | (["1"-"9"] (["0"-"9"])\* ) \\
+    <TEXTE> ::= """(~["""])\* """ \\
+    <ID> ::= (["a"-"z","A"-"Z"])(["a"-"z", "A"-"Z", "0"-"9", "_"])\*\\
     <SUCCES> ::= "SUCCES" \\
     <ECHEC> ::= "ECHEC"\\
     <ENCOURS> ::= "ENCOURS"\\
 \end{grammar}
+
+Cette grammaire permet de décrire une configuration composée d'une suite d'affectations, où chaque affectation associe un identifiant à un appel de fonction. Les fonctions peuvent prendre plusieurs types d'arguments : identifiants, entiers, textes, états (succès, échec, en cours) ou même d'autres appels de fonctions, permettant une structure récursive.
+
+\subsection{Structure de l'arbre syntaxique}
+
+Afin de représenter de manière claire et typée les arguments possibles des appels de fonction, nous avons introduit plusieurs classes:
+\begin{itemize}
+ \item \textbf{Texte}
+ \item \textbf{ID}
+ \item \textbf{Etat}
+ \item \textbf{Entier}
+ \item \textbf{AppelFonction}
+\end{itemize}
+Toutes ces classes implémentent une interface commune : \textbf{Argument}. Ce design nous permet de gérer les différents types d'arguments tout en bénéficiant du polymorphisme. Cela rend également possible la vérification du typage des arguments lors de l'analyse sémantique, en imposant pour chaque fonction un profil d'arguments attendu.
+
+\subsection{Vérification sémantique}
+
+Pour valider les appels de fonctions, nous avons également introduit une énumération \textbf{NomFonction}, qui regroupe l'ensemble des fonctions valides du langage. Lors du parsing, chaque appel de fonction est comparé aux éléments de cette énumération. Cela nous permet de:
+
+\begin{itemize}
+ \item Détecter les appels à des fonctions inconnues
+ \item Associer à chaque fonction une signature attendue pour ses arguments
+ \item Gérer les erreurs de manière plus explicite
+\end{itemize}
+
+
+\subsection{Diagramme de classes}
+
+La figure suivante présente le diagramme de classes utilisé pour représenter les différentes entités de l'arbre syntaxique abstrait ainsi que les relations entre elles.
+
+\begin{center}
+\includegraphics[width=14.5cm]{../diagrammeClasseCompil.png}
+\end{center}
+
+\subsection{Conclusion}
+
+La partie compilation nous a permis de mieux structurer la gestion des fichiers de description tout en assurant leur conformité syntaxique et sémantique. Grâce à JavaCC, nous avons obtenu un analyseur robuste, extensible et simple à intégrer avec le reste de notre application. L'organisation en classes typées nous a aussi offert un cadre clair pour faire évoluer notre langage si besoin.
