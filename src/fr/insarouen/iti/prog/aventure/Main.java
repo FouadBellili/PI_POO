@@ -46,7 +46,16 @@ public class Main {
     public static void main(String[] args) {
 	while (true) {
 	    System.out.println();
+	    System.out.println("██╗████████╗██╗ █████╗ ██╗   ██╗███████╗███╗   ██╗████████╗██╗   ██╗██████╗ ███████╗");
+	    System.out.println("██║╚══██╔══╝██║██╔══██╗██║   ██║██╔════╝████╗  ██║╚══██╔══╝██║   ██║██╔══██╗██╔════╝");
+	    System.out.println("██║   ██║   ██║███████║██║   ██║█████╗  ██╔██╗ ██║   ██║   ██║   ██║██████╔╝█████╗  ");
+	    System.out.println("██║   ██║   ██║██╔══██║╚██╗ ██╔╝██╔══╝  ██║╚██╗██║   ██║   ██║   ██║██╔══██╗██╔══╝  ");
+	    System.out.println("██║   ██║   ██║██║  ██║ ╚████╔╝ ███████╗██║ ╚████║   ██║   ╚██████╔╝██║  ██║███████╗");
+	    System.out.println("╚═╝   ╚═╝   ╚═╝╚═╝  ╚═╝  ╚═══╝  ╚══════╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝");
+	    System.out.println("The stagiaire was here");
+
 	    System.out.println();
+	    System.out.println("=== Menu principale ================================================================");
 	    System.out.println("0/ jouer un tour");
 	    System.out.println("1/ jouer jusqu'à la fin sans possibilité d'arrêter");
 	    System.out.println("2/ charger fichier de description");
@@ -56,6 +65,8 @@ public class Main {
         System.out.println("6/ charger une sauvegarde depuis la BD");
         System.out.println("7/ charger fichier structuré");
 	    System.out.println("8/ quitter");
+	    System.out.println("====================================================================================");
+	    System.out.println();
 	    try {
 		switch (scanner.nextInt()) {
 		case 0:
