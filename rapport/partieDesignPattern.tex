@@ -2,7 +2,8 @@
 
 \subsection{Interface ITIFactory}
 
-\textbf{Objectif :} centraliser l'instanciation des Objets dans une seule classe appelée \textit{Factory}.
+\textbf{Objectif :} centraliser l'instanciation des Objets dans une seule classe appelée \textit{Factory}
+en suivant le principe du Design Pattern \textit{Abstract Factor}y.
 
 Les Factory implémentent l'interface \textbf{ITIFactory} qui déclare toutes les fonnctions d'instanciations.
 Ces fonctions retournent \textit{void} la plupart du temps sauf celle qui instancie le \textbf{Monde}.
@@ -30,6 +31,16 @@ existe pour activer un \textbf{LecteurBadge}.
 
 Nous avons mis le constructeur de \textbf{Badge} en \textit{protected},
 accessible uniquement depuis la classe \textbf{LecteurBadge}.
+
+\subsection{Avantages et inconvénients}
+
+L'Abstract Factory permet tout d'abord de bien isoler la création de nouvelles instances.
+Cela facilite notamment l'ajout de nouvelles jeu de classes dérivées.
+C'est ce que l'on a demandé de faire pour ITI SpaceOpera.
+
+Cependant, cela nécessite de reimplémenter toutes les méthodes de création de \textbf{ITIFactory}.
+De plus, si nous avions par exemple décidé de rajouter un objet permettant d'attaquer les \textbf{Monstres},
+ré-arranger toutes les relations entre les nouvelles classes ne sera pas forcément pratique.
 
 \begin{tabular}{|p{3cm}|p{10cm}|}
     \hline
