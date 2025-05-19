@@ -30,11 +30,23 @@ Après avoir implémenté la base de données nous avons réalisé le \textbf{Le
 \subsubsection{EnregistreurBD}
 
 On a décidé de préparer un statement pour chaque table que l'on souhaitait insérer afin de faciliter l'insersion car le nombre d'attributs est différent dans chaque table.
-Cela nous a permit de créer une methode enrregister pour chaque table différente qui executera le preparedStatement associé. Cette technique comporte un désaventage principal car la déclaration de chaque prepared statement est une étape assez lourde dans le processus de développement.
+Cela nous a permit de créer une methode enregister pour chaque table différente qui executera le preparedStatement associé. Cette technique comporte un désaventage principal car la déclaration de chaque prepared statement est une étape assez lourde dans le processus de développement.
 
-Pour éviter des problèmes avec les modèles qui dépendent des auttres il a fallut choisir un ordre judicieu pour l'ordre d'enregistrement des différentes classes.
+Pour éviter des problèmes avec les modèles qui dépendent des autres il a fallut choisir un ordre judicieux pour l'ordre d'enregistrement des différentes classes.
 On fait dans un premier lieu Monde dont tout le reste dépend. Puis les pièces avec les objets qu'elles contiennent. On peu ensuite enregistrer les portes qui dépendent des pièce.
 Finalement on enregistre les joueurs et leurs objets.
 
 
 \subsubsection{LecteurBD}
+
+À partir de la base de données, on recrée le \textbf{Monde} et toutes ses \textbf{Entités}.
+Pour éviter des conflits de dépendances, il a fallut réfléchir à un ordre de construction.
+Tout d'abord, c'est l'élément \textbf{Monde} qui est crée en premier car chaque constructeur a besoin d'un \textbf{Monde}.
+Ensuite, les objets sont crés car ils ne dépendent d'aucune autre \textbf{Entité}.
+Puis les \textbf{Pieces} sont instanciées ce qui nous permet enfin de créer les \textbf{Portes} et les \textbf{Vivants} qui dépendent de ces premières.
+
+Nous utilisons les tables \textbf{JOUEURSPOSSEDE} et \textbf{PIECECONTIENT} pour déposer les \textbf{Objets} dans les \textbf{Pieces} ou les donner au \textbf{Vivants}.
+
+Enfin, nous avons pu encapsuler la récupération des Tables de la base de données avec la méthode \textit{LecteurBD.getSQL()}.
+
+Le \textbf{Monde} créé est finalement renvoyé par la méthode \textit{LecteurBD.getMonde()}.
