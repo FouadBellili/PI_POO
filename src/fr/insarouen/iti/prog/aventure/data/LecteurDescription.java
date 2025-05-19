@@ -21,6 +21,7 @@ import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantPossedeObje
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPiece;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPieceEtPossedeObjets;
 import fr.insarouen.iti.prog.aventure.ITIAventureFactory;
+import fr.insarouen.iti.prog.aventure.ITISpaceOperaFactory;
 
 
 import java.util.Scanner;
@@ -40,7 +41,7 @@ public class LecteurDescription implements Lecteur {
     /**
      * Le Monde créé
      */
-    private ITIAventureFactory usine;
+    private ITIFactory usine;
     private Monde monde;
 
     /**
@@ -60,44 +61,91 @@ public class LecteurDescription implements Lecteur {
         this.conditions = new ArrayList<ConditionDeFin>();
         while (scan.hasNext()){
             switch(scan.next()){
-                case "Monde":
-                    this.monde = this.usine.creerMonde(scan.next());
-                    break;
-
-                case "Piece":
-                    this.usine.creerPiece(this.monde,scan.next());
-                    break;
-
-                case "PorteSerrure":
-                    this.usine.creerPorte(scan.next(),new Serrure(this.monde),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
-                    break;
-
-                case "Porte":
-                    this.usine.creerPorte(scan.next(),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
-                    break;
-
-                case "Cle":
-                    this.usine.creerCle(this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
-                    break;
-
-                case "JoueurHumain":
-                    this.constructeurJoueurHumain(scan);
-                    break;
-
-                case "ConditionDeFinVivantDansPiece":
-                    this.constructeurCDFVDP(scan);
-                    break;
-                
-                case "ConditionDeFinVivantPossedeObjets":
-                    this.constructeurCDFVPO(scan);
-                    break;
-                
-                case "ConditionDeFinVivantDansPieceEtPossedeObjets":
-                    this.constructeurCDFVDPEPO(scan);
-                    break;
+                case : "ITIAventure":
+                    this.creerFactory();
+                case : "ITISpaceOpera":
+                    this.creerOpera();
                 
             }
         }
+    }
+
+    private void creerFactory(){
+        ITIAventureFactory usine = (ITIAventureFactory) this.usine;
+        case "Monde":
+            this.monde = this.usine.creerMonde(scan.next());
+            break;
+
+        case "Piece":
+            this.usine.creerPiece(this.monde,scan.next());
+            break;
+
+        case "PorteSerrure":
+            this.usine.creerPorte(scan.next(),new Serrure(this.monde),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
+            break;
+
+        case "Porte":
+            this.usine.creerPorte(scan.next(),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
+            break;
+
+        case "Cle":
+            this.usine.creerCle(this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
+            break;
+
+        case "JoueurHumain":
+            this.constructeurJoueurHumain(scan);
+            break;
+
+        case "ConditionDeFinVivantDansPiece":
+            this.constructeurCDFVDP(scan);
+            break;
+        
+        case "ConditionDeFinVivantPossedeObjets":
+            this.constructeurCDFVPO(scan);
+            break;
+        
+        case "ConditionDeFinVivantDansPieceEtPossedeObjets":
+            this.constructeurCDFVDPEPO(scan);
+            break;
+    }
+
+    private void creerOpera(){
+        ITISpaceOperaFactory usine = (ITISpaceOperaFactory) this.usine;
+        case "Monde":
+            this.monde = this.usine.creerMonde(scan.next());
+            break;
+
+        case "Piece":
+            this.usine.creerPiece(this.monde,scan.next());
+            break;
+
+        case "PorteSerrure":
+            this.usine.creerPorte(scan.next(),new Serrure(this.monde),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
+            break;
+
+        case "Porte":
+            this.usine.creerPorte(scan.next(),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
+            break;
+
+        case "Cle":
+            this.usine.creerCle(this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
+            break;
+
+        case "JoueurHumain":
+            this.constructeurJoueurHumain(scan);
+            break;
+
+        case "ConditionDeFinVivantDansPiece":
+            this.constructeurCDFVDP(scan);
+            break;
+        
+        case "ConditionDeFinVivantPossedeObjets":
+            this.constructeurCDFVPO(scan);
+            break;
+        
+        case "ConditionDeFinVivantDansPieceEtPossedeObjets":
+            this.constructeurCDFVDPEPO(scan);
+            break;
     }
     /**
      * Instanciation d'un Joueur Humain dans le monde.
