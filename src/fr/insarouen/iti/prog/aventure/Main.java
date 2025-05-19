@@ -55,7 +55,7 @@ public class Main {
 	    System.out.println("The stagiaire was here");
 
 	    System.out.println();
-	    System.out.println("=== Menu principale ================================================================");
+	    System.out.println("=== Menu principal ================================================================");
 	    System.out.println("0/ jouer un tour");
 	    System.out.println("1/ jouer jusqu'à la fin sans possibilité d'arrêter");
 	    System.out.println("2/ charger fichier de description");
@@ -146,9 +146,9 @@ public class Main {
 	 * Sérialisation de la partie (sauvegarde).
 	 */
     public static void sauvegarderFichierSerialisation() {
-	System.out.println("Sauvegarde de la partie en cours");
+	    System.out.println("=== Sauvegarde de la partie en cours ===============================================");
 	if (monde == null) {
-	    System.out.println("Vous n'avez pas de partie en cours");
+	    System.out.println("=== Vous n'avez pas de partie en cours =============================================");
 	} else {
 	    System.out.print("Veuillez saisir le nom du fichier : ");
 	    nomFichier = scanner.next();
@@ -157,7 +157,7 @@ public class Main {
 		enregistreur.enregistrer(monde,conditionsDeFin);
 	    } catch (Throwable e) {
 		enregistreur = null;
-		System.err.println("La sauvegarde a rencontré un problème");
+	    System.out.println("=== La sauvegarde a rencontré un problème ==========================================");
 		System.err.println(String.format("---> %s ",e.getMessage()));
 	    }
 	}
@@ -167,7 +167,7 @@ public class Main {
 	 * Chargement d'une partie sérialisée.
 	 */
     public static void chargerFichierSerialisation() {
-	System.out.println("Chargement d'une sauvegarde");
+	System.out.println("=== Chargement d'une sauvegarde ====================================================");
 	System.out.print("Veuillez saisir le nom du fichier : ");
 	nomFichier = scanner.next();
 	try {
@@ -177,7 +177,7 @@ public class Main {
 	    simulateur = new Simulateur(monde, conditionsDeFin);
 	} catch (Throwable e) {
 	    lecteur = null;
-	    System.err.println("La lecture de votre fichier a rencontré un problème");
+		System.out.println("=== La lecture de votre fichier a rencontré un problème ============================");
 	    System.err.println(e.getMessage());
 	}
     }
@@ -186,13 +186,13 @@ public class Main {
 	 * Chargement d'une partie de la bd.
 	 */
     public static void chargerBD() {
-        System.out.println("Chargement depuis la BD");
+		System.out.println("=== Chargement depuis la BD ========================================================");
         Connection conn = null;
         try {
             conn = DriverManager.getConnection("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt5", "grtt5", "grtt5");
         } catch (Throwable e) {
             lecteur = null;
-            System.err.println("Connexion impossible à la base de donnée");
+			System.out.println("=== Connexion impossible à la base de donnée =======================================");
             System.err.println(e.getMessage());
             return;
         }
@@ -204,7 +204,7 @@ public class Main {
             simulateur = new Simulateur(monde, new ArrayList<>());
         } catch (Throwable e) {
             lecteur = null;
-            System.err.println("Erreur lors du chargement de la partie");
+			System.out.println("=== Erreur lors du chargement de la partie =============================================");
             System.err.println(e.getMessage());
         }
     }
