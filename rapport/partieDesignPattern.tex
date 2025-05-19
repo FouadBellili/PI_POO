@@ -1,12 +1,43 @@
 \chapter{Partie Design Pattern}
 
+\subsection{Interface ITIFactory}
+
+\textbf{Objectif :} centraliser l'instanciation des Objets dans une seule classe appelée \textit{Factory}.
+
+Les Factory implémentent l'interface \textbf{ITIFactory} qui déclare toutes les fonnctions d'instanciations.
+Ces fonctions retournent \textit{void} la plupart du temps sauf celle qui instancie le \textbf{Monde}.
+
+Comme les \textbf{Entités} sont toutes référencées dans l'instance du monde, il n'est pas nécessaire de les renvoyer.
+
+Nous avons créé une fonction d'instanciation par \textbf{Entité} mentionnée dans le sujet, excepté la classe \textbf{Serrure}.
+Les \textbf{Serrures} sont instanciée directement dans les appels des constructeurs des \textbf{Portes} avec \textbf{Serrure}
+car nous avons accès aux instances des \textbf{Serrures} depuis leurs \textbf{Portes} respectives.
+
+Les serrures sont donc créées dans la fonction \textit{creerPorteSerrure}.
+
+\subsection{ITISpaceOperaFactory}
+
+Pour le développement de ITISpaceOpera, les nouvelles classes ont été déclarées en héritant simplement
+de leurs homologues de ITIAventure. 
+
+Seuls les constructeurs ont été ré-implémentés.
+Pour les paramètres les classes "mères" sont déclarées pour être le plus générique possible.
+
+\textbf{Les classes Badge et LecteurBadge}
+
+De la même manière qu'une unique \textbf{Cle} existait pour activer une \textbf{Serrure}, un unique \textbf{Badge}
+existe pour activer un \textbf{LecteurBadge}.
+
+Nous avons mis le constructeur de \textbf{Badge} en \textit{protected},
+accessible uniquement depuis la classe \textbf{LecteurBadge}.
+
 \begin{tabular}{|p{3cm}|p{10cm}|}
     \hline
     \textbf{Nom} & \textbf{Contribution} \\
     \hline
     Tom GUENOT & développement de ITIAventureFactory et ITISpaceOperaFactory \\
     \hline
-    DUFRÊNE Moehau & il fait la doc (on l'a prit en stage d'observation)\\
+    Moehau DUFRÊNE & il fait la doc (on l'a prit en stage d'observation)\\
     \hline
     Fouad BELLILI & développement du LecteurDescription pour les deux factory \\
     \hline
