@@ -1,4 +1,5 @@
-package fr.insarouen.iti.prog.aventure;
+
+package fr.insarouen.iti.prog.aventure.spaceopera;
 
 import fr.insarouen.iti.prog.aventure.ITIFactory;
 
