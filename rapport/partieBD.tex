@@ -32,5 +32,9 @@ Après avoir implémenté la base de données nous avons réalisé le \textbf{Le
 On a décidé de préparer un statement pour chaque table que l'on souhaitait insérer afin de faciliter l'insersion car le nombre d'attributs est différent dans chaque table.
 Cela nous a permit de créer une methode enrregister pour chaque table différente qui executera le preparedStatement associé. Cette technique comporte un désaventage principal car la déclaration de chaque prepared statement est une étape assez lourde dans le processus de développement.
 
+Pour éviter des problèmes avec les modèles qui dépendent des auttres il a fallut choisir un ordre judicieu pour l'ordre d'enregistrement des différentes classes.
+On fait dans un premier lieu Monde dont tout le reste dépend. Puis les pièces avec les objets qu'elles contiennent. On peu ensuite enregistrer les portes qui dépendent des pièce.
+Finalement on enregistre les joueurs et leurs objets.
+
 
 \subsubsection{LecteurBD}
