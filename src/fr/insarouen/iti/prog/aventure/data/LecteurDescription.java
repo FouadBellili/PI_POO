@@ -20,6 +20,8 @@ import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantPossedeObjets;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPiece;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPieceEtPossedeObjets;
+import fr.insarouen.iti.prog.aventure.ITIAventureFactory;
+
 
 import java.util.Scanner;
 import java.util.Collection;
@@ -38,6 +40,7 @@ public class LecteurDescription implements Lecteur {
     /**
      * Le Monde créé
      */
+    private ITIAventureFactory usine;
     private Monde monde;
 
     /**
@@ -58,23 +61,23 @@ public class LecteurDescription implements Lecteur {
         while (scan.hasNext()){
             switch(scan.next()){
                 case "Monde":
-                    monde = new Monde(scan.next());
+                    this.monde = this.usine.creerMonde(scan.next());
                     break;
 
                 case "Piece":
-                    this.constructeurPiece(scan);
+                    this.usine.creerPiece(this.monde,scan.next());
                     break;
 
                 case "PorteSerrure":
-                    this.constructeurPorteAvecSerrure(scan);
+                    this.usine.creerPorte(scan.next(),new Serrure(this.monde),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
                     break;
 
                 case "Porte":
-                    this.constructeurPorteSansSerrure(scan);
+                    this.usine.creerPorte(scan.next(),this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
                     break;
 
                 case "Cle":
-                    this.constructeurCle(scan);
+                    this.usine.creerCle(this.monde.getEntite(scan.next()),this.monde.getEntite(scan.next()),this.monde);
                     break;
 
                 case "JoueurHumain":
