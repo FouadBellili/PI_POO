@@ -99,53 +99,6 @@ public class LecteurDescription implements Lecteur {
             }
         }
     }
-
-    /**
-     * Instanciation d'une Piece dans le monde.
-     * @param scan Scanner renseignant le nom de la piece.
-     * @exception NomDEntiteDejaUtiliseDansLeMondeException levée si le nom est déjà utilisé
-     * @see Piece
-     */
-    private void constructeurPiece(Scanner scan) throws NomDEntiteDejaUtiliseDansLeMondeException{
-        new Piece(scan.next(), monde);
-    }
-
-    /**
-     * Instanciation d'une Porte avec Serrure dans le monde.
-     * @param scan Scanner renseignant le nom de la Porte.
-     * @exception NomDEntiteDejaUtiliseDansLeMondeException levée si le nom est déjà utilisé
-     * @see Porte
-     * @see Serrure
-     */
-    private void constructeurPorteAvecSerrure(Scanner scan) throws NomDEntiteDejaUtiliseDansLeMondeException{
-        new Porte(scan.next(), monde, new Serrure(monde),
-            (Piece)monde.getEntite(scan.next()), (Piece)monde.getEntite(scan.next()));
-    }
-
-    /**
-     * Instanciation d'une Porte sans Serrure dans le monde.
-     * @param scan Scanner renseignant le nom de la Porte.
-     * @exception NomDEntiteDejaUtiliseDansLeMondeException levée si le nom est déjà utilisé
-     * @see Porte
-     */
-    private void constructeurPorteSansSerrure(Scanner scan) throws NomDEntiteDejaUtiliseDansLeMondeException{
-        new Porte(scan.next(), monde, (Piece)monde.getEntite(scan.next()), (Piece)monde.getEntite(scan.next()));
-    }
-
-    /**
-     * Instanciation d'une Clé dans le monde.
-     * @param scan Scanner renseignant le nom de la Piece dans laquelle on dépose la Clé.
-     * @exception NomDEntiteDejaUtiliseDansLeMondeException levée si le nom est déjà utilisé
-     * @see Serrure
-     * @see Cle
-     */
-    private void constructeurCle(Scanner scan) throws NomDEntiteDejaUtiliseDansLeMondeException{
-        Porte porte = (Porte)monde.getEntite(scan.next());
-        Cle cle = porte.getSerrure().creerCle();
-        Piece pieceDepos = (Piece)monde.getEntite(scan.next());
-        pieceDepos.deposer(cle);
-    }
-
     /**
      * Instanciation d'un Joueur Humain dans le monde.
      * @param scan Scanner renseignant le nom du joueur ainsi que les valeurs de ses attibuts.
