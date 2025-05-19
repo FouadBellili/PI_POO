@@ -41,7 +41,7 @@ public class FichierStructure{
 PARSER_END(FichierStructure)
 
 TOKEN : {
-    <IDF : "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure" | "cdf_vivant_dans_piece">
+    <IDF : "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure" | "cdf_vivant_dans_piece" | "cdf_vivant_dans_piece_et_possede_objets" | "cdf_vivant_mort" | "cdf_vivant_possede_objets" | "conjonction_cdf" >
     |   < VIRGULE : ",">
     |   < SUCCES : "SUCCES" >
     |   < ECHEC : "ECHEC" >
@@ -177,4 +177,3 @@ Etat etat():
     | etat = <ECHEC>    { return new Etat(etat.image); }
     | etat = <ENCOURS>  { return new Etat(etat.image); }
 }
-
