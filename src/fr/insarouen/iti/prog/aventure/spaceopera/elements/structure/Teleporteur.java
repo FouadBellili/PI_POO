@@ -21,7 +21,7 @@ public class Teleporteur extends Porte {
      * @param galaxie un Monde contenant le Teleporteur
      * @param lecteur un LecteurBadge permettant de verrouiller le Teleporteur
      * @param vaisseauA le premier VaiseauSpatial
-     * @param vaiseauB le deuxième VaiseauSpatial
+     * @param vaisseauB le deuxième VaiseauSpatial
      * @exception ITIAventureException
      */
     public Teleporteur(String nom, Monde galaxie, LecteurBadge lecteur, VaisseauSpatial vaisseauA, VaisseauSpatial vaisseauB)
