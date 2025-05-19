@@ -45,8 +45,9 @@ public class ITIAventureFactory implements ITIFactory{
      * Factory de Cle
      */
     @Override
-    public void creerCle(String nomPorte, Monde m) throws ITIAventureException{
-        ((Porte)m.getEntite(nomPorte)).getSerrure().creerCle();
+    public void creerCle(String nomPorte, String nomPiece, Monde m) throws ITIAventureException{
+        Cle cle = ((Porte)m.getEntite(nomPorte)).getSerrure().creerCle();
+        ((Piece)m.getEntite(nomPiece)).deposer(cle);
     }
 
     /**
