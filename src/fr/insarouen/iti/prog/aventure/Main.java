@@ -102,6 +102,12 @@ public class Main {
             chargerFichierStructure();
             break;
 		case 8:
+			System.out.println("███████╗ ██╗ ███╗   ██╗");
+			System.out.println(" ██╔════╝ ██║ ████╗  ██║");
+			System.out.println("  █████╗   ██║ ██╔██╗ ██║");
+			System.out.println(" ██╔══╝   ██║ ██║╚██╗██║");
+			System.out.println("██║      ██║ ██║ ╚████║");
+			System.out.println(" ╚═╝      ╚═╝ ╚═╝  ╚═══╝");
 		    scanner.close();
 		    System.exit(1);
 		    break;
@@ -113,6 +119,7 @@ public class Main {
 		scanner.nextLine();
 	    }
 	}
+
     }
 
 	/**
