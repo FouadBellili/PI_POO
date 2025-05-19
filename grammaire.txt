@@ -1,0 +1,18 @@
+<IDF : "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure" | "cdf_vivant_dans_piece" | "cdf_vivant_dans_piece_et_possede_objets" | "cdf_vivant_mort" | "cdf_vivant_possede_objets" | "conjonction_cdf" > \\
+< VIRGULE : ","> \n
+< SUCCES : "SUCCES" > \n
+< ECHEC : "ECHEC" > \n
+< ENCOURS : "ENCOURS" > \n
+< PARAG : "(" > \n
+< PARAD : ")" > \n
+< AFF : "="> \n
+<INT : "0" | (["1"-"9"] (["0"-"9"])* ) > \n
+<ID : (["a"-"z","A"-"Z"])(["a"-"z", "A"-"Z", "0"-"9", "_"])*> \n
+<TEXTE : "\""(~["\""])* "\""> \n
+\n
+Config := (Affectation)* \n
+Affectation := <ID> <AFF> AppelFonction \n
+AppelFonction := <IDF> <PARAG> Arguments <PARAD> \n
+Arguments := Argument (<VIRGULE> Argument)* \n
+Argument := AppelFonction | <INT> | <TEXTE> | <ID> | Etat \n
+Etat := <SUCCES> | <ECHEC> | <ENCOURS> \n

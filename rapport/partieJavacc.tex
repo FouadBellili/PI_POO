@@ -15,3 +15,21 @@
     Paul FOUGERAY & implémentation du LecteurCompil et du FichierStructure, de l'arbre syntaxique abstrait\\
     \hline
 \end{tabular}
+
+\section*{Grammaire}
+% \input{../grammaire.txt}
+\begin{grammar}[Grammaire des fichiers structurés][t][gr:grammaire des fichiers structurés]
+    <Config> ::= <Affectation>* \\
+    <Affectation> ::= <ID> <AFF> <AppelFonction> \\
+    <AppelFonction> ::= <IDF> <PARAG> <Arguments> <PARAD> \\
+    <Arguments> ::= <Argument> (<VIRGULE> <Argument>)* \\
+    <Argument> ::= <ID> | <TEXTE> | <INT> | <Etat> | <AppelFonction> \\
+    <Etat> ::= <SUCCES> | <ECHEC> | <ENCOURS> \\
+    <IDF> ::= "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure"\\| "cdf\_vivant\_dans\_piece" | "cdf\_vivant\_dans\_piece\_et\_possede\_objets" \\| "cdf\_vivant\_mort" | "cdf\_vivant\_possede\_objets" | "conjonction\_cdf" \\
+    <INT> ::= "0" | (["1"-"9"] (["0"-"9"])* ) \\
+    <TEXTE> ::= "\""(~["\""])* "\"" \\
+    <ID> ::= (["a"-"z","A"-"Z"])(["a"-"z", "A"-"Z", "0"-"9", "_"])*\\
+    <SUCCES> ::= "SUCCES" \\
+    <ECHEC> ::= "ECHEC"\\
+    <ENCOURS> ::= "ENCOURS"\\
+\end{grammar}
