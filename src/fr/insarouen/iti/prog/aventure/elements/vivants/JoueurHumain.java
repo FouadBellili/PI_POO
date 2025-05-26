@@ -44,7 +44,7 @@ public class JoueurHumain extends Vivant {
      * @exception VivantAbsentDeLaPieceException Levée par la méthode Piece.entrer()
      * @exception NomDEntiteDejaUtiliseDansLeMondeException Si le nom de l'entite existe déjà
      */
-    public JoueurHumain(String nom, Monde monde, int pointsVie, int pointsForce, Piece piece, Objet... objets) throws 
+    public JoueurHumain(String nom, Monde monde, int pointsVie, int pointsForce, Piece piece, Objet... objets) throws
                                                                             NomDEntiteDejaUtiliseDansLeMondeException,
                                                                             VivantAbsentDeLaPieceException {
 	    super(nom, monde, pointsVie, pointsForce, piece, objets);
@@ -65,7 +65,7 @@ public class JoueurHumain extends Vivant {
     public void setOrdre(String ordre) {
 	    this.ordre = ordre;
     }
-    
+
     /**
      * Methode permettant d'exécuter la commande prendre.
      * L'objet désigné sera mis dans l'inventaire du JoueurHumain.
@@ -75,7 +75,7 @@ public class JoueurHumain extends Vivant {
      */
     private void commandePrendre(String nomObjet) throws ObjetNonDeplacableException, ObjetAbsentDeLaPieceException {
 	    this.prendre(nomObjet);
-        System.out.println(String.format("==> %s a pris %s", this.getNom(), nomObjet));
+        // System.out.println(String.format(">>> %s a pris %s", this.getNom(), nomObjet));
     }
 
     /**
@@ -86,7 +86,7 @@ public class JoueurHumain extends Vivant {
     */
     private void commandePoser(String nomObjet) throws ObjetNonPossedeParLeVivantException {
 	    this.deposer(nomObjet);
-        System.out.println(String.format("==> %s a déposé %s", this.getNom(), nomObjet));
+        // System.out.println(String.format(">>> %s a déposé %s", this.getNom(), nomObjet));
     }
 
     /**
@@ -99,7 +99,7 @@ public class JoueurHumain extends Vivant {
     private void commandeFranchir(String nomPorte) throws PorteFermeException, PorteInexistanteDansLaPieceException,
                                                           VivantAbsentDeLaPieceException {
 	    this.franchir(nomPorte);
-        System.out.println(String.format("==> %s entre dans %s", this.getNom(), this.getPiece().getNom()));
+        // System.out.println(String.format(">>> %s entre dans %s", this.getNom(), this.getPiece().getNom()));
     }
 
     /**
@@ -114,7 +114,7 @@ public class JoueurHumain extends Vivant {
                                                                          this.getPiece().getNom(), nomPorte));
         }
         this.getPiece().getPorte(nomPorte).activer();
-        System.out.println(String.format("==> %s a ouvert %s\n", this.getNom(), nomPorte));
+        // System.out.println(String.format(">>> %s a ouvert %s\n", this.getNom(), nomPorte));
     }
 
     /**
@@ -131,7 +131,7 @@ public class JoueurHumain extends Vivant {
             throw new PorteInexistanteDansLaPieceException(String.format("---> %s ne possède pas %s",
                                                                          this.getPiece().getNom(), nomPorte));
         this.getPiece().getPorte(nomPorte).activerAvec(this.getObjet(nomObjet));
-        System.out.println(String.format("==> %s a ouvert %s avec %s\n", this.getNom(), nomPorte, nomObjet));
+        // System.out.println(String.format(">>> %s a ouvert %s avec %s\n", this.getNom(), nomPorte, nomObjet));
     }
 
     /**

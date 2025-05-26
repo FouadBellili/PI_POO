@@ -57,30 +57,43 @@ public class LecteurDescription implements Lecteur {
         Scanner scan = new Scanner(reader);
         this.conditions = new ArrayList<ConditionDeFin>();
 
-        switch (scan.next()) {
-            case "ITIAventure":
-                this.creerFactory(scan);
-                break;
-            case "ITISpaceOpera":
-                this.creerOpera(scan);
-                break;
-
+        String typeFactory = scan.next();
+        try {
+            Class c = Class.forName(String.format("fr.insarouen.iti.prog.aventure.%sFactory", typeFactory));
+            this.usine = (ITIAventureFactory)c.getDeclaredConstructor().newInstance();
+        } catch (Exception ex) {
+            System.out.println("---> Erreur chargement de la factory");
+            ex.printStackTrace();
         }
-    }
 
-    private void creerFactory(Scanner scan) throws ITIAventureException {
-        this.usine = new ITIAventureFactory();
-        while (scan.hasNext()) {
+        while (scan.hasNext()){
             this.creerObject(scan);
         }
+
+        // switch (scan.next()) {
+        //     case "ITIAventure":
+        //         this.creerFactory(scan);
+        //         break;
+        //     case "ITISpaceOpera":
+        //         this.creerOpera(scan);
+        //         break;
+
+        // }
     }
 
-    private void creerOpera(Scanner scan) throws ITIAventureException {
-        this.usine = new ITISpaceOperaFactory();
-        while (scan.hasNext()) {
-            this.creerObject(scan);
-        }
-    }
+    // private void creerFactory(Scanner scan) throws ITIAventureException {
+    //     this.usine = new ITIAventureFactory();
+    //     while (scan.hasNext()) {
+    //         this.creerObject(scan);
+    //     }
+    // }
+
+    // private void creerOpera(Scanner scan) throws ITIAventureException {
+    //     this.usine = new ITISpaceOperaFactory();
+    //     while (scan.hasNext()) {
+    //         this.creerObject(scan);
+    //     }
+    // }
 
     private void creerObject(Scanner scan) throws ITIAventureException {
         switch (scan.next()) {
