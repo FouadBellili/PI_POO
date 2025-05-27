@@ -60,7 +60,7 @@ public class LecteurDescription implements Lecteur {
         String typeFactory = scan.next();
         try {
             Class c = Class.forName(String.format("fr.insarouen.iti.prog.aventure.%sFactory", typeFactory));
-            this.usine = (ITIAventureFactory)c.getDeclaredConstructor().newInstance();
+            this.usine = (ITIFactory)c.getDeclaredConstructor().newInstance();
         } catch (Exception ex) {
             System.out.println("---> Erreur chargement de la factory");
             ex.printStackTrace();
