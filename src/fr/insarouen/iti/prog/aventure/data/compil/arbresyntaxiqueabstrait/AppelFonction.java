@@ -111,6 +111,7 @@ public class AppelFonction implements Argument, Visitable {
                 this.checkParametres(this.getArguments(), 2, false, Etat.class, ID.class);
                 break;
             default:
+                throw new SemantiqueException(String.format("Identifiant de fonction %s incorrect", this.getNomFonction()));
                 break;
         }
     }
