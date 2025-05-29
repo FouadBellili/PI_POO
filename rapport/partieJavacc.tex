@@ -22,7 +22,8 @@ Dans cette partie, nous avons dû faire de nombreux choix techniques afin d'impl
 
 \subsection{Choix technologique}
 
-Nous avons choisi d'utiliser \textbf{JavaCC}, un générateur d'analyseurs syntaxiques en Java. Ce choix a été motivé par plusieurs raisons:
+Nous avons choisi d'utiliser \textbf{JavaCC}, un générateur d'analyseurs syntaxiques en Java.
+Ce choix a été motivé par plusieurs raisons:
 
 \begin{itemize}
  \item JavaCC permet de définir la grammaire sous forme déclarative, facilitant ainsi sa modification et son évolution.
@@ -31,12 +32,12 @@ Nous avons choisi d'utiliser \textbf{JavaCC}, un générateur d'analyseurs synta
 \end{itemize}
 
 Cela nous a évité d'avoir à développer manuellement un parseur, ce qui aurait été plus complexe, long et source d'erreurs.
-
+De plus, la récursivité des appels de fonctions dans les paramètres des constructeurs nous aurait compliqué l'implémentation d'un parseur.
 \subsection{Définition de la grammaire}
 
 Afin de correspondre à la structure attendue des fichiers de configuration, nous avons défini la grammaire suivante :
 
-\begin{grammar}[Grammaire des fichiers structurés][t][gr:grammaire des fichiers structurés]
+\begin{grammar}[Grammaire des fichiers structurés][h][gr:grammaire des fichiers structurés]
     <Config> ::= <Affectation>\* \\
     <Affectation> ::= <ID> <AFF> <AppelFonction> \\
     <AppelFonction> ::= <IDF> <PARAG> <Arguments> <PARAD> \\
@@ -54,23 +55,24 @@ Afin de correspondre à la structure attendue des fichiers de configuration, nou
     <ENCOURS> ::= "ENCOURS"\\
 \end{grammar}
 
-Cette grammaire permet de décrire une configuration composée d'une suite d'affectations, où chaque affectation associe un identifiant à un appel de fonction. Les fonctions peuvent prendre plusieurs types d'arguments : identifiants, entiers, textes, états (succès, échec, en cours) ou même d'autres appels de fonctions, permettant une structure récursive.
+Cette grammaire permet de décrire une suite d'affectations dont chacune associe un identifiant à un appel de fonction.
+Les fonctions peuvent prendre plusieurs types d'arguments : identifiants, entiers, textes, états (succès, échec, en cours) ou même d'autres appels de fonctions, permettant une structure récursive.
 
 \subsection{Structure de l'arbre syntaxique}
 
 Afin de représenter de manière claire et typée les arguments possibles des appels de fonction, nous avons introduit plusieurs classes:
 \begin{itemize}
- \item \textbf{Texte}
- \item \textbf{ID}
- \item \textbf{Etat}
- \item \textbf{Entier}
- \item \textbf{AppelFonction}
+ \item \texttt{Texte}
+ \item \texttt{ID}
+ \item \texttt{Etat}
+ \item \texttt{Entier}
+ \item \texttt{AppelFonction}
 \end{itemize}
-Toutes ces classes implémentent une interface commune : \textbf{Argument}. Ce design nous permet de gérer les différents types d'arguments tout en bénéficiant du polymorphisme. Cela rend également possible la vérification du typage des arguments lors de l'analyse sémantique, en imposant pour chaque fonction un profil d'arguments attendu.
+Toutes ces classes implémentent une interface commune : \texttt{Argument}. Ce design nous permet de gérer les différents types d'arguments tout en bénéficiant du polymorphisme. Cela rend également possible la vérification du typage des arguments lors de l'analyse sémantique, en imposant pour chaque fonction un profil d'arguments attendu.
 
 \subsection{Vérification sémantique}
 
-Pour valider les appels de fonctions, nous avons également introduit une énumération \textbf{NomFonction}, qui regroupe l'ensemble des fonctions valides du langage. Lors du parsing, chaque appel de fonction est comparé aux éléments de cette énumération. Cela nous permet de:
+Pour valider les appels de fonctions, nous avons également introduit une énumération \texttt{NomFonction}, qui regroupe l'ensemble des fonctions valides du langage. Lors du parsing, chaque appel de fonction est comparé aux éléments de cette énumération. Cela nous permet de:
 
 \begin{itemize}
  \item Détecter les appels à des fonctions inconnues

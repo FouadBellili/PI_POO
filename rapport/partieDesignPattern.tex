@@ -3,44 +3,43 @@
 \subsection{Interface ITIFactory}
 
 \textbf{Objectif :} centraliser l'instanciation des Objets dans une seule classe appelée \textit{Factory}
-en suivant le principe du Design Pattern \textit{Abstract Factor}y.
+en suivant le principe du Design Pattern \textbf{Abstract Factor}y.
 
-Les Factory implémentent l'interface \textbf{ITIFactory} qui déclare toutes les fonnctions d'instanciations.
-Ces fonctions retournent \textit{void} la plupart du temps sauf celle qui instancie le \textbf{Monde}.
+Les Factory implémentent l'interface \texttt{ITIFactory} qui déclare toutes les fonctions d'instanciations.
+Ces fonctions retournent \textit{void} la plupart du temps sauf celle qui instancie le \texttt{Monde}.
+En effet, les entités sont toutes référencées dans l'instance du monde, il n'est pas nécessaire de les renvoyer.
 
-Comme les \textbf{Entités} sont toutes référencées dans l'instance du monde, il n'est pas nécessaire de les renvoyer.
-
-Nous avons créé une fonction d'instanciation par \textbf{Entité} mentionnée dans le sujet, excepté la classe \textbf{Serrure}.
-Les \textbf{Serrures} sont instanciée directement dans les appels des constructeurs des \textbf{Portes} avec \textbf{Serrure}
-car nous avons accès aux instances des \textbf{Serrures} depuis leurs \textbf{Portes} respectives.
+Nous avons créé une fonction d'instanciation par entité mentionnée dans le sujet, excepté la classe \texttt{Serrure}.
+Les serrures sont instanciées directement dans les appels des constructeurs des \texttt{Portes} avec \texttt{Serrure}
+car nous avons accès aux instances des serrures depuis leurs portes respectives.
 
 Les serrures sont donc créées dans la fonction \textit{creerPorteSerrure}.
 
 \subsection{ITISpaceOperaFactory}
 
-Pour le développement de ITISpaceOpera, les nouvelles classes ont été déclarées en héritant simplement
-de leurs homologues de ITIAventure. 
+Pour le développement de \texttt{ITISpaceOpera}, les nouvelles classes ont été déclarées en héritant simplement
+de leurs homologues de \texttt{ITIAventure}.
 
 Seuls les constructeurs ont été ré-implémentés.
-Pour les paramètres les classes "mères" sont déclarées pour être le plus générique possible.
+Pour les paramètres, les classes "mères" sont déclarées pour être le plus générique possible.\\
 
-\textbf{Les classes Badge et LecteurBadge}
+\noindent \textbf{Les classes Badge et LecteurBadge}
 
-De la même manière qu'une unique \textbf{Cle} existait pour activer une \textbf{Serrure}, un unique \textbf{Badge}
-existe pour activer un \textbf{LecteurBadge}.
+De la même manière qu'une unique clé existait pour activer une serrure, un unique badge
+existe pour activer un lecteur de badge.
 
-Nous avons mis le constructeur de \textbf{Badge} en \textit{protected},
-accessible uniquement depuis la classe \textbf{LecteurBadge}.
+Nous avons mis le constructeur de \texttt{Badge} en \textit{protected},
+accessible uniquement depuis la classe \texttt{LecteurBadge}.
 
 \subsection{Avantages et inconvénients}
 
 L'Abstract Factory permet tout d'abord de bien isoler la création de nouvelles instances.
-Cela facilite notamment l'ajout de nouvelles jeu de classes dérivées.
-C'est ce que l'on a demandé de faire pour ITI SpaceOpera.
+Cela facilite notamment l'ajout de nouvzaux jeux de classes dérivées.
+C'est ce que l'on nous a demandé de faire pour ITI SpaceOpera.
 
-Cependant, cela nécessite de reimplémenter toutes les méthodes de création de \textbf{ITIFactory}.
-De plus, si nous avions par exemple décidé de rajouter un objet permettant d'attaquer les \textbf{Monstres},
-ré-arranger toutes les relations entre les nouvelles classes ne sera pas forcément pratique.
+Cependant, cela nécessite de reimplémenter toutes les méthodes de création de \texttt{ITIFactory}.
+De plus, si nous avions par exemple décidé de rajouter un objet permettant d'attaquer les \texttt{Monstres},
+ré-arranger toutes les relations entre les nouvelles classes n'aurait pas été très aisé.
 
 \begin{tabular}{|p{3cm}|p{10cm}|}
     \hline
