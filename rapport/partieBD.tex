@@ -18,10 +18,12 @@
 
 \section{Conception et développement de la base de données}
 
-Pour ce qui est de la partie persistence BD nous avons commencé par décrire la base de données à l'écrit à l'aide du modèle de données fourni.
-On a décidé de se mettre d'accord sur la base de données décrite dans le diagramme ci-dessous.
+Pour la partie persistance en base de données, nous avons commencé par décrire celle-ci à l’écrit à l’aide du modèle de données fourni.
+Nous nous sommes mis d’accord sur la structure finale, illustrée dans le diagramme ci-dessous :
 
+\begin{center}
 \includegraphics[width=14.5cm]{../DiagrammaDBPI.png}
+\end{center}
 
 \subsection{Développement des classes concernées}
 
@@ -29,36 +31,37 @@ Après avoir implémenté la base de données nous avons développé les classes
 
 \subsubsection{EnregistreurBD}
 
-On a décidé de préparer un statement pour chaque table que l'on souhaitait insérer afin de faciliter l'insersion car le nombre d'attributs est différent dans chaque table.
-Cela nous a permit de créer une éethode enregister pour chaque table différente qui exécutera le preparedStatement associé.
-Cette technique comporte un désaventage majeur car la déclaration de chaque prepared statement est une étape assez lourde dans le processus de développement.
+Nous avons choisi de préparer un \textit{PreparedStatement} pour chaque table dans laquelle nous souhaitions insérer des données, afin de faciliter l'insertion, chaque table ayant un nombre d'attributs différent.\\
 
-Pour éviter des problèmes de dépendances entre les modèles, il a fallut choisir un ordre judicieux d'enregistrement des différentes classes.
-On enregistre dans un premier temps le \texttt{Monde}, dont tout le reste dépend.
-Puis les pièces avec les objets qu'elles contiennent.
-On peut ensuite enregistrer les portes qui dépendent des pièces.
-Finalement on enregistre les joueurs et leurs objets.
+Cela nous a permis de créer une méthode \texttt{enregistrer} spécifique à chaque table, exécutant le \textit{PreparedStatement} correspondant. Cependant, cette approche présente un inconvénient majeur : la déclaration de chaque \textit{PreparedStatement} est relativement lourde et fastidieuse.
+
+Pour éviter les problèmes de dépendance entre les entités du modèle, nous avons dû définir un ordre d'enregistrement judicieux :\\
+nous commençons par le \texttt{Monde}, dont toutes les autres entités dépendent, puis les \texttt{Pièces} avec les \texttt{Objets} qu'elles contiennent. Ensuite, les \texttt{Portes}, qui dépendent des pièces, et enfin les \texttt{Joueurs} ainsi que les objets qu’ils possèdent.
 
 
 \subsubsection{LecteurBD}
 
-À partir de la base de données, on recrée le monde avec toutes ses entités.
-Pour éviter des conflits de dépendances, il fallut réfléchir à un ordre de construction comme pour l'enregistrement.
-Tout d'abord, c'est l'élément \texttt{Monde} qui est crée en premier car chaque constructeur a un monde en paramètre effectif.
-Ensuite, les objets sont créés car ils ne dépendent d'aucune autre \texttt{Entité}.
-Puis les \texttt{Pieces} sont instanciées ce qui nous permet enfin de créer les \texttt{Portes} et les \texttt{Vivants} qui dépendent de ces premières.
+À partir de la base de données, le \texttt{LecteurBD} reconstruit le monde et toutes ses entités.
 
-Nous utilisons les tables \textbf{JOUEURSPOSSEDE} et \textbf{PIECECONTIENT} pour déposer les \texttt{Objets} dans les pièces ou les donner aux vivants.
+Comme pour l'enregistrement, il a fallu respecter un ordre précis de construction afin d’éviter les conflits de dépendances.
+Le \texttt{Monde} est ainsi instancié en premier, car il est nécessaire à la construction des autres entités.
+Ensuite, les \texttt{Objets} sont créés (car ils ne dépendent d’aucune autre entité), suivis par les \texttt{Pièces}, ce qui permet finalement d’instancier les \texttt{Portes} et les \texttt{Vivants}, qui en dépendent.
 
-Pour ce qui est du développement, nous avons pu encapsuler la récupération des Tables de la base de données avec la méthode \texttt{LecteurBD}.\textit{getSQL()}.
-Cependant, chaque constructeur étant différent, il a tout de même fallut implémenter la consultation des Tables pour chaque classe.
+Les tables \textbf{JOUEURSPOSSEDE} et \textbf{PIECECONTIENT} sont utilisées pour placer les \texttt{Objets} dans les pièces ou les attribuer aux vivants.
 
-Le monde créé est finalement renvoyé par la méthode \texttt{LecteurBD}.\textit{getMonde()}.
+Pour le développement, nous avons encapsulé l’extraction des données de la base via la méthode \texttt{LecteurBD}.\textit{getSQL()}.
+Cependant, chaque entité ayant un constructeur différent, il a tout de même fallu implémenter une méthode de lecture spécifique pour chacune d’elles.
+
+Le monde reconstruit est finalement renvoyé par la méthode \texttt{LecteurBD}.\textit{getMonde()}.
 
 \subsection{Remarques sur nos choix d'implémentation}
 
-Notre modèle de base de données nous a permis d'implémenter facilement les classes de lecture et d'enregistrement des monde.
-Cependant, il possède un défaut majeur: le nom du monde est présent dans chaque tuple de chaque Table.
-Même si cela nous a permis de faire des requêtes simple pour récupérer nos données, la répétition d'information est très importante.
-Pour palier ce problème, il aurait fallut changer le nom du monde automatiquement (pour s'assurer qu'il soit léger à stocker),
-ou bien attribuer à chaque tuple un identifiant nous permettant de l'associer à un monde.
+Notre modèle de base de données nous a permis d’implémenter de manière relativement fluide les classes de lecture et d’enregistrement.
+Cependant, il présente un défaut majeur : le nom du monde est répété dans chaque enregistrement de chaque table.
+Si cela a facilité l’écriture de requêtes simples pour récupérer les données, cette redondance entraîne une surcharge inutile.
+
+Pour pallier ce problème, nous aurions pu :
+\begin{itemize}
+    \item Générer automatiquement un nom de monde unique et léger à stocker
+    \item Attribuer un identifiant à chaque entité, permettant de les relier au monde sans répéter son nom
+\end{itemize}

@@ -16,6 +16,15 @@ Paul FOUGERAY & Implémentation de \texttt{LecteurCompil}, \texttt{FichierStruct
 \hline
 \end{tabular}
 
+\section*{Justification de l'utilisation d'un compilateur}
+
+L'une des principales raisons qui nous a conduits à développer un compilateur est la structure même du langage de description que nous avons dû utiliser. En effet, ce langage autorise des appels de fonctions \textbf{imbriqués}, c’est-à-dire qu’un argument d’une fonction peut lui-même être un appel à une autre fonction. Cela donne au langage une structure \textbf{récursive} et \textbf{algébrique}, proche de celle des expressions mathématiques, ce qui le rend difficile à analyser.\\
+
+Ce type de structure dépasse les capacités des expressions régulières. Les expressions régulières ne permettent pas de capturer des relations \textbf{imbriquées} ou des \textbf{structures récursives}, car elles ne peuvent pas « compter » ou établir des relations entre des parenthèses ouvertes et fermées, par exemple. Il est donc impossible d’analyser correctement un tel langage avec de simples \texttt{regex} ou une analyse lexicale naïve.\\
+
+Par conséquent, il était indispensable de faire appel à un \textbf{analyseur syntaxique} capable de gérer la récursivité. C’est ce qui justifie pleinement notre choix d’utiliser un outil comme \textbf{JavaCC}, qui permet de définir une grammaire récursive et de générer automatiquement un parseur adapté. Grâce à cette approche, nous avons pu gérer proprement les cas d'imbrication, valider la structure syntaxique et construire un \textbf{arbre syntaxique abstrait} fidèle au contenu des fichiers.
+
+
 \section*{Grammaire}
 
 Dans cette partie, nous avons dû faire de nombreux choix techniques afin d'implémenter efficacement un parseur pour notre langage de description structuré. Notre objectif principal était de pouvoir transformer un fichier de configuration structuré en objets exploitables dans notre application, tout en s'assurant que les règles de syntaxe et de sémantique soient respectées.
@@ -47,6 +56,7 @@ Afin de correspondre à la structure attendue des fichiers de configuration, nou
     <IDF> ::= "monde" | "piedDeBiche" | "piece" | "humain" | "porte" | "cle" | "serrure"\\
     | "cdf\_vivant\_dans\_piece" | "cdf\_vivant\_dans\_piece\_et\_possede\_objets" \\
     | "cdf\_vivant\_mort" | "cdf\_vivant\_possede\_objets" | "conjonction\_cdf" \\
+    <AFF> ::= "="
     <INT> ::= "0" | (["1"-"9"] (["0"-"9"])\* ) \\
     <TEXTE> ::= """(~["""])\* """ \\
     <ID> ::= (["a"-"z","A"-"Z"])(["a"-"z", "A"-"Z", "0"-"9", "\_"])\*\\
